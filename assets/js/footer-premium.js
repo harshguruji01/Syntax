@@ -75,8 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <ul>
             <li><a href="/support/" class="dcf-link"><span>Support &amp; FAQ</span>${squiggle}</a></li>
             <li><a href="/about/" class="dcf-link"><span>About HarshGuruJi</span>${squiggle}</a></li>
-            <li><a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener noreferrer" class="dcf-link"><span>GitHub Repo</span>${squiggle}</a></li>
-            <li><a href="https://github.com/harshguruji01/Syntax/issues" target="_blank" rel="noopener noreferrer" class="dcf-link"><span>Report Issue</span>${squiggle}</a></li>
+            <li><a href="/changelog/" class="dcf-link"><span>Release Roadmap</span>${squiggle}</a></li>
+            <li><a href="https://webguruji.online/contact/" target="_blank" rel="noopener noreferrer" class="dcf-link"><span>Contact Us</span>${squiggle}</a></li>
           </ul>
         </div>
 
@@ -142,9 +142,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <svg class="dcf-icon" viewBox="-16 -16 32 32" width="18" height="18" fill="none"><path fill="#ffd23f" d="M0 -13 L3.6 -4.4 L13 -4 L5.8 2.2 L8.2 12 L0 6.6 L-8.2 12 L-5.8 2.2 L-13 -4 L-3.6 -4.4 Z" /></svg>
             <span>Explore Features</span>
           </a>
-          <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener noreferrer" class="dcf-btn is-outline">
+          <a href="/changelog/" class="dcf-btn is-outline">
             <svg class="dcf-icon" viewBox="-16 -16 32 32" width="18" height="18" fill="none"><path fill="#ff5c7a" d="M0 11 C-6 6 -13 1 -13 -5 C-13 -10 -8 -13 -4 -11 C-2 -10 -1 -8 0 -6 C1 -8 2 -10 4 -11 C8 -13 13 -10 13 -5 C13 1 6 6 0 11 Z" /></svg>
-            <span>GitHub Repo</span>
+            <span>Release Roadmap</span>
           </a>
         </div>
       </div>
