@@ -1,19 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="syntaxBg" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0ea5e9"/>
-      <stop offset="55%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#8b5cf6"/>
+    <!-- Deep obsidian squircle base -->
+    <linearGradient id="bgGrad" x1="32" y1="32" x2="480" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#090d18"/>
+      <stop offset="100%" stop-color="#05070e"/>
     </linearGradient>
-    <linearGradient id="syntaxStroke" x1="28" y1="28" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+
+    <!-- Outer precision rim -->
+    <linearGradient id="rimGrad" x1="40" y1="40" x2="472" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- Primary Syntax cyan-to-violet gradient -->
+    <linearGradient id="prismA" x1="110" y1="110" x2="402" y2="402" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="48%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+
+    <!-- Secondary slash/S ribbon gradient -->
+    <linearGradient id="prismB" x1="140" y1="390" x2="372" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+
+    <!-- Crisp white-ice highlight -->
+    <linearGradient id="iceGrad" x1="160" y1="96" x2="352" y2="416" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
     </linearGradient>
+
+    <!-- Subtle top-left ambient glow -->
+    <radialGradient id="topGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 130) rotate(45) scale(290)">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#syntaxBg)"/>
-  <rect x="11" y="11" width="106" height="106" rx="25" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
-  <path d="M46 40L28 64L46 88" stroke="url(#syntaxStroke)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M82 40L100 64L82 88" stroke="url(#syntaxStroke)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M71 34L57 94" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
-  <circle cx="64" cy="64" r="5" fill="#ffffff"/>
+
+  <!-- Squircle Container -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bgGrad)"/>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#topGlow)"/>
+  <rect x="28" y="28" width="456" height="456" rx="108" stroke="url(#rimGrad)" stroke-width="6"/>
+
+  <!-- Subtle inner orbital ring (browser aperture) -->
+  <circle cx="256" cy="256" r="176" stroke="rgba(148,163,184,0.14)" stroke-width="2" stroke-dasharray="10 10"/>
+
+  <!-- Sharp Left Syntax Bracket < -->
+  <path d="M188 156L96 256L188 356L212 330L144 256L212 182L188 156Z" fill="url(#iceGrad)"/>
+
+  <!-- Sharp Right Syntax Bracket > -->
+  <path d="M324 156L416 256L324 356L300 330L368 256L300 182L324 156Z" fill="url(#prismA)"/>
+
+  <!-- Interlocking Central Geometric 'S' / Code Slash -->
+  <path d="M294 118H232C204 118 188 136 188 160C188 184 205 198 232 208L282 226C316 238 334 258 334 290C334 328 304 356 262 356H210L226 318H262C282 318 294 307 294 291C294 275 280 264 254 254L206 236C172 224 152 202 152 164C152 126 182 96 226 96H308L294 118Z" fill="url(#prismB)"/>
+
+  <!-- Precision Accent Node -->
+  <polygon points="256,374 270,394 256,414 242,394" fill="#38bdf8"/>
 </svg>
