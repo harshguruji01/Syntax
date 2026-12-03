@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="dcf-brand-area">
         <div class="dcf-brand">
           <a href="/" class="dcf-logo" aria-label="Syntax Browser Home">
-            <img src="/assets/img/logo.svg" alt="Syntax Browser" style="width:28px;height:28px;border-radius:6px;object-fit:contain;" />
+            <img src="/assets/img/logo.png" alt="Syntax Browser" style="width:28px;height:28px;border-radius:6px;object-fit:contain;" />
           </a>
           <a href="/" class="dcf-brandname">Syntax Browser</a>
         </div>
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <!-- Bottom Bar: Founder info, Copyright, Socials, Back to Top -->
     <div class="dcf-bar dcf-rise" style="--d: 120ms;">
       <a href="${MAIN_SITE}/owner/" class="dcf-founder" title="Meet Founder Harsh Patel" aria-label="Harsh Patel Founder Profile">
-        <img src="${MAIN_SITE}/harshlogo.png" alt="Harsh Patel" onerror="this.src='/assets/img/logo.svg'" />
+        <img src="${MAIN_SITE}/harshlogo.png" alt="Harsh Patel" onerror="this.src='/assets/img/logo.png'" />
         <div class="dcf-founder-text">
           <span class="dcf-founder-name">Harsh Patel <span style="color:#60a5fa;">✓</span></span>
           <span class="dcf-founder-badge">Founder &amp; Owner</span>
