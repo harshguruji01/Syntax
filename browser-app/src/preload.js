@@ -3,6 +3,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('syntaxAPI', {
   getState: () => ipcRenderer.invoke('syntax:get-state'),
   onState: (cb) => ipcRenderer.on('syntax:state', (_e, data) => cb(data)),
+  onFocusOmnibox: (cb) => ipcRenderer.on('syntax:focus-omnibox', () => cb()),
   newTab: (url) => ipcRenderer.send('syntax:new-tab', url),
   switchTab: (id) => ipcRenderer.send('syntax:switch-tab', id),
   closeTab: (id) => ipcRenderer.send('syntax:close-tab', id),

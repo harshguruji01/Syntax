@@ -142,6 +142,7 @@ function createBrowserWindow(isPrivate = false, initialUrl = 'syntax://newtab') 
     tabs: new Map(),
     activeTabId: null,
     nextTabId: 1,
+    closedTabs: [],
     showDefaultBanner: !isPrivate && !isDef && !settings.defaultPromptDismissed,
     findOpen: false,
     findStatus: ''
@@ -149,6 +150,7 @@ function createBrowserWindow(isPrivate = false, initialUrl = 'syntax://newtab') 
   windowsState.set(win.id, state);
 
   win.loadFile(path.join(__dirname, 'renderer', 'chrome.html'));
+  win.webContents.on('before-input-event', (e, input) => handleShortcut(state, e, input));
   win.on('resize', () => layoutActiveTab(state));
   win.on('maximize', () => setTimeout(() => layoutActiveTab(state), 50));
   win.on('unmaximize', () => setTimeout(() => layoutActiveTab(state), 50));
@@ -264,15 +266,8 @@ function createTab(state, rawUrl = 'syntax://newtab', activate = true, pinned = 
     broadcastState(state);
   });
 
-  wc.on('before-input-event', (_e, input) => {
-    if (input.type === 'keyDown' && input.key === 'F12') {
-      if (wc.isDevToolsOpened()) wc.closeDevTools();
-      else wc.openDevTools({ mode: 'detach' });
-    } else if (input.type === 'keyDown' && (input.control || input.meta) && input.key.toLowerCase() === 'f') {
-      state.findOpen = true;
-      layoutActiveTab(state);
-      broadcastState(state);
-    }
+  wc.on('before-input-event', (e, input) => {
+    handleShortcut(state, e, input);
   });
 
   wc.loadURL(targetUrl);
@@ -283,6 +278,121 @@ function createTab(state, rawUrl = 'syntax://newtab', activate = true, pinned = 
   }
   broadcastState(state);
   return id;
+}
+
+function closeTabById(state, tabId) {
+  if (!state || !state.tabs.has(tabId)) return;
+  const tab = state.tabs.get(tabId);
+  if (!state.isPrivate && tab.url) {
+    state.closedTabs.push(tab.url);
+    if (state.closedTabs.length > 20) state.closedTabs.shift();
+  }
+  state.win.contentView.removeChildView(tab.view);
+  try { tab.view.webContents.close(); } catch { /* ignore */ }
+  state.tabs.delete(tabId);
+  if (state.tabs.size === 0) createTab(state, 'syntax://newtab', true);
+  else if (state.activeTabId === tabId) {
+    const keys = Array.from(state.tabs.keys());
+    state.activeTabId = keys[keys.length - 1];
+    layoutActiveTab(state);
+  }
+  broadcastState(state);
+}
+
+function handleShortcut(state, e, input) {
+  if (input.type !== 'keyDown') return;
+  const ctrl = input.control || input.meta;
+  const shift = input.shift;
+  const alt = input.alt;
+  const key = (input.key || '').toLowerCase();
+  const tab = state.tabs.get(state.activeTabId);
+  const wc = tab?.view?.webContents;
+
+  if (ctrl && !shift && !alt && key === 't') {
+    e.preventDefault();
+    createTab(state, 'syntax://newtab', true);
+  } else if (ctrl && shift && !alt && key === 't') {
+    e.preventDefault();
+    const last = state.closedTabs.pop();
+    if (last) createTab(state, last, true);
+  } else if ((ctrl && !shift && !alt && key === 'w') || (ctrl && key === 'f4')) {
+    e.preventDefault();
+    if (state.activeTabId) closeTabById(state, state.activeTabId);
+  } else if (ctrl && key === 'tab') {
+    e.preventDefault();
+    const keys = Array.from(state.tabs.keys());
+    if (keys.length > 1) {
+      const idx = keys.indexOf(state.activeTabId);
+      const nextIdx = shift ? (idx - 1 + keys.length) % keys.length : (idx + 1) % keys.length;
+      state.activeTabId = keys[nextIdx];
+      layoutActiveTab(state);
+      broadcastState(state);
+    }
+  } else if (ctrl && !shift && !alt && /^[1-9]$/.test(key)) {
+    e.preventDefault();
+    const keys = Array.from(state.tabs.keys());
+    const targetIdx = key === '9' ? keys.length - 1 : Math.min(Number(key) - 1, keys.length - 1);
+    if (keys[targetIdx]) {
+      state.activeTabId = keys[targetIdx];
+      layoutActiveTab(state);
+      broadcastState(state);
+    }
+  } else if ((ctrl && !shift && key === 'l') || (alt && key === 'd') || key === 'f6') {
+    e.preventDefault();
+    state.win.webContents.focus();
+    state.win.webContents.send('syntax:focus-omnibox');
+  } else if ((ctrl && !alt && key === 'r') || key === 'f5') {
+    e.preventDefault();
+    if (wc) shift ? wc.reloadIgnoringCache() : wc.reload();
+  } else if (alt && key === 'arrowleft') {
+    e.preventDefault();
+    if (wc && wc.navigationHistory.canGoBack()) wc.navigationHistory.goBack();
+  } else if (alt && key === 'arrowright') {
+    e.preventDefault();
+    if (wc && wc.navigationHistory.canGoForward()) wc.navigationHistory.goForward();
+  } else if (ctrl && !shift && key === 'd') {
+    e.preventDefault();
+    if (tab && !tab.url.startsWith('syntax://')) {
+      const idx = bookmarks.findIndex((b) => b.url === tab.url);
+      if (idx >= 0) bookmarks.splice(idx, 1);
+      else bookmarks.unshift({ title: tab.title || tab.url, url: tab.url });
+      writeJson(getDataFile('bookmarks.json'), bookmarks);
+      broadcastState(state);
+    }
+  } else if (ctrl && !shift && key === 'h') {
+    e.preventDefault();
+    if (wc) wc.loadURL(resolveInputToTarget('syntax://history').targetUrl);
+  } else if (ctrl && !shift && key === 'j') {
+    e.preventDefault();
+    if (wc) wc.loadURL(resolveInputToTarget('syntax://downloads').targetUrl);
+  } else if (ctrl && !shift && key === 'f') {
+    e.preventDefault();
+    state.findOpen = true;
+    state.win.webContents.focus();
+    layoutActiveTab(state);
+    broadcastState(state);
+  } else if (ctrl && !shift && key === 'n') {
+    e.preventDefault();
+    createBrowserWindow(false);
+  } else if (ctrl && shift && key === 'n') {
+    e.preventDefault();
+    createBrowserWindow(true);
+  } else if (ctrl && (key === '=' || key === '+')) {
+    e.preventDefault();
+    if (wc) wc.setZoomFactor(Math.min(2.5, wc.getZoomFactor() + 0.1));
+  } else if (ctrl && key === '-') {
+    e.preventDefault();
+    if (wc) wc.setZoomFactor(Math.max(0.5, wc.getZoomFactor() - 0.1));
+  } else if (ctrl && key === '0') {
+    e.preventDefault();
+    if (wc) wc.setZoomFactor(1);
+  } else if (key === 'f12' || (ctrl && shift && key === 'i')) {
+    e.preventDefault();
+    if (wc) {
+      if (wc.isDevToolsOpened()) wc.closeDevTools();
+      else wc.openDevTools({ mode: 'detach' });
+    }
+  }
 }
 
 function broadcastState(state) {
@@ -433,18 +543,7 @@ app.whenReady().then(() => {
 
   ipcMain.on('syntax:close-tab', (e, tabId) => {
     const st = getStateForEvent(e);
-    if (!st || !st.tabs.has(tabId)) return;
-    const tab = st.tabs.get(tabId);
-    st.win.contentView.removeChildView(tab.view);
-    try { tab.view.webContents.close(); } catch { /* ignore */ }
-    st.tabs.delete(tabId);
-    if (st.tabs.size === 0) createTab(st, 'syntax://newtab', true);
-    else if (st.activeTabId === tabId) {
-      const keys = Array.from(st.tabs.keys());
-      st.activeTabId = keys[keys.length - 1];
-      layoutActiveTab(st);
-    }
-    broadcastState(st);
+    closeTabById(st, tabId);
   });
 
   ipcMain.on('syntax:tab-action', (e, { tabId, action }) => {

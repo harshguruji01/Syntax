@@ -115,6 +115,10 @@
   }
 
   window.syntaxAPI.onState(renderState);
+  window.syntaxAPI.onFocusOmnibox(() => {
+    omniboxInput.focus();
+    omniboxInput.select();
+  });
 
   newTabBtn.addEventListener('click', () => window.syntaxAPI.newTab('syntax://newtab'));
   pinTabBtn.addEventListener('click', () => window.syntaxAPI.tabAction(currentState?.activeTabId, 'pin'));
