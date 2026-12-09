@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmarks — Syntax Browser</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a class="nav-pill" href="syntax://newtab">New Tab</a>
+      <a class="nav-pill" href="syntax://settings">Settings</a>
+      <a class="nav-pill active" href="syntax://bookmarks">Bookmarks</a>
+      <a class="nav-pill" href="syntax://history">History</a>
+      <a class="nav-pill" href="syntax://downloads">Downloads</a>
+      <a class="nav-pill" href="syntax://about">About</a>
+    </nav>
+
+    <h1>Saved Bookmarks</h1>
+    <p class="muted">Stored locally on your device. Click ★ in the address bar on any site to save.</p>
+    <div class="card" id="bookmarksList">Loading...</div>
+  </div>
+
+  <script>
+    (async () => {
+      document.querySelectorAll('.nav-pill').forEach((a) => {
+        a.addEventListener('click', (e) => { e.preventDefault(); window.syntaxAPI.navigate(a.getAttribute('href')); });
+      });
+
+      const state = await window.syntaxAPI.getState();
+      document.documentElement.setAttribute('data-theme', state.settings?.theme || 'dark');
+      const listEl = document.getElementById('bookmarksList');
+
+      function render(items) {
+        if (!items.length) {
+          listEl.innerHTML = '<div class="muted">No bookmarks saved yet.</div>';
+          return;
+        }
+        listEl.innerHTML = '';
+        for (const b of items) {
+          const row = document.createElement('div');
+          row.className = 'row';
+          const left = document.createElement('div');
+          left.innerHTML = `<a href="${b.url}"><strong>${b.title}</strong></a><div class="muted">${b.url}</div>`;
+          left.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); window.syntaxAPI.navigate(b.url); });
+
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'btn';
+          rm.textContent = 'Remove';
+          rm.addEventListener('click', async () => {
+            const next = await window.syntaxAPI.removeBookmark(b.url);
+            render(next);
+          });
+          row.append(left, rm);
+          listEl.appendChild(row);
+        }
+      }
+      render(state.bookmarks || []);
+    })();
+  </script>
+</body>
+</html>

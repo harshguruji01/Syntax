@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Syntax Browser</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a class="nav-pill" href="syntax://newtab">New Tab</a>
+      <a class="nav-pill" href="syntax://settings">Settings</a>
+      <a class="nav-pill" href="syntax://bookmarks">Bookmarks</a>
+      <a class="nav-pill" href="syntax://history">History</a>
+      <a class="nav-pill" href="syntax://downloads">Downloads</a>
+      <a class="nav-pill active" href="syntax://about">About</a>
+    </nav>
+
+    <div class="card" style="display:flex;align-items:center;gap:18px;">
+      <img src="../../../assets/logo.png" alt="Syntax" style="width:64px;height:64px;border-radius:14px;" />
+      <div>
+        <h1 style="margin:0 0 4px;">Syntax Browser</h1>
+        <div class="muted" id="verLine">Loading version...</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Engine &amp; Update Check</h2>
+      <div class="row"><span>Syntax Version</span><strong id="vSyntax">-</strong></div>
+      <div class="row"><span>Chromium Engine</span><strong id="vChrome">-</strong></div>
+      <div class="row"><span>Electron Runtime</span><strong id="vElectron">-</strong></div>
+      <div class="row">
+        <span>Official Manifest (<code>syntax.webguruji.online/version.json</code>)</span>
+        <strong id="updateStatus">Checking...</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Official Links</h2>
+      <p class="muted">
+        <a href="https://syntax.webguruji.online/">Official Website</a> &bull;
+        <a href="https://syntax.webguruji.online/privacy-policy/">Privacy Policy</a> &bull;
+        <a href="https://syntax.webguruji.online/terms/">Terms of Service</a> &bull;
+        <a href="https://syntax.webguruji.online/support/">Support</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (async () => {
+      document.querySelectorAll('.nav-pill').forEach((a) => {
+        a.addEventListener('click', (e) => { e.preventDefault(); window.syntaxAPI.navigate(a.getAttribute('href')); });
+      });
+
+      const state = await window.syntaxAPI.getState();
+      document.documentElement.setAttribute('data-theme', state.settings?.theme || 'dark');
+      document.getElementById('verLine').textContent = `Version ${state.versions.syntax} • Built by HarshGuruJi`;
+      document.getElementById('vSyntax').textContent = state.versions.syntax;
+      document.getElementById('vChrome').textContent = state.versions.chrome;
+      document.getElementById('vElectron').textContent = state.versions.electron;
+
+      try {
+        const res = await fetch('https://syntax.webguruji.online/version.json');
+        const data = await res.json();
+        document.getElementById('updateStatus').textContent = `Latest: ${data.latest_version} (${data.status})`;
+      } catch {
+        document.getElementById('updateStatus').textContent = 'Offline / Could not reach manifest';
+      }
+    })();
+  </script>
+</body>
+</html>

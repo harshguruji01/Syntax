@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syntax Browser</title>
+  <link rel="stylesheet" href="chrome.css" />
+</head>
+<body>
+  <div class="chrome-shell" id="chromeShell">
+    <!-- Tab Strip (38px) -->
+    <div class="tab-strip">
+      <div class="brand-pill" title="Syntax Browser v0.9.0-beta">
+        <img src="../../assets/logo.png" alt="Syntax" />
+        <span class="private-badge" id="privateBadge" hidden>Private</span>
+      </div>
+      <div class="tabs-scroll" id="tabsContainer" role="tablist" aria-label="Browser tabs"></div>
+      <button type="button" class="tab-add-btn" id="newTabBtn" title="New Tab (Ctrl+T)" aria-label="New Tab">+</button>
+      <div class="strip-right-actions">
+        <button type="button" class="strip-icon-btn" id="privateWinBtn" title="New Private Window (Ctrl+Shift+N)">🕶️</button>
+      </div>
+    </div>
+
+    <!-- Navigation & Omnibox Toolbar (54px) -->
+    <div class="nav-toolbar">
+      <div class="nav-controls">
+        <button type="button" class="tool-btn" id="backBtn" title="Back" aria-label="Back">←</button>
+        <button type="button" class="tool-btn" id="forwardBtn" title="Forward" aria-label="Forward">→</button>
+        <button type="button" class="tool-btn" id="reloadBtn" title="Reload (Ctrl+R)" aria-label="Reload">↻</button>
+        <button type="button" class="tool-btn" id="homeBtn" title="Home (syntax://newtab)" aria-label="Home">🏠</button>
+      </div>
+
+      <div class="omnibox-wrap">
+        <form id="omniboxForm" class="omnibox-form" autocomplete="off">
+          <span class="scheme-icon" id="schemeIcon" title="Connection status">🔍</span>
+          <input type="text" id="omniboxInput" placeholder="Search with Google or enter URL / syntax://..." aria-label="Address bar and Google search" spellcheck="false" />
+          <button type="button" class="omnibox-star" id="bookmarkBtn" title="Bookmark this page (Ctrl+D)" aria-label="Bookmark this page">☆</button>
+        </form>
+        <div class="suggest-dropdown" id="suggestDropdown" hidden></div>
+      </div>
+
+      <div class="toolbar-right">
+        <button type="button" class="shield-btn" id="shieldBtn" title="Toggle Syntax Shield tracker blocker">
+          <span>🛡️</span>
+          <span id="shieldCount">0</span>
+        </button>
+        <button type="button" class="tool-btn" id="bookmarksPageBtn" title="Bookmarks (syntax://bookmarks)">★</button>
+        <button type="button" class="tool-btn" id="downloadsPageBtn" title="Downloads (Ctrl+J)">⬇</button>
+        <button type="button" class="tool-btn" id="historyPageBtn" title="History (Ctrl+H)">🕒</button>
+        <button type="button" class="tool-btn" id="settingsPageBtn" title="Settings (syntax://settings)">⚙️</button>
+      </div>
+    </div>
+  </div>
+  <script src="chrome.js"></script>
+</body>
+</html>

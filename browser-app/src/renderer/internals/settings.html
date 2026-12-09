@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Syntax Browser</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a class="nav-pill" href="syntax://newtab">New Tab</a>
+      <a class="nav-pill active" href="syntax://settings">Settings</a>
+      <a class="nav-pill" href="syntax://bookmarks">Bookmarks</a>
+      <a class="nav-pill" href="syntax://history">History</a>
+      <a class="nav-pill" href="syntax://downloads">Downloads</a>
+      <a class="nav-pill" href="syntax://about">About</a>
+    </nav>
+
+    <h1>Browser Settings</h1>
+    <p class="muted">Configure search engine, theme, and privacy protections. Changes save automatically.</p>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <strong>Default Search Engine</strong>
+          <div class="muted">Used for Omnibox and New Tab searches (Google by default).</div>
+        </div>
+        <select id="searchEngineSelect">
+          <option value="google">Google</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="bing">Bing</option>
+          <option value="brave">Brave Search</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div>
+          <strong>Appearance Theme</strong>
+          <div class="muted">Switch between Dark Glass and Clean Light UI.</div>
+        </div>
+        <select id="themeSelect">
+          <option value="dark">Dark Mode</option>
+          <option value="light">Light Mode</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div>
+          <strong>Syntax Shield (Tracker Blocker)</strong>
+          <div class="muted">Blocks common third-party analytics and ad trackers.</div>
+        </div>
+        <input type="checkbox" id="shieldToggle" style="width:20px;height:20px;cursor:pointer;" />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <strong>Clear Browsing History</strong>
+          <div class="muted">Remove locally stored visited URLs from this device.</div>
+        </div>
+        <button type="button" class="btn" id="clearHistoryBtn">Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (async () => {
+      document.querySelectorAll('.nav-pill').forEach((a) => {
+        a.addEventListener('click', (e) => { e.preventDefault(); window.syntaxAPI.navigate(a.getAttribute('href')); });
+      });
+
+      const state = await window.syntaxAPI.getState();
+      const s = state.settings;
+      document.documentElement.setAttribute('data-theme', s.theme || 'dark');
+
+      const engineSel = document.getElementById('searchEngineSelect');
+      const themeSel = document.getElementById('themeSelect');
+      const shieldChk = document.getElementById('shieldToggle');
+
+      engineSel.value = s.searchEngine || 'google';
+      themeSel.value = s.theme || 'dark';
+      shieldChk.checked = Boolean(s.shieldEnabled);
+
+      engineSel.addEventListener('change', () => window.syntaxAPI.updateSettings({ searchEngine: engineSel.value }));
+      themeSel.addEventListener('change', async () => {
+        await window.syntaxAPI.updateSettings({ theme: themeSel.value });
+        document.documentElement.setAttribute('data-theme', themeSel.value);
+      });
+      shieldChk.addEventListener('change', () => window.syntaxAPI.updateSettings({ shieldEnabled: shieldChk.checked }));
+
+      document.getElementById('clearHistoryBtn').addEventListener('click', async (e) => {
+        await window.syntaxAPI.clearHistory();
+        e.target.textContent = 'History Cleared!';
+      });
+    })();
+  </script>
+</body>
+</html>

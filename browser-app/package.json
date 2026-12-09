@@ -1,0 +1,40 @@
+{
+  "name": "syntax-browser",
+  "productName": "Syntax Browser",
+  "version": "0.9.0-beta",
+  "description": "Syntax Browser by HarshGuruJi — Fast, private, lightweight Chromium-powered browser with Google default search and syntax:// internals.",
+  "main": "src/main.js",
+  "author": "Harsh Patel (HarshGuruJi)",
+  "license": "BSD-3-Clause",
+  "scripts": {
+    "start": "electron .",
+    "check": "node -c src/main.js && node -c src/preload.js",
+    "build:win": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.harshguruji.syntax",
+    "productName": "Syntax Browser",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/logo.png",
+      "artifactName": "syntax-browser-${version}-win-${arch}.${ext}"
+    }
+  }
+}

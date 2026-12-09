@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downloads — Syntax Browser</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a class="nav-pill" href="syntax://newtab">New Tab</a>
+      <a class="nav-pill" href="syntax://settings">Settings</a>
+      <a class="nav-pill" href="syntax://bookmarks">Bookmarks</a>
+      <a class="nav-pill" href="syntax://history">History</a>
+      <a class="nav-pill active" href="syntax://downloads">Downloads</a>
+      <a class="nav-pill" href="syntax://about">About</a>
+    </nav>
+
+    <h1>Download Manager</h1>
+    <p class="muted">Files downloaded during your browsing sessions.</p>
+    <div class="card" id="downloadsList">Loading...</div>
+  </div>
+
+  <script>
+    (async () => {
+      document.querySelectorAll('.nav-pill').forEach((a) => {
+        a.addEventListener('click', (e) => { e.preventDefault(); window.syntaxAPI.navigate(a.getAttribute('href')); });
+      });
+
+      const state = await window.syntaxAPI.getState();
+      document.documentElement.setAttribute('data-theme', state.settings?.theme || 'dark');
+      const listEl = document.getElementById('downloadsList');
+      const items = state.downloads || [];
+
+      if (!items.length) {
+        listEl.innerHTML = '<div class="muted">No downloads yet.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      for (const d of items) {
+        const row = document.createElement('div');
+        row.className = 'row';
+        const mb = d.totalBytes ? `${(d.totalBytes / 1048576).toFixed(2)} MB` : 'Unknown size';
+        const left = document.createElement('div');
+        left.innerHTML = `<strong>${d.filename}</strong><div class="muted">${d.state} • ${mb} • ${d.url}</div>`;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn';
+        btn.textContent = 'Show in Folder';
+        btn.disabled = !d.savePath;
+        btn.addEventListener('click', () => window.syntaxAPI.showDownload(d.savePath));
+        row.append(left, btn);
+        listEl.appendChild(row);
+      }
+    })();
+  </script>
+</body>
+</html>

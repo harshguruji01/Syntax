@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History — Syntax Browser</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a class="nav-pill" href="syntax://newtab">New Tab</a>
+      <a class="nav-pill" href="syntax://settings">Settings</a>
+      <a class="nav-pill" href="syntax://bookmarks">Bookmarks</a>
+      <a class="nav-pill active" href="syntax://history">History</a>
+      <a class="nav-pill" href="syntax://downloads">Downloads</a>
+      <a class="nav-pill" href="syntax://about">About</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+      <div>
+        <h1 style="margin:0 0 4px;">Browsing History</h1>
+        <p class="muted" style="margin:0;">Local-only history (never synced or uploaded).</p>
+      </div>
+      <button type="button" class="btn" id="clearBtn">Clear All</button>
+    </div>
+
+    <div class="card" id="historyList">Loading...</div>
+  </div>
+
+  <script>
+    (async () => {
+      document.querySelectorAll('.nav-pill').forEach((a) => {
+        a.addEventListener('click', (e) => { e.preventDefault(); window.syntaxAPI.navigate(a.getAttribute('href')); });
+      });
+
+      const state = await window.syntaxAPI.getState();
+      document.documentElement.setAttribute('data-theme', state.settings?.theme || 'dark');
+      const listEl = document.getElementById('historyList');
+
+      function render(items) {
+        if (!items.length) {
+          listEl.innerHTML = '<div class="muted">History is empty.</div>';
+          return;
+        }
+        listEl.innerHTML = '';
+        for (const h of items.slice(0, 100)) {
+          const row = document.createElement('div');
+          row.className = 'row';
+          const left = document.createElement('div');
+          left.innerHTML = `<a href="${h.url}"><strong>${h.title || h.url}</strong></a><div class="muted">${h.url}</div>`;
+          left.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); window.syntaxAPI.navigate(h.url); });
+          const time = document.createElement('span');
+          time.className = 'muted';
+          time.textContent = new Date(h.time).toLocaleString();
+          row.append(left, time);
+          listEl.appendChild(row);
+        }
+      }
+      render(state.history || []);
+
+      document.getElementById('clearBtn').addEventListener('click', async () => {
+        await window.syntaxAPI.clearHistory();
+        render([]);
+      });
+    })();
+  </script>
+</body>
+</html>

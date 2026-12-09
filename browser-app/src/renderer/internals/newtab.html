@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Tab — Syntax Browser</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .ntp-center {
+      min-height: calc(100vh - 40px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .ntp-logo { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 14px; }
+    .ntp-title { font-size: 28px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .ntp-sub { color: var(--text-muted); font-size: 14px; margin: 0 0 26px; }
+    .ntp-search-form {
+      display: flex;
+      align-items: center;
+      width: min(620px, 100%);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 8px 6px 18px;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .ntp-search-form:focus-within { border-color: var(--accent); }
+    .ntp-search-form input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 15.5px;
+      padding: 8px 0;
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 150px));
+      gap: 12px;
+      width: min(640px, 100%);
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 16px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tile:hover { border-color: var(--accent); text-decoration: none; }
+    .tile span { font-size: 11.5px; color: var(--text-muted); font-weight: 400; }
+    @media (max-width: 600px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <main class="ntp-center">
+    <img src="../../../assets/logo.png" alt="Syntax Browser" class="ntp-logo" />
+    <h1 class="ntp-title">Syntax Browser</h1>
+    <p class="ntp-sub" id="engineSubtitle">v0.9.0-beta • Default Search: Google • Zero Telemetry</p>
+
+    <form class="ntp-search-form" id="ntpSearchForm">
+      <span aria-hidden="true">🔍</span>
+      <input type="text" id="ntpSearchInput" placeholder="Search Google or type a URL..." autofocus autocomplete="off" />
+      <button type="submit" class="btn btn-primary" style="border-radius:999px;">Search</button>
+    </form>
+
+    <div class="tiles">
+      <a class="tile" href="https://www.google.com/">🔎 Google<span>Web Search</span></a>
+      <a class="tile" href="https://syntax.webguruji.online/">⚡ Syntax Portal<span>Official Docs</span></a>
+      <a class="tile" href="https://webguruji.online/">🌐 HarshGuruJi<span>Main Hub</span></a>
+      <a class="tile" href="https://github.com/harshguruji01/Syntax">💻 GitHub<span>Source Repo</span></a>
+    </div>
+
+    <div style="margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13px;">
+      <a href="syntax://settings" data-internal="syntax://settings">⚙️ Settings</a>
+      <a href="syntax://bookmarks" data-internal="syntax://bookmarks">★ Bookmarks</a>
+      <a href="syntax://history" data-internal="syntax://history">🕒 History</a>
+      <a href="syntax://downloads" data-internal="syntax://downloads">⬇ Downloads</a>
+      <a href="syntax://about" data-internal="syntax://about">ℹ️ About Syntax</a>
+    </div>
+  </main>
+
+  <script>
+    (async () => {
+      const state = await window.syntaxAPI.getState();
+      document.documentElement.setAttribute('data-theme', state.settings?.theme || 'dark');
+      const eng = state.searchEngines?.[state.settings?.searchEngine || 'google']?.name || 'Google';
+      document.getElementById('engineSubtitle').textContent = `v${state.versions.syntax} • Default Search: ${eng} • Shield: ${state.settings.shieldEnabled ? 'ON' : 'OFF'}`;
+      document.getElementById('ntpSearchInput').placeholder = `Search ${eng} or type a URL...`;
+
+      document.getElementById('ntpSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = document.getElementById('ntpSearchInput').value.trim();
+        if (q) window.syntaxAPI.navigate(q);
+      });
+
+      document.querySelectorAll('[data-internal]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.syntaxAPI.navigate(a.getAttribute('data-internal'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

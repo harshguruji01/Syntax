@@ -1,0 +1,3 @@
+browser-app/node_modules/
+browser-app/dist/
+*.log
