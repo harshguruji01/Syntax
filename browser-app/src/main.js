@@ -232,9 +232,14 @@ function createTab(state, rawUrl = 'syntax://newtab', activate = true) {
     tab.canGoBack = wc.navigationHistory.canGoBack();
     tab.canGoForward = wc.navigationHistory.canGoForward();
     if (!state.isPrivate && !cleanUrl.startsWith('syntax://')) {
-      historyLog.unshift({ url: cleanUrl, title: tab.title || cleanUrl, time: Date.now() });
-      historyLog = historyLog.slice(0, 300);
-      writeJson(getDataFile('history.json'), historyLog);
+      if (!historyLog.length || historyLog[0].url !== cleanUrl) {
+        historyLog.unshift({ url: cleanUrl, title: tab.title || cleanUrl, time: Date.now() });
+        historyLog = historyLog.slice(0, 300);
+        writeJson(getDataFile('history.json'), historyLog);
+      } else {
+        historyLog[0].time = Date.now();
+        writeJson(getDataFile('history.json'), historyLog);
+      }
     }
     broadcastState(state);
   });
@@ -488,6 +493,12 @@ app.whenReady().then(() => {
     historyLog = [];
     writeJson(getDataFile('history.json'), historyLog);
     return true;
+  });
+
+  ipcMain.handle('syntax:remove-history-item', (_e, targetTime) => {
+    historyLog = historyLog.filter((h) => h.time !== targetTime);
+    writeJson(getDataFile('history.json'), historyLog);
+    return historyLog;
   });
 
   ipcMain.handle('syntax:show-download', (_e, savePath) => {

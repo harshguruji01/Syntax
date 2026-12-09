@@ -17,15 +17,18 @@
       <a class="nav-pill" href="syntax://about">About</a>
     </nav>
 
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
       <div>
-        <h1 style="margin:0 0 4px;">Browsing History</h1>
-        <p class="muted" style="margin:0;">Local-only history (never synced or uploaded).</p>
+        <h1 style="margin:0 0 4px;font-size:22px;">Browsing History</h1>
+        <p class="muted" style="margin:0;">Compact local history (stored only on this device).</p>
       </div>
-      <button type="button" class="btn" id="clearBtn">Clear All</button>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="text" id="filterInput" placeholder="Filter history..." aria-label="Filter history" style="width:200px;" />
+        <button type="button" class="btn" id="clearBtn">Clear All</button>
+      </div>
     </div>
 
-    <div class="card" id="historyList">Loading...</div>
+    <div class="card" id="historyList" style="padding:10px 14px;">Loading...</div>
   </div>
 
   <script>
@@ -37,31 +40,81 @@
       const state = await window.syntaxAPI.getState();
       document.documentElement.setAttribute('data-theme', state.settings?.theme || 'dark');
       const listEl = document.getElementById('historyList');
+      const filterEl = document.getElementById('filterInput');
+      let allItems = state.history || [];
 
-      function render(items) {
+      function getHost(url) {
+        try { return new URL(url).hostname.replace(/^www\./, ''); }
+        catch { return 'web'; }
+      }
+
+      function formatTime(ts) {
+        const d = new Date(ts);
+        return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' • ' + d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+      }
+
+      function render() {
+        const q = filterEl.value.trim().toLowerCase();
+        const items = q
+          ? allItems.filter((h) => (h.title || '').toLowerCase().includes(q) || (h.url || '').toLowerCase().includes(q))
+          : allItems;
+
         if (!items.length) {
-          listEl.innerHTML = '<div class="muted">History is empty.</div>';
+          listEl.innerHTML = `<div class="muted" style="padding:14px 4px;">${q ? 'No matching history entries.' : 'History is empty.'}</div>`;
           return;
         }
         listEl.innerHTML = '';
-        for (const h of items.slice(0, 100)) {
+        for (const h of items.slice(0, 120)) {
           const row = document.createElement('div');
-          row.className = 'row';
-          const left = document.createElement('div');
-          left.innerHTML = `<a href="${h.url}"><strong>${h.title || h.url}</strong></a><div class="muted">${h.url}</div>`;
-          left.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); window.syntaxAPI.navigate(h.url); });
+          row.className = 'row-compact';
+
+          const main = document.createElement('div');
+          main.className = 'row-main';
+
+          const pill = document.createElement('span');
+          pill.className = 'domain-pill';
+          pill.textContent = getHost(h.url);
+
+          const link = document.createElement('a');
+          link.className = 'ellipsis-link';
+          link.href = h.url;
+          link.title = h.url;
+          link.textContent = (h.title && h.title !== h.url) ? h.title : h.url;
+          link.addEventListener('click', (e) => { e.preventDefault(); window.syntaxAPI.navigate(h.url); });
+
+          main.append(pill, link);
+
+          const meta = document.createElement('div');
+          meta.className = 'row-meta';
+
           const time = document.createElement('span');
-          time.className = 'muted';
-          time.textContent = new Date(h.time).toLocaleString();
-          row.append(left, time);
+          time.className = 'time-tag';
+          time.textContent = formatTime(h.time);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'icon-del-btn';
+          delBtn.title = 'Remove entry';
+          delBtn.setAttribute('aria-label', 'Remove entry');
+          delBtn.textContent = '×';
+          delBtn.addEventListener('click', async () => {
+            allItems = await window.syntaxAPI.removeHistoryItem(h.time);
+            render();
+          });
+
+          meta.append(time, delBtn);
+          row.append(main, meta);
           listEl.appendChild(row);
         }
       }
-      render(state.history || []);
+
+      render();
+      filterEl.addEventListener('input', render);
 
       document.getElementById('clearBtn').addEventListener('click', async () => {
         await window.syntaxAPI.clearHistory();
-        render([]);
+        allItems = [];
+        render();
       });
     })();
   </script>

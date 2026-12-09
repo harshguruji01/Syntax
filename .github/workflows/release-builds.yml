@@ -1,0 +1,78 @@
+name: Build Syntax Browser Releases
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-desktop:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            cmd: npm run build:win
+          - os: ubuntu-latest
+            cmd: npm run build:linux
+          - os: macos-latest
+            cmd: npm run build:mac
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: browser-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: ${{ matrix.cmd }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: |
+            browser-app/dist/*.zip
+            browser-app/dist/*.tar.gz
+            browser-app/dist/*.exe
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Build Android APK
+        working-directory: android-app
+        run: gradle assembleDebug --no-daemon
+      - name: Rename APK
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk syntax-browser-0.9.0-beta-android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: syntax-browser-0.9.0-beta-android.apk
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-desktop, build-android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Generate SHA256SUMS
+        run: |
+          cd artifacts
+          sha256sum * > SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*

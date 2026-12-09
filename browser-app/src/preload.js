@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld('syntaxAPI', {
   removeBookmark: (url) => ipcRenderer.invoke('syntax:remove-bookmark', url),
   updateSettings: (patch) => ipcRenderer.invoke('syntax:update-settings', patch),
   clearHistory: () => ipcRenderer.invoke('syntax:clear-history'),
+  removeHistoryItem: (time) => ipcRenderer.invoke('syntax:remove-history-item', time),
   showDownload: (savePath) => ipcRenderer.invoke('syntax:show-download', savePath),
   suggest: (q) => ipcRenderer.invoke('syntax:suggest', q)
 });

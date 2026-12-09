@@ -1,3 +1,7 @@
 browser-app/node_modules/
 browser-app/dist/
 *.log
+android-app/.gradle/
+android-app/app/build/
+android-app/build/
+android-app/local.properties
