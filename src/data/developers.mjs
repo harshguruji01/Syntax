@@ -149,9 +149,9 @@ export const developerRoutes = [
       <div class="prose">
         <h2>Ways to Contribute</h2>
         <ul>
-          <li><strong>Report Bugs:</strong> Share reproducible steps via <a href="/support/report-a-bug/">Bug Reporting</a> or GitHub Issues.</li>
+          <li><strong>Report Bugs:</strong> Share reproducible steps via <a href="/support/report-a-bug/">Bug Reporting</a>.</li>
           <li><strong>Improve Documentation:</strong> Suggest clearer guides or corrections for <code>syntax.webguruji.online/docs/</code>.</li>
-          <li><strong>Code &amp; Patches:</strong> Fork <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">harshguruji01/Syntax</a> and submit pull requests.</li>
+          <li><strong>Code &amp; Patches:</strong> Review our <a href="/source-code/">Source Code</a> guidelines and submit improvements.</li>
           <li><strong>Translations:</strong> Help localize UI strings—see <a href="/community/translations/">Translations</a>.</li>
         </ul>
       </div>
@@ -188,15 +188,15 @@ export const developerRoutes = [
     url: '/source-code/',
     title: 'Source Code & Build Info',
     h1: 'Source Code & Build Architecture',
-    description: 'Explore the Syntax Browser GitHub repository, Chromium GN build flags, and overlay structure.',
+    description: 'Explore Syntax Browser open-source architecture, build flags, and overlay structure.',
     category: 'Developers',
     breadcrumbs: [{ label: 'Source Code' }],
     badge: 'Repository',
     intro: 'Official source repository and Chromium customization blueprint.',
     bodyHtml: `
       <div class="prose">
-        <h2>Official Repository</h2>
-        <p>Source files, web portal code, and Chromium customization blueprints are hosted at <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">https://github.com/harshguruji01/Syntax</a>.</p>
+        <h2>Official Source Architecture</h2>
+        <p>Syntax Browser source blueprints, documentation, and build configurations are maintained by HarshGuruJi under open-source licensing. Contact our team via <a href="/contact/">/contact/</a> for contributor access details.</p>
         <h2>Target Release <code>args.gn</code> Configuration</h2>
         ${codeBlock(`is_official_build = true\nis_debug = false\nproprietary_codecs = true\nffmpeg_branding = "Chrome"\nenable_nacl = false`, 'gn', 'args.gn (Target Blueprint)')}
       </div>

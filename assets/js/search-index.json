@@ -13,7 +13,7 @@
     "description": "Learn about Syntax Browser, its creator HarshGuruJi, and the vision behind a fast, privacy-first Chromium browser.",
     "category": "Company",
     "keywords": "",
-    "excerpt": "Project Overview Syntax Browser (short name: Syntax ) is an upcoming Chromium-based web browser built to give everyday users and developers modern web compatibility without background telemetry, ad-tech bloat, or forced account sign-ins. Managed under the com.harshguruji.syntax i"
+    "excerpt": "Project Overview Syntax Browser (short name: Syntax ) is an upcoming Chromium-based web browser built to give everyday users and developers modern web compatibility without background telemetry, ad-tech bloat, or forced account sign-ins. Created by HarshGuruJi, Syntax pairs upstr"
   },
   {
     "url": "/about/mission/",
@@ -37,7 +37,7 @@
     "description": "Official naming, logo usage, typography, and color palette for Syntax Browser.",
     "category": "Company",
     "keywords": "",
-    "excerpt": "Official Naming Field Official Value Full Name Syntax Browser Short Name Syntax Publisher HarshGuruJi Bundle / App ID com.harshguruji.syntax Official Domain https://syntax.webguruji.online/ Logo Assets Official raster and vector logos are hosted in /assets/img/ ( logo.png , logo."
+    "excerpt": "Official Naming Field Official Value Full Name Syntax Browser Short Name Syntax Publisher HarshGuruJi Official Domain https://syntax.webguruji.online/ Logo Assets Official raster and vector logos are hosted in /assets/img/ ( logo.png , logo.svg , and logo-wordmark.svg ). Do not d"
   },
   {
     "url": "/contact/",
@@ -197,7 +197,7 @@
     "description": "Direct APK download for Syntax Browser v0.9.0-beta on Android.",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "Android Package Details Field Value Package ID com.harshguruji.syntax Version 0.9.0-beta Minimum Android Android 7.0 (API 24)+ Download Download APK How to Install Tap Download Android APK above. Open the downloaded .apk file and allow installation from your browser if prompted. "
+    "excerpt": "Android Package Details Field Value Version 0.9.0-beta Minimum Android Android 7.0 (API 24)+ Download Download APK How to Install Tap Download Android APK above. Open the downloaded .apk file and allow installation from your browser if prompted. Launch Syntax Browser and tap Set "
   },
   {
     "url": "/downloads/ios/",
@@ -221,7 +221,7 @@
     "description": "Information about automated Nightly developer builds for Syntax Browser.",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "For most users, we recommend the v0.9.0-beta channel . Automated CI builds are available via our GitHub Actions workflows ."
+    "excerpt": "For most users, we recommend the v0.9.0-beta channel . Automated builds are published directly to our official download channels."
   },
   {
     "url": "/downloads/older-versions/",
@@ -229,7 +229,7 @@
     "description": "Archive of historical Syntax Browser releases.",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "v0.9.0-beta is our current public beta release. Visit GitHub Releases for all tagged versions."
+    "excerpt": "v0.9.0-beta is our current public beta release. Visit the Downloads Portal for the latest supported version."
   },
   {
     "url": "/downloads/checksums/",
@@ -445,7 +445,7 @@
     "description": "How to contribute code, documentation, bug reports, and translations to Syntax Browser.",
     "category": "Developers",
     "keywords": "",
-    "excerpt": "Ways to Contribute Report Bugs: Share reproducible steps via Bug Reporting or GitHub Issues. Improve Documentation: Suggest clearer guides or corrections for syntax.webguruji.online/docs/ . Code &amp; Patches: Fork harshguruji01/Syntax and submit pull requests. Translations: Help"
+    "excerpt": "Ways to Contribute Report Bugs: Share reproducible steps via Bug Reporting . Improve Documentation: Suggest clearer guides or corrections for syntax.webguruji.online/docs/ . Code &amp; Patches: Review our Source Code guidelines and submit improvements. Translations: Help localize"
   },
   {
     "url": "/open-source/",
@@ -458,10 +458,10 @@
   {
     "url": "/source-code/",
     "title": "Source Code & Build Architecture",
-    "description": "Explore the Syntax Browser GitHub repository, Chromium GN build flags, and overlay structure.",
+    "description": "Explore Syntax Browser open-source architecture, build flags, and overlay structure.",
     "category": "Developers",
     "keywords": "",
-    "excerpt": "Official Repository Source files, web portal code, and Chromium customization blueprints are hosted at https://github.com/harshguruji01/Syntax . Target Release args.gn Configuration args.gn (Target Blueprint) Copy is_official_build = true is_debug = false proprietary_codecs = tru"
+    "excerpt": "Official Source Architecture Syntax Browser source blueprints, documentation, and build configurations are maintained by HarshGuruJi under open-source licensing. Contact our team via /contact/ for contributor access details. Target Release args.gn Configuration args.gn (Target Bl"
   },
   {
     "url": "/release-notes/",
@@ -501,7 +501,7 @@
     "description": "Participate in public Syntax Browser discussions, architecture RFCs, and release feedback.",
     "category": "Community",
     "keywords": "",
-    "excerpt": "Where Discussions Live: Public repository discussions and issue threads are hosted on GitHub (harshguruji01/Syntax) . Reading is completely public; posting requires a free GitHub account. Active Discussion Topics v0.9.0-beta desktop testing priorities (Windows &amp; Linux). synta"
+    "excerpt": "Where Discussions Live: Public community discussions and issue threads are coordinated through the HarshGuruJi ecosystem and webguruji.online . Reading public documentation on this portal requires no account. Active Discussion Topics v0.9.0-beta desktop testing priorities (Window"
   },
   {
     "url": "/community/forum/",
@@ -509,7 +509,7 @@
     "description": "Information about community Q&A, peer support, and forum channels for Syntax Browser.",
     "category": "Community",
     "keywords": "",
-    "excerpt": "Forum Status: A dedicated web forum is not currently active on this portal. Community Q&amp;A is coordinated through GitHub Discussions and the HarshGuruJi Discord. Before Asking a Question Check our FAQ and Troubleshooting Guide —many common setup questions are already answered "
+    "excerpt": "Forum Status: A dedicated web forum is not currently active on this portal. Community Q&amp;A is coordinated through our Help Center and official HarshGuruJi community channels. Before Asking a Question Check our FAQ and Troubleshooting Guide —many common setup questions are alre"
   },
   {
     "url": "/community/events/",
@@ -533,7 +533,7 @@
     "description": "Recognition for contributors to Syntax Browser code, documentation, and testing.",
     "category": "Community",
     "keywords": "",
-    "excerpt": "Core Maintainer Harsh Patel (HarshGuruJi) — Founder, architecture, branding, and web portal. Community Contributors Verified contributors from GitHub pull requests, bug reports, and translations will be credited here as contributions are merged."
+    "excerpt": "Core Maintainer Harsh Patel (HarshGuruJi) — Founder, architecture, branding, and web portal. Community Contributors Verified contributors who submit accepted patches, bug reports, and translations will be credited here as contributions are merged."
   },
   {
     "url": "/community/translations/",
@@ -541,7 +541,7 @@
     "description": "Join localization efforts to make Syntax Browser and its documentation accessible in more languages.",
     "category": "Community",
     "keywords": "",
-    "excerpt": "Current Language Status The official website and initial v0.9.0-beta builds are authored in English . Community localization packs will be coordinated through our GitHub repository . How to Volunteer Let us know which language you would like to translate via the Contact page or F"
+    "excerpt": "Current Language Status The official website and initial v0.9.0-beta builds are authored in English . Community localization packs are coordinated through our contributor channels. How to Volunteer Let us know which language you would like to translate via the Contact page or Fee"
   },
   {
     "url": "/community/feedback/",
@@ -597,7 +597,7 @@
     "description": "Submit a bug report for Syntax Browser or the syntax.webguruji.online website.",
     "category": "Support",
     "keywords": "",
-    "excerpt": "Bug Report Form Summary / Title * Platform * Website (syntax.webguruji.online) Windows macOS Linux Other Steps to Reproduce &amp; Expected Behavior * Validate Bug Report Submission Notice: The automated ticket service is currently pending configuration. Please submit your bug rep"
+    "excerpt": "Bug Report Form Summary / Title * Platform * Website (syntax.webguruji.online) Windows macOS Linux Other Steps to Reproduce &amp; Expected Behavior * Validate Bug Report Submission Notice: The automated ticket service is currently pending configuration. Please reach our support t"
   },
   {
     "url": "/support/request-a-feature/",
@@ -605,7 +605,7 @@
     "description": "Propose new features, UI improvements, or developer tools for Syntax Browser.",
     "category": "Support",
     "keywords": "",
-    "excerpt": "Feature Proposal Feature Title * Area * Privacy &amp; Security UI &amp; New Tab Developer Tools Documentation Other Use Case &amp; Details * Validate Proposal Submission Notice: The automated proposal service is currently pending configuration. Please post feature proposals on Gi"
+    "excerpt": "Feature Proposal Feature Title * Area * Privacy &amp; Security UI &amp; New Tab Developer Tools Documentation Other Use Case &amp; Details * Validate Proposal Submission Notice: The automated proposal service is currently pending configuration. Please share your feature proposal "
   },
   {
     "url": "/support/contact/",
@@ -685,7 +685,7 @@
     "description": "Important disclaimers regarding upcoming pre-release builds and external links on syntax.webguruji.online.",
     "category": "Policies",
     "keywords": "",
-    "excerpt": "Pre-Release Software Syntax Browser is currently in active development ( v0.9.0-beta upcoming). Features, UI layouts, and platform timelines described on this site may evolve prior to 1.0 . External Links This website links to external resources such as GitHub and webguruji.onlin"
+    "excerpt": "Pre-Release Software Syntax Browser is currently in active development ( v0.9.0-beta upcoming). Features, UI layouts, and platform timelines described on this site may evolve prior to 1.0 . External Links This website links to external resources such as webguruji.online . We are "
   },
   {
     "url": "/policies/dmca/",

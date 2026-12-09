@@ -185,7 +185,7 @@ export const policyRoutes = [
         <h2>Pre-Release Software</h2>
         <p>Syntax Browser is currently in active development (<code>v0.9.0-beta</code> upcoming). Features, UI layouts, and platform timelines described on this site may evolve prior to <code>1.0</code>.</p>
         <h2>External Links</h2>
-        <p>This website links to external resources such as GitHub and <code>webguruji.online</code>. We are not responsible for the content or privacy practices of third-party websites.</p>
+        <p>This website links to external resources such as <code>webguruji.online</code>. We are not responsible for the content or privacy practices of third-party websites.</p>
       </div>
     `,
     related: [

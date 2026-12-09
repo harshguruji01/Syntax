@@ -124,7 +124,7 @@ export const companyRoutes = [
       <div class="prose">
         <h2 id="overview">Project Overview</h2>
         <p><strong>Syntax Browser</strong> (short name: <strong>Syntax</strong>) is an upcoming Chromium-based web browser built to give everyday users and developers modern web compatibility without background telemetry, ad-tech bloat, or forced account sign-ins.</p>
-        <p>Managed under the <code>com.harshguruji.syntax</code> identity, Syntax pairs upstream Chromium speed with custom <code>syntax://</code> internal surfaces and transparent documentation.</p>
+        <p>Created by HarshGuruJi, Syntax pairs upstream Chromium speed with custom <code>syntax://</code> internal surfaces and transparent documentation.</p>
 
         <h2 id="philosophy">Core Engineering Philosophy</h2>
         <ul>
@@ -212,7 +212,6 @@ export const companyRoutes = [
           ['Full Name', '<strong>Syntax Browser</strong>'],
           ['Short Name', '<strong>Syntax</strong>'],
           ['Publisher', 'HarshGuruJi'],
-          ['Bundle / App ID', '<code>com.harshguruji.syntax</code>'],
           ['Official Domain', '<code>https://syntax.webguruji.online/</code>']
         ])}
         <h2>Logo Assets</h2>
@@ -248,7 +247,7 @@ export const companyRoutes = [
             id: 'contactForm',
             title: 'Send a Message',
             submitLabel: 'Validate & Preview Submission',
-            noticeText: 'The direct email submission service is currently pending configuration. Please reach us directly via <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a> or open a discussion on <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub</a>.',
+            noticeText: 'The direct email submission service is currently pending configuration. Please reach us directly via <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a>.',
             fields: [
               { id: 'contactName', label: 'Your Name', type: 'text', required: true, placeholder: 'Harsh Patel' },
               { id: 'contactEmail', label: 'Email Address', type: 'email', required: true, placeholder: 'you@example.com' },
@@ -264,7 +263,6 @@ export const companyRoutes = [
             <li><strong>Bug Reports:</strong> <a href="/support/report-a-bug/">Bug Reporting Portal</a></li>
             <li><strong>Feature Requests:</strong> <a href="/support/request-a-feature/">Feature Request Form</a></li>
             <li><strong>Security Issues:</strong> <a href="/security/report-vulnerability/">Vulnerability Disclosure</a></li>
-            <li><strong>GitHub Repository:</strong> <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">harshguruji01/Syntax</a></li>
             <li><strong>HarshGuruJi Hub:</strong> <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a></li>
           </ul>
         </div>
@@ -297,7 +295,7 @@ export const companyRoutes = [
       </div>
     `,
     related: [
-      { title: 'Contribute', href: '/developers/contribute/', desc: 'Start contributing on GitHub.' },
+      { title: 'Contribute', href: '/developers/contribute/', desc: 'Start contributing to Syntax.' },
       { title: 'Team', href: '/about/team/', desc: 'Meet the project maintainers.' },
       { title: 'Contact', href: '/contact/', desc: 'Send us a collaboration inquiry.' }
     ]

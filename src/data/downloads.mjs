@@ -138,7 +138,6 @@ export const downloadRoutes = [
       <div class="prose">
         <h2>Android Package Details</h2>
         ${dataTable(['Field', 'Value'], [
-          ['Package ID', '<code>com.harshguruji.syntax</code>'],
           ['Version', '<code>0.9.0-beta</code>'],
           ['Minimum Android', 'Android 7.0 (API 24)+'],
           ['Download', `<a href="${REL}/syntax-browser-0.9.0-beta-android.apk" class="btn btn-primary btn-sm">Download APK</a>`]
@@ -216,7 +215,7 @@ export const downloadRoutes = [
     intro: 'Bleeding-edge builds compiled from the latest development commits.',
     bodyHtml: `
       <div class="prose">
-        <p>For most users, we recommend the <a href="/downloads/beta/">v0.9.0-beta channel</a>. Automated CI builds are available via our <a href="https://github.com/harshguruji01/Syntax/actions" target="_blank" rel="noopener">GitHub Actions workflows</a>.</p>
+        <p>For most users, we recommend the <a href="/downloads/beta/">v0.9.0-beta channel</a>. Automated builds are published directly to our official download channels.</p>
       </div>
     `,
     related: [
@@ -233,10 +232,10 @@ export const downloadRoutes = [
     category: 'Downloads',
     breadcrumbs: [{ label: 'Downloads', href: '/downloads/' }, { label: 'Older Versions' }],
     badge: 'Archive',
-    intro: 'Previous Syntax Browser releases are archived on GitHub Releases.',
+    intro: 'Previous Syntax Browser releases are archived in our release history.',
     bodyHtml: `
       <div class="prose">
-        <p><code>v0.9.0-beta</code> is our current public beta release. Visit <a href="https://github.com/harshguruji01/Syntax/releases" target="_blank" rel="noopener">GitHub Releases</a> for all tagged versions.</p>
+        <p><code>v0.9.0-beta</code> is our current public beta release. Visit the <a href="/downloads/">Downloads Portal</a> for the latest supported version.</p>
       </div>
     `,
     related: [

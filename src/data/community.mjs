@@ -63,7 +63,7 @@ export const communityRoutes = [
     intro: 'All public discussions are readable without creating an account on this site.',
     bodyHtml: `
       <div class="prose">
-        ${callout('Where Discussions Live', 'Public repository discussions and issue threads are hosted on <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub (harshguruji01/Syntax)</a>. Reading is completely public; posting requires a free GitHub account.')}
+        ${callout('Where Discussions Live', 'Public community discussions and issue threads are coordinated through the HarshGuruJi ecosystem and <a href="https://webguruji.online/" target="_blank" rel="noopener">webguruji.online</a>. Reading public documentation on this portal requires no account.')}
         <h2>Active Discussion Topics</h2>
         <ul>
           <li><code>v0.9.0-beta</code> desktop testing priorities (Windows &amp; Linux).</li>
@@ -89,7 +89,7 @@ export const communityRoutes = [
     intro: 'Get help from maintainers and fellow users, or browse answered questions.',
     bodyHtml: `
       <div class="prose">
-        ${callout('Forum Status', 'A dedicated web forum is not currently active on this portal. Community Q&amp;A is coordinated through <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub Discussions</a> and the HarshGuruJi Discord.')}
+        ${callout('Forum Status', 'A dedicated web forum is not currently active on this portal. Community Q&amp;A is coordinated through our <a href="/support/help-center/">Help Center</a> and official HarshGuruJi community channels.')}
         <h2>Before Asking a Question</h2>
         <p>Check our <a href="/docs/faq/">FAQ</a> and <a href="/docs/troubleshooting/">Troubleshooting Guide</a>—many common setup questions are already answered there.</p>
       </div>
@@ -162,7 +162,7 @@ export const communityRoutes = [
           <li><strong>Harsh Patel (HarshGuruJi)</strong> — Founder, architecture, branding, and web portal.</li>
         </ul>
         <h2>Community Contributors</h2>
-        <p>Verified contributors from <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub</a> pull requests, bug reports, and translations will be credited here as contributions are merged.</p>
+        <p>Verified contributors who submit accepted patches, bug reports, and translations will be credited here as contributions are merged.</p>
       </div>
     `,
     related: [
@@ -183,7 +183,7 @@ export const communityRoutes = [
     bodyHtml: `
       <div class="prose">
         <h2>Current Language Status</h2>
-        <p>The official website and initial <code>v0.9.0-beta</code> builds are authored in <strong>English</strong>. Community localization packs will be coordinated through our <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub repository</a>.</p>
+        <p>The official website and initial <code>v0.9.0-beta</code> builds are authored in <strong>English</strong>. Community localization packs are coordinated through our contributor channels.</p>
         <h2>How to Volunteer</h2>
         <p>Let us know which language you would like to translate via the <a href="/contact/">Contact page</a> or <a href="/community/feedback/">Feedback form</a>.</p>
       </div>
@@ -208,7 +208,7 @@ export const communityRoutes = [
         id: 'feedbackForm',
         title: 'Product & Website Feedback',
         submitLabel: 'Validate Feedback',
-        noticeText: 'The feedback submission service is currently pending configuration. Please share your feedback on <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub</a> or via <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a>.',
+        noticeText: 'The feedback submission service is currently pending configuration. Please share your feedback via <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a>.',
         fields: [
           { id: 'fbCategory', label: 'Feedback Area', type: 'select', required: true, options: ['Browser UI & Features', 'Privacy & Security', 'Documentation', 'Website Experience', 'Other'] },
           { id: 'fbEmail', label: 'Email (Optional)', type: 'email', required: false, placeholder: 'Optional for follow-up' },
