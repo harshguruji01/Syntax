@@ -31,7 +31,7 @@ export function renderHeader() {
           <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">Downloads ▾</button>
           <div class="nav-dropdown" role="menu">
             <a href="/downloads/"><strong>Downloads Portal</strong><span>All platforms &amp; channels</span></a>
-            <a href="/downloads/windows/"><strong>Windows</strong><span>x64 &amp; ARM64 upcoming builds</span></a>
+            <a href="/downloads/windows/"><strong>Windows</strong><span>64-bit ZIP &amp; portable</span></a>
             <a href="/downloads/macos/"><strong>macOS</strong><span>Apple Silicon &amp; Intel</span></a>
             <a href="/downloads/linux/"><strong>Linux</strong><span>.deb &amp; AppImage</span></a>
             <a href="/downloads/checksums/"><strong>Checksums &amp; Verify</strong><span>SHA-256 verification</span></a>

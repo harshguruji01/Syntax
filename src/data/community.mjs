@@ -236,7 +236,7 @@ export const communityRoutes = [
         ${dataTable(['Phase', 'Milestone', 'Status', 'Key Deliverables'], [
           ['Phase 1', 'Official Web Portal', '<span class="badge badge-active">Active</span>', '96 public routes, Docs Center, Search, Sitemaps, and Policies at <code>syntax.webguruji.online</code>.'],
           ['Phase 2', 'Chromium Fork &amp; Branding', '<span class="badge badge-coming">In Progress</span>', 'Custom <code>syntax://</code> scheme, logo replacement, and telemetry removal patches.'],
-          ['Phase 3', 'Public Beta (<code>v0.9.0-beta</code>)', '<span class="badge badge-coming">Upcoming</span>', 'Windows &amp; Linux beta builds with SHA-256 checksums.'],
+          ['Phase 3', 'Public Beta (<code>v0.9.0-beta</code>)', '<span class="badge badge-active">Live</span>', 'Downloadable builds for Windows, macOS, Linux &amp; Android with SHA-256 checksums.'],
           ['Phase 4', 'Syntax 1.0 Stable', '<span class="badge badge-planned">Planned</span>', 'macOS Universal DMG, auto-update checks via <code>version.json</code>, and stable release.'],
           ['Phase 5', 'Mobile &amp; Optional Sync', '<span class="badge badge-planned">Future</span>', 'Android/iOS evaluation and opt-in end-to-end encrypted sync.']
         ])}

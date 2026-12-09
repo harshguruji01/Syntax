@@ -250,15 +250,15 @@ export const productRoutes = [
     category: 'Product',
     breadcrumbs: [{ label: 'System Requirements' }],
     badge: 'Specifications',
-    intro: 'Target hardware and operating system requirements for upcoming Syntax Browser desktop builds.',
+    intro: 'Minimum and recommended hardware and operating system requirements for Syntax Browser v0.9.0-beta.',
     bodyHtml: `
       <div class="prose">
         ${dataTable(['Platform', 'Minimum OS', 'Architecture', 'Memory &amp; Disk'], [
           ['Windows', 'Windows 10 (64-bit) or Windows 11', 'x86_64 / ARM64', '4 GB RAM (8 GB rec.), 500 MB free'],
           ['macOS', 'macOS 12 Monterey or later', 'Apple Silicon (M1+) / Intel', '4 GB RAM (8 GB rec.), 600 MB free'],
           ['Linux', 'Ubuntu 20.04+, Debian 11+, Fedora 36+ (glibc 2.31+)', 'x86_64 / aarch64', '4 GB RAM (8 GB rec.), 500 MB free'],
-          ['Android', 'Status: Planned / Coming Soon', 'ARM64', 'TBD'],
-          ['iOS', 'Status: Planned / Coming Soon', 'ARM64', 'TBD']
+          ['Android', 'Android 7.0 (API 24) or later', 'ARM64 / x86_64', '2 GB RAM, 20 MB free'],
+          ['iOS', 'Status: Planned', 'ARM64', 'TBD']
         ])}
       </div>
     `,

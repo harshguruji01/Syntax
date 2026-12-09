@@ -66,7 +66,7 @@ export const developerRoutes = [
       <div class="prose">
         <h2>Public Update Manifest (<code>/version.json</code>)</h2>
         <p>Syntax Browser checks <code>https://syntax.webguruji.online/version.json</code> for release metadata instead of proprietary update servers:</p>
-        ${codeBlock(`{\n  "name": "Syntax Browser",\n  "short_name": "Syntax",\n  "publisher": "HarshGuruJi",\n  "status": "upcoming",\n  "latest_version": "0.9.0-beta",\n  "homepage": "https://syntax.webguruji.online/",\n  "download_url": "https://syntax.webguruji.online/download/",\n  "changelog_url": "https://syntax.webguruji.online/changelog/"\n}`, 'json', 'GET /version.json')}
+        ${codeBlock(`{\n  "name": "Syntax Browser",\n  "short_name": "Syntax",\n  "publisher": "HarshGuruJi",\n  "status": "beta",\n  "latest_version": "0.9.0-beta",\n  "homepage": "https://syntax.webguruji.online/",\n  "download_url": "https://syntax.webguruji.online/downloads/",\n  "changelog_url": "https://syntax.webguruji.online/changelog/"\n}`, 'json', 'GET /version.json')}
         <h2>Internal <code>syntax://</code> Scheme Mappings</h2>
         ${dataTable(['URL', 'Role', 'Status'], [
           ['<code>syntax://newtab</code>', 'New Tab Page', 'Planned in Chromium Fork'],
@@ -215,11 +215,11 @@ export const developerRoutes = [
     category: 'Developers',
     breadcrumbs: [{ label: 'Release Notes' }],
     badge: 'Releases',
-    intro: 'Track official version milestones and upcoming beta notes.',
+    intro: 'Track official version milestones and v0.9.0-beta release notes.',
     bodyHtml: `
       <div class="prose">
-        <h2>v0.9.0-beta (Upcoming)</h2>
-        <p>Initial public beta build in preparation for Windows and Linux, featuring custom <code>syntax://</code> scheme mapping, removed UMA/RLZ telemetry, and <code>version.json</code> update manifest integration.</p>
+        <h2>v0.9.0-beta (Public Beta Live)</h2>
+        <p>Public beta builds available for Windows, macOS, Linux, and Android with Google default search, Syntax Shield protection, compact History, and <code>syntax://</code> internals.</p>
         <h2>Web Portal Launch (Active)</h2>
         <p>Complete 96-route public portal, documentation center, policy directory, and site-wide search at <code>syntax.webguruji.online</code>.</p>
       </div>
@@ -234,7 +234,7 @@ export const developerRoutes = [
     url: '/changelog/',
     title: 'Changelog — Syntax Browser',
     h1: 'Changelog & Milestones',
-    description: 'Chronological changelog of Syntax Browser development, web infrastructure, and upcoming beta releases.',
+    description: 'Chronological changelog of Syntax Browser development, web infrastructure, and v0.9.0-beta releases.',
     category: 'Developers',
     breadcrumbs: [{ label: 'Changelog' }],
     badge: 'Timeline',
@@ -243,7 +243,7 @@ export const developerRoutes = [
       <div class="prose">
         ${dataTable(['Version / Milestone', 'Status', 'Highlights'], [
           ['<strong>Phase 1 — Official Web Portal</strong>', '<span class="badge badge-active">Active</span>', '96 public routes, Documentation Center, Search, XML/HTML Sitemaps, and legal policies live on <code>syntax.webguruji.online</code>.'],
-          ['<strong>v0.9.0-beta</strong>', '<span class="badge badge-coming">Upcoming</span>', 'First public desktop beta builds (Windows &amp; Linux), custom <code>syntax://</code> internals, and SHA-256 checksums.'],
+          ['<strong>v0.9.0-beta</strong>', '<span class="badge badge-active">Live</span>', 'Public beta builds for Windows, macOS, Linux &amp; Android with Google default search, Syntax Shield, and SHA-256 verification.'],
           ['<strong>v1.0.0 Stable</strong>', '<span class="badge badge-planned">Planned</span>', 'Cross-platform stable release with automated <code>version.json</code> update checks.']
         ])}
       </div>

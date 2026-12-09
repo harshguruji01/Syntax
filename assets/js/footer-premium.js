@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <a href="/" class="dcf-brandname">Syntax Browser</a>
         </div>
         <p class="dcf-blurb">
-          Syntax Browser by HarshGuruJi is an upcoming fast, privacy-first Chromium browser with custom <code>syntax://</code> internals and zero background telemetry.
+          Syntax Browser by HarshGuruJi is a fast, privacy-first web browser with Google default search, Syntax Shield protection, and zero background telemetry.
         </p>
         <div class="dcf-search">
           <input type="text" id="hg-footer-search-input" placeholder="Search Syntax docs, features, routes..." aria-label="Search Syntax Browser" />

@@ -76,15 +76,16 @@
     }
   });
 
-  // 5. OS detection for Upcoming Download CTA
+  // 5. OS detection for Download CTA
   const osBadge = document.getElementById('detectedOsText');
   if (osBadge) {
     const ua = navigator.userAgent.toLowerCase();
-    let osName = 'Desktop (Windows / macOS / Linux)';
-    if (ua.includes('win')) osName = 'Windows (x64 / ARM64)';
+    let osName = 'Desktop & Android';
+    if (ua.includes('android')) osName = 'Android (APK)';
+    else if (ua.includes('win')) osName = 'Windows (64-bit)';
     else if (ua.includes('mac')) osName = 'macOS (Apple Silicon & Intel)';
-    else if (ua.includes('linux')) osName = 'Linux (.deb & AppImage)';
-    osBadge.textContent = `Upcoming Build for ${osName}`;
+    else if (ua.includes('linux')) osName = 'Linux (tar.gz)';
+    osBadge.textContent = `Download v0.9.0-beta for ${osName}`;
   }
 
   // 6. Code block copy buttons

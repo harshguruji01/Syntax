@@ -36,8 +36,8 @@ export const supportRoutes = [
       <div class="prose">
         ${dataTable(['Service', 'Status', 'Notes'], [
           ['Website &amp; Docs (<code>syntax.webguruji.online</code>)', '<span class="badge badge-active">Operational</span>', 'Public documentation &amp; web portal online'],
-          ['Version Manifest (<code>/version.json</code>)', '<span class="badge badge-active">Operational</span>', 'Reports <code>status: upcoming</code> (<code>0.9.0-beta</code>)'],
-          ['Binary Downloads CDN', '<span class="badge badge-coming">Preparing</span>', 'Awaiting <code>v0.9.0-beta</code> build publication'],
+          ['Version Manifest (<code>/version.json</code>)', '<span class="badge badge-active">Operational</span>', 'Reports <code>status: beta</code> (<code>0.9.0-beta</code>)'],
+          ['Release Downloads', '<span class="badge badge-active">Operational</span>', 'Direct downloads live at <a href="/downloads/">/downloads/</a>'],
           ['Optional Sync Backend', '<span class="badge badge-planned">Not Deployed</span>', 'Planned for post-1.0 milestone']
         ])}
       </div>

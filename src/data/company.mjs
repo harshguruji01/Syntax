@@ -4,15 +4,15 @@ export const companyRoutes = [
   {
     url: '/',
     title: 'Syntax Browser — Fast, Private Chromium Browser by HarshGuruJi',
-    description: 'Syntax Browser (Syntax) by HarshGuruJi is an upcoming privacy-first, Chromium-powered web browser engineered for speed, zero telemetry, and clean developer-grade ergonomics.',
+    description: 'Syntax Browser (Syntax) by HarshGuruJi is a fast, privacy-first web browser engineered for speed, Google search, Syntax Shield, and zero telemetry.',
     category: 'Company',
     keywords: 'syntax browser, harshguruji, chromium, privacy, syntax://, web browser',
     customMain: `
     <section class="hero">
       <div class="container">
-        <span class="badge badge-upcoming">
+        <span class="badge badge-active">
           <span class="pulse-dot"></span>
-          Upcoming Release • v0.9.0-beta In Development
+          Public Beta Live • v0.9.0-beta Now Available
         </span>
 
         <h1>
@@ -28,7 +28,7 @@ export const companyRoutes = [
 
         <div class="hero-cta">
           <a href="/downloads/" class="btn btn-primary">
-            <span id="detectedOsText">Upcoming Build for Desktop</span> →
+            <span id="detectedOsText">Download v0.9.0-beta</span> →
           </a>
           <a href="/features/" class="btn btn-secondary">Explore Features</a>
           <a href="/docs/" class="btn btn-secondary">Read Documentation</a>
@@ -56,7 +56,7 @@ export const companyRoutes = [
             <div style="text-align:center;">
               <img src="/assets/img/logo.png" alt="Syntax Browser" style="width:54px;height:54px;margin:0 auto 10px;" />
               <div style="font-weight:700;font-size:1.25rem;">Syntax Browser</div>
-              <div style="font-size:0.84rem;color:var(--text-muted);">Upcoming Release Preview • By HarshGuruJi</div>
+              <div style="font-size:0.84rem;color:var(--text-muted);">Syntax Browser v0.9.0-beta • By HarshGuruJi</div>
             </div>
             <div class="ntp-search">
               <span>Search privately or enter a <code>syntax://</code> URL...</span>
@@ -99,7 +99,7 @@ export const companyRoutes = [
         ${cardGrid([
           { badge: 'Phase 1 • Active', badgeClass: 'badge-active', title: 'Official Web Portal', body: '96 public pages covering product specs, documentation, legal policies, and support resources.', cta: { label: 'Browse Sitemap', href: '/sitemap/' } },
           { badge: 'Phase 2 • In Progress', badgeClass: 'badge-coming', title: 'Chromium Fork & Branding', body: 'Custom <code>syntax://</code> scheme mapping, logo replacement, and stripped telemetry build configuration.', cta: { label: 'Developer Center', href: '/developers/' } },
-          { badge: 'Phase 3 • Upcoming', badgeClass: 'badge-upcoming', title: 'Public Beta (v0.9.0-beta)', body: 'Early-access desktop builds with SHA-256 verification and transparent release notes.', cta: { label: 'Downloads Portal', href: '/downloads/' } },
+          { badge: 'Phase 3 • Live', badgeClass: 'badge-active', title: 'Public Beta (v0.9.0-beta)', body: 'Downloadable builds for Windows, macOS, Linux, and Android with SHA-256 verification.', cta: { label: 'Download Now', href: '/downloads/' } },
           { badge: 'Phase 4 • Target', badgeClass: 'badge-planned', title: 'Syntax 1.0 Release', body: 'Cross-platform launch with manifest update checks via <code>syntax.webguruji.online/version.json</code>.', cta: { label: 'View Roadmap', href: '/roadmap/' } }
         ], 4)}
       </div>
@@ -123,7 +123,7 @@ export const companyRoutes = [
     bodyHtml: `
       <div class="prose">
         <h2 id="overview">Project Overview</h2>
-        <p><strong>Syntax Browser</strong> (short name: <strong>Syntax</strong>) is an upcoming Chromium-based web browser built to give everyday users and developers modern web compatibility without background telemetry, ad-tech bloat, or forced account sign-ins.</p>
+        <p><strong>Syntax Browser</strong> (short name: <strong>Syntax</strong>) is a fast, privacy-first web browser built to give everyday users and developers modern web compatibility without background telemetry, ad-tech bloat, or forced account sign-ins.</p>
         <p>Created by HarshGuruJi, Syntax pairs upstream Chromium speed with custom <code>syntax://</code> internal surfaces and transparent documentation.</p>
 
         <h2 id="philosophy">Core Engineering Philosophy</h2>
@@ -315,7 +315,7 @@ export const companyRoutes = [
         <ul>
           <li><strong>Product:</strong> Syntax Browser (short name: Syntax)</li>
           <li><strong>Developer / Publisher:</strong> HarshGuruJi</li>
-          <li><strong>Current Status:</strong> Upcoming (<code>v0.9.0-beta</code> in development)</li>
+          <li><strong>Current Status:</strong> Public Beta (<code>v0.9.0-beta</code> live for Windows, macOS, Linux &amp; Android)</li>
           <li><strong>Engine:</strong> Chromium-based</li>
           <li><strong>Official Website:</strong> <a href="https://syntax.webguruji.online/">https://syntax.webguruji.online/</a></li>
         </ul>
@@ -347,7 +347,7 @@ export const companyRoutes = [
           { title: 'Wordmark (SVG)', body: 'Official Syntax Browser wordmark.<br><a href="/assets/img/logo-wordmark.svg" download>Download logo-wordmark.svg →</a>' }
         ], 3)}
         <h2>Editorial Boilerplate</h2>
-        <p><em>"Syntax Browser by HarshGuruJi is an upcoming privacy-first, Chromium-powered web browser engineered for speed, zero background telemetry, and clean developer-grade ergonomics."</em></p>
+        <p><em>"Syntax Browser by HarshGuruJi is a fast, privacy-first web browser engineered for speed, zero background telemetry, and clean developer-grade ergonomics."</em></p>
       </div>
     `,
     related: [

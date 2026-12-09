@@ -71,7 +71,7 @@ export const docsRoutes = [
     intro: 'How to prepare your system and install Syntax Browser once public builds are released.',
     toc: [{ id: 'windows', title: 'Windows' }, { id: 'macos', title: 'macOS' }, { id: 'linux', title: 'Linux' }],
     bodyHtml: `
-      ${callout('Pre-Release Note', 'Public installers are currently upcoming (<code>v0.9.0-beta</code>). See <a href="/downloads/">Downloads</a> for live availability.')}
+      ${callout('Public Beta Live', 'Download <code>v0.9.0-beta</code> for Windows, macOS, Linux, and Android from the <a href="/downloads/">Downloads Portal</a>.')}
       <h2 id="windows">Windows</h2>
       <p>Download the signed installer or portable ZIP from <a href="/downloads/windows/">/downloads/windows/</a>, verify its SHA-256 hash, and launch <code>syntax.exe</code>.</p>
       <h2 id="macos">macOS</h2>
@@ -350,7 +350,7 @@ export const docsRoutes = [
       <h2 id="questions">Common Questions</h2>
       ${faqList([
         { q: 'Is Syntax Browser free to use?', a: 'Yes. Syntax Browser and all public documentation on syntax.webguruji.online are free with no subscription or mandatory login.' },
-        { q: 'When will downloads be available?', a: 'Syntax Browser is currently in active development (<code>v0.9.0-beta</code> upcoming). Watch <a href="/downloads/">/downloads/</a> and <a href="/changelog/">/changelog/</a> for release announcements.' },
+        { q: 'Where can I download Syntax Browser?', a: 'Public beta builds (<code>v0.9.0-beta</code>) for Windows, macOS, Linux, and Android are available directly at <a href="/downloads/">/downloads/</a>.' },
         { q: 'Does Syntax Browser collect my browsing history?', a: 'No. Background telemetry, UMA metrics, and RLZ tracking are removed. Your browsing data stays local.' },
         { q: 'Can I use Chrome extensions in Syntax?', a: 'Yes, Syntax supports standard Chromium Manifest V3 extensions.' }
       ])}

@@ -2,10 +2,10 @@
   {
     "url": "/",
     "title": "Syntax Browser — Fast, Private Chromium Browser by HarshGuruJi",
-    "description": "Syntax Browser (Syntax) by HarshGuruJi is an upcoming privacy-first, Chromium-powered web browser engineered for speed, zero telemetry, and clean developer-grade ergonomics.",
+    "description": "Syntax Browser (Syntax) by HarshGuruJi is a fast, privacy-first web browser engineered for speed, Google search, Syntax Shield, and zero telemetry.",
     "category": "Company",
     "keywords": "syntax browser, harshguruji, chromium, privacy, syntax://, web browser",
-    "excerpt": "Upcoming Release • v0.9.0-beta In Development Meet Syntax Browser . Fast. Private. Built by HarshGuruJi. A next-generation, Chromium-powered browser crafted from the ground up with custom syntax:// internals, zero background telemetry, built-in privacy shields, and a distraction-"
+    "excerpt": "Public Beta Live • v0.9.0-beta Now Available Meet Syntax Browser . Fast. Private. Built by HarshGuruJi. A next-generation, Chromium-powered browser crafted from the ground up with custom syntax:// internals, zero background telemetry, built-in privacy shields, and a distraction-f"
   },
   {
     "url": "/about/",
@@ -13,7 +13,7 @@
     "description": "Learn about Syntax Browser, its creator HarshGuruJi, and the vision behind a fast, privacy-first Chromium browser.",
     "category": "Company",
     "keywords": "",
-    "excerpt": "Project Overview Syntax Browser (short name: Syntax ) is an upcoming Chromium-based web browser built to give everyday users and developers modern web compatibility without background telemetry, ad-tech bloat, or forced account sign-ins. Created by HarshGuruJi, Syntax pairs upstr"
+    "excerpt": "Project Overview Syntax Browser (short name: Syntax ) is a fast, privacy-first web browser built to give everyday users and developers modern web compatibility without background telemetry, ad-tech bloat, or forced account sign-ins. Created by HarshGuruJi, Syntax pairs upstream C"
   },
   {
     "url": "/about/mission/",
@@ -61,7 +61,7 @@
     "description": "Official project milestones, announcements, and media resources for Syntax Browser.",
     "category": "Company",
     "keywords": "",
-    "excerpt": "Project Fact Sheet Product: Syntax Browser (short name: Syntax) Developer / Publisher: HarshGuruJi Current Status: Upcoming ( v0.9.0-beta in development) Engine: Chromium-based Official Website: https://syntax.webguruji.online/ Press Inquiries For interviews, review builds (when "
+    "excerpt": "Project Fact Sheet Product: Syntax Browser (short name: Syntax) Developer / Publisher: HarshGuruJi Current Status: Public Beta ( v0.9.0-beta live for Windows, macOS, Linux &amp; Android) Engine: Chromium-based Official Website: https://syntax.webguruji.online/ Press Inquiries For"
   },
   {
     "url": "/press/media-kit/",
@@ -269,7 +269,7 @@
     "description": "Platform-specific installation instructions for Syntax Browser on Windows, macOS, and Linux.",
     "category": "Docs",
     "keywords": "",
-    "excerpt": "Pre-Release Note: Public installers are currently upcoming ( v0.9.0-beta ). See Downloads for live availability. Windows Download the signed installer or portable ZIP from /downloads/windows/ , verify its SHA-256 hash, and launch syntax.exe . macOS Open the .dmg image and drag Sy"
+    "excerpt": "Public Beta Live: Download v0.9.0-beta for Windows, macOS, Linux, and Android from the Downloads Portal . Windows Download the signed installer or portable ZIP from /downloads/windows/ , verify its SHA-256 hash, and launch syntax.exe . macOS Open the .dmg image and drag Syntax Br"
   },
   {
     "url": "/docs/first-run/",
@@ -389,7 +389,7 @@
     "description": "Answers to common questions about Syntax Browser, release status, privacy, and extensions.",
     "category": "Docs",
     "keywords": "",
-    "excerpt": "Common Questions Is Syntax Browser free to use? Yes. Syntax Browser and all public documentation on syntax.webguruji.online are free with no subscription or mandatory login. When will downloads be available? Syntax Browser is currently in active development ( v0.9.0-beta upcoming"
+    "excerpt": "Common Questions Is Syntax Browser free to use? Yes. Syntax Browser and all public documentation on syntax.webguruji.online are free with no subscription or mandatory login. Where can I download Syntax Browser? Public beta builds ( v0.9.0-beta ) for Windows, macOS, Linux, and And"
   },
   {
     "url": "/docs/glossary/",
@@ -469,15 +469,15 @@
     "description": "Official release notes for Syntax Browser versions and web portal milestones.",
     "category": "Developers",
     "keywords": "",
-    "excerpt": "v0.9.0-beta (Upcoming) Initial public beta build in preparation for Windows and Linux, featuring custom syntax:// scheme mapping, removed UMA/RLZ telemetry, and version.json update manifest integration. Web Portal Launch (Active) Complete 96-route public portal, documentation cen"
+    "excerpt": "v0.9.0-beta (Public Beta Live) Public beta builds available for Windows, macOS, Linux, and Android with Google default search, Syntax Shield protection, compact History, and syntax:// internals. Web Portal Launch (Active) Complete 96-route public portal, documentation center, pol"
   },
   {
     "url": "/changelog/",
     "title": "Changelog & Milestones",
-    "description": "Chronological changelog of Syntax Browser development, web infrastructure, and upcoming beta releases.",
+    "description": "Chronological changelog of Syntax Browser development, web infrastructure, and v0.9.0-beta releases.",
     "category": "Developers",
     "keywords": "",
-    "excerpt": "Version / Milestone Status Highlights Phase 1 — Official Web Portal Active 96 public routes, Documentation Center, Search, XML/HTML Sitemaps, and legal policies live on syntax.webguruji.online . v0.9.0-beta Upcoming First public desktop beta builds (Windows &amp; Linux), custom s"
+    "excerpt": "Version / Milestone Status Highlights Phase 1 — Official Web Portal Active 96 public routes, Documentation Center, Search, XML/HTML Sitemaps, and legal policies live on syntax.webguruji.online . v0.9.0-beta Live Public beta builds for Windows, macOS, Linux &amp; Android with Goog"
   },
   {
     "url": "/community/",
@@ -573,7 +573,7 @@
     "description": "Current operational status of Syntax Browser web portal, update manifest, and planned services.",
     "category": "Support",
     "keywords": "",
-    "excerpt": "Service Status Notes Website &amp; Docs ( syntax.webguruji.online ) Operational Public documentation &amp; web portal online Version Manifest ( /version.json ) Operational Reports status: upcoming ( 0.9.0-beta ) Binary Downloads CDN Preparing Awaiting v0.9.0-beta build publicatio"
+    "excerpt": "Service Status Notes Website &amp; Docs ( syntax.webguruji.online ) Operational Public documentation &amp; web portal online Version Manifest ( /version.json ) Operational Reports status: beta ( 0.9.0-beta ) Release Downloads Operational Direct downloads live at /downloads/ Optio"
   },
   {
     "url": "/support/",
