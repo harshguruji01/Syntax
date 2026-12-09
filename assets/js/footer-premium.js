@@ -32,62 +32,75 @@ document.addEventListener('DOMContentLoaded', () => {
           Syntax Browser by HarshGuruJi is an upcoming fast, privacy-first Chromium browser with custom <code>syntax://</code> internals and zero background telemetry.
         </p>
         <div class="dcf-search">
-          <input type="text" id="hg-footer-search-input" placeholder="Search Syntax or HarshGuruJi..." aria-label="Search Syntax or HarshGuruJi" />
+          <input type="text" id="hg-footer-search-input" placeholder="Search Syntax docs, features, routes..." aria-label="Search Syntax Browser" />
           <button type="button" id="hg-footer-search-btn" aria-label="Search">Search</button>
         </div>
       </div>
 
       <nav class="dcf-cols" aria-label="Footer Navigation">
         <div class="dcf-col">
-          <h5 class="dcf-coltitle">Browser</h5>
+          <h5 class="dcf-coltitle">Product</h5>
           <ul>
-            <li><a href="/" class="dcf-link"><span>Home</span>${squiggle}</a></li>
+            <li><a href="/browser/" class="dcf-link"><span>Browser</span>${squiggle}</a></li>
             <li><a href="/features/" class="dcf-link"><span>Features</span>${squiggle}</a></li>
-            <li><a href="/download/" class="dcf-link"><span>Upcoming Builds</span>${squiggle}</a></li>
-            <li><a href="/changelog/" class="dcf-link"><span>Changelog</span>${squiggle}</a></li>
-            <li><a href="/welcome/" class="dcf-link"><span>Welcome Guide</span>${squiggle}</a></li>
-          </ul>
-        </div>
-
-        <div class="dcf-col">
-          <h5 class="dcf-coltitle">Internals</h5>
-          <ul>
-            <li><a href="/features/" class="dcf-link"><span>syntax://newtab</span>${squiggle}</a></li>
-            <li><a href="/features/" class="dcf-link"><span>syntax://settings</span>${squiggle}</a></li>
-            <li><a href="/features/" class="dcf-link"><span>syntax://flags</span>${squiggle}</a></li>
-            <li><a href="/features/" class="dcf-link"><span>syntax://about</span>${squiggle}</a></li>
-            <li><a href="/version.json" class="dcf-link"><span>version.json</span>${squiggle}</a></li>
-          </ul>
-        </div>
-
-        <div class="dcf-col">
-          <h5 class="dcf-coltitle">Trust &amp; Legal</h5>
-          <ul>
-            <li><a href="/privacy-policy/" class="dcf-link"><span>Privacy Policy</span>${squiggle}</a></li>
-            <li><a href="/terms/" class="dcf-link"><span>Terms of Service</span>${squiggle}</a></li>
-            <li><a href="/security/" class="dcf-link"><span>Security</span>${squiggle}</a></li>
-            <li><a href="/sitemap.xml" class="dcf-link"><span>Sitemap</span>${squiggle}</a></li>
+            <li><a href="/downloads/" class="dcf-link"><span>Downloads</span>${squiggle}</a></li>
+            <li><a href="/system-requirements/" class="dcf-link"><span>System Requirements</span>${squiggle}</a></li>
+            <li><a href="/compare/" class="dcf-link"><span>Comparison</span>${squiggle}</a></li>
           </ul>
         </div>
 
         <div class="dcf-col">
           <h5 class="dcf-coltitle">Resources</h5>
           <ul>
-            <li><a href="/support/" class="dcf-link"><span>Support &amp; FAQ</span>${squiggle}</a></li>
-            <li><a href="/about/" class="dcf-link"><span>About HarshGuruJi</span>${squiggle}</a></li>
-            <li><a href="/changelog/" class="dcf-link"><span>Release Roadmap</span>${squiggle}</a></li>
-            <li><a href="https://webguruji.online/contact/" target="_blank" rel="noopener noreferrer" class="dcf-link"><span>Contact Us</span>${squiggle}</a></li>
+            <li><a href="/docs/" class="dcf-link"><span>Documentation</span>${squiggle}</a></li>
+            <li><a href="/installation/" class="dcf-link"><span>Installation</span>${squiggle}</a></li>
+            <li><a href="/docs/getting-started/" class="dcf-link"><span>Tutorials &amp; Guides</span>${squiggle}</a></li>
+            <li><a href="/docs/faq/" class="dcf-link"><span>FAQ</span>${squiggle}</a></li>
+            <li><a href="/release-notes/" class="dcf-link"><span>Release Notes</span>${squiggle}</a></li>
           </ul>
         </div>
 
         <div class="dcf-col">
-          <h5 class="dcf-coltitle">Ecosystem</h5>
+          <h5 class="dcf-coltitle">Developers</h5>
           <ul>
-            <li><a href="${MAIN_SITE}/" class="dcf-link"><span>HarshGuruJi Home</span>${squiggle}</a></li>
-            <li><a href="${MAIN_SITE}/ai-hub/" class="dcf-link"><span>AI Hub</span>${squiggle}</a></li>
-            <li><a href="https://store.webguruji.online" class="dcf-link"><span>GuruStore</span>${squiggle}</a></li>
-            <li><a href="https://chat.webguruji.online" class="dcf-link"><span>GuruChats</span>${squiggle}</a></li>
-            <li><a href="https://tube.webguruji.online/" class="dcf-link"><span>GuruTube</span>${squiggle}</a></li>
+            <li><a href="/developers/" class="dcf-link"><span>Developer Portal</span>${squiggle}</a></li>
+            <li><a href="/developers/api/" class="dcf-link"><span>API Documentation</span>${squiggle}</a></li>
+            <li><a href="/developers/extensions/" class="dcf-link"><span>Extensions</span>${squiggle}</a></li>
+            <li><a href="/open-source/" class="dcf-link"><span>Open Source</span>${squiggle}</a></li>
+            <li><a href="/developers/contribute/" class="dcf-link"><span>Contribute</span>${squiggle}</a></li>
+          </ul>
+        </div>
+
+        <div class="dcf-col">
+          <h5 class="dcf-coltitle">Community</h5>
+          <ul>
+            <li><a href="/community/" class="dcf-link"><span>Community</span>${squiggle}</a></li>
+            <li><a href="/community/discussions/" class="dcf-link"><span>Discussions</span>${squiggle}</a></li>
+            <li><a href="/community/forum/" class="dcf-link"><span>Forum</span>${squiggle}</a></li>
+            <li><a href="/community/events/" class="dcf-link"><span>Events</span>${squiggle}</a></li>
+            <li><a href="/roadmap/" class="dcf-link"><span>Roadmap</span>${squiggle}</a></li>
+          </ul>
+        </div>
+
+        <div class="dcf-col">
+          <h5 class="dcf-coltitle">Support</h5>
+          <ul>
+            <li><a href="/support/help-center/" class="dcf-link"><span>Help Center</span>${squiggle}</a></li>
+            <li><a href="/docs/troubleshooting/" class="dcf-link"><span>Troubleshooting</span>${squiggle}</a></li>
+            <li><a href="/support/report-a-bug/" class="dcf-link"><span>Report a Bug</span>${squiggle}</a></li>
+            <li><a href="/community/feedback/" class="dcf-link"><span>Feedback</span>${squiggle}</a></li>
+            <li><a href="/contact/" class="dcf-link"><span>Contact</span>${squiggle}</a></li>
+          </ul>
+        </div>
+
+        <div class="dcf-col">
+          <h5 class="dcf-coltitle">Legal</h5>
+          <ul>
+            <li><a href="/policies/privacy/" class="dcf-link"><span>Privacy Policy</span>${squiggle}</a></li>
+            <li><a href="/policies/terms/" class="dcf-link"><span>Terms of Service</span>${squiggle}</a></li>
+            <li><a href="/policies/cookies/" class="dcf-link"><span>Cookie Policy</span>${squiggle}</a></li>
+            <li><a href="/policies/license/" class="dcf-link"><span>Licenses</span>${squiggle}</a></li>
+            <li><a href="/accessibility/" class="dcf-link"><span>Accessibility</span>${squiggle}</a></li>
           </ul>
         </div>
       </nav>
@@ -134,15 +147,15 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="dcf-word">Syntax </span><span class="dcf-word">Browser </span><span class="dcf-word">by </span><span class="dcf-word">HarshGuruJi </span><span class="dcf-word">— </span><span class="dcf-word">fast, </span><span class="dcf-word">private, </span><span class="dcf-word">built </span><span class="dcf-word">for </span><span class="dcf-word">the </span><span class="dcf-word">modern </span><span class="dcf-word">web.</span>
         </p>
         <div class="dcf-actions">
-          <a href="/download/" class="dcf-btn is-solid">
+          <a href="/downloads/" class="dcf-btn is-solid">
             <svg class="dcf-icon" viewBox="-16 -16 32 32" width="18" height="18" fill="none"><path fill="#ffd23f" d="M3 -14 L-8 2 L-1 2 L-4 14 L8 -3 L1 -3 Z" /></svg>
-            <span>Upcoming Downloads</span>
+            <span>Downloads Portal</span>
           </a>
-          <a href="/features/" class="dcf-btn is-outline">
+          <a href="/docs/" class="dcf-btn is-outline">
             <svg class="dcf-icon" viewBox="-16 -16 32 32" width="18" height="18" fill="none"><path fill="#ffd23f" d="M0 -13 L3.6 -4.4 L13 -4 L5.8 2.2 L8.2 12 L0 6.6 L-8.2 12 L-5.8 2.2 L-13 -4 L-3.6 -4.4 Z" /></svg>
-            <span>Explore Features</span>
+            <span>Documentation</span>
           </a>
-          <a href="/changelog/" class="dcf-btn is-outline">
+          <a href="/roadmap/" class="dcf-btn is-outline">
             <svg class="dcf-icon" viewBox="-16 -16 32 32" width="18" height="18" fill="none"><path fill="#ff5c7a" d="M0 11 C-6 6 -13 1 -13 -5 C-13 -10 -8 -13 -4 -11 C-2 -10 -1 -8 0 -6 C1 -8 2 -10 4 -11 C8 -13 13 -10 13 -5 C13 1 6 6 0 11 Z" /></svg>
             <span>Release Roadmap</span>
           </a>
@@ -161,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>
 
       <p class="dcf-copy">
-        &copy; <span id="hg-footer-year">${currentYear}</span> Syntax Browser by HarshGuruJi. All Rights Reserved.
+        &copy; <span id="hg-footer-year">${currentYear}</span> Syntax Browser by HarshGuruJi. All Rights Reserved. &bull; <a href="/sitemap/">HTML Sitemap</a> &bull; <a href="/sitemap.xml">XML Sitemap</a>
       </p>
 
       <div class="dcf-socials-group">
@@ -202,15 +215,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (searchInput && searchBtn) {
     const doSearch = () => {
       const q = searchInput.value.trim();
-      if (!q) return;
-      const lower = q.toLowerCase();
-      if (lower.includes('privacy')) window.location.href = '/privacy-policy/';
-      else if (lower.includes('term')) window.location.href = '/terms/';
-      else if (lower.includes('download') || lower.includes('beta')) window.location.href = '/download/';
-      else if (lower.includes('feature') || lower.includes('syntax://')) window.location.href = '/features/';
-      else if (lower.includes('security')) window.location.href = '/security/';
-      else if (lower.includes('support') || lower.includes('faq') || lower.includes('help')) window.location.href = '/support/';
-      else window.open(`${MAIN_SITE}/explore/?search=${encodeURIComponent(q)}`, '_blank', 'noopener');
+      if (!q) {
+        window.location.href = '/search/';
+        return;
+      }
+      window.location.href = `/search/?q=${encodeURIComponent(q)}`;
     };
     searchBtn.addEventListener('click', doSearch);
     searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') doSearch(); });

@@ -1,0 +1,770 @@
+[
+  {
+    "url": "/",
+    "title": "Syntax Browser — Fast, Private Chromium Browser by HarshGuruJi",
+    "description": "Syntax Browser (Syntax) by HarshGuruJi is an upcoming privacy-first, Chromium-powered web browser engineered for speed, zero telemetry, and clean developer-grade ergonomics.",
+    "category": "Company",
+    "keywords": "syntax browser, harshguruji, chromium, privacy, syntax://, web browser",
+    "excerpt": "Upcoming Release • v0.9.0-beta In Development Meet Syntax Browser . Fast. Private. Built by HarshGuruJi. A next-generation, Chromium-powered browser crafted from the ground up with custom syntax:// internals, zero background telemetry, built-in privacy shields, and a distraction-"
+  },
+  {
+    "url": "/about/",
+    "title": "About Syntax Browser",
+    "description": "Learn about Syntax Browser, its creator HarshGuruJi, and the vision behind a fast, privacy-first Chromium browser.",
+    "category": "Company",
+    "keywords": "",
+    "excerpt": "Project Overview Syntax Browser (short name: Syntax ) is an upcoming Chromium-based web browser built to give everyday users and developers modern web compatibility without background telemetry, ad-tech bloat, or forced account sign-ins. Managed under the com.harshguruji.syntax i"
+  },
+  {
+    "url": "/about/mission/",
+    "title": "The Syntax Browser Mission",
+    "description": "Our mission is to deliver a fast, private, and transparent web browsing experience without mandatory accounts or telemetry.",
+    "category": "Company",
+    "keywords": "",
+    "excerpt": "Why Another Browser? Modern browsers are powerful, yet many ship with aggressive telemetry, promotional sidebars, crypto/shopping injections, or mandatory cloud accounts. Syntax Browser exists to provide a clean alternative built on proven Chromium standards. Three Commitments No"
+  },
+  {
+    "url": "/about/team/",
+    "title": "Team & Maintainers",
+    "description": "Meet the founder and maintainers behind Syntax Browser and the HarshGuruJi web ecosystem.",
+    "category": "Company",
+    "keywords": "",
+    "excerpt": "Project Leadership 👨‍💻 Founder &amp; Lead Developer Harsh Patel (HarshGuruJi) Creator of the webguruji.online ecosystem and lead architect of Syntax Browser, overseeing branding, web portal engineering, and Chromium customization. 🤝 Community Open Source Contributors Developer"
+  },
+  {
+    "url": "/about/brand/",
+    "title": "Syntax Browser Brand Guidelines",
+    "description": "Official naming, logo usage, typography, and color palette for Syntax Browser.",
+    "category": "Company",
+    "keywords": "",
+    "excerpt": "Official Naming Field Official Value Full Name Syntax Browser Short Name Syntax Publisher HarshGuruJi Bundle / App ID com.harshguruji.syntax Official Domain https://syntax.webguruji.online/ Logo Assets Official raster and vector logos are hosted in /assets/img/ ( logo.png , logo."
+  },
+  {
+    "url": "/contact/",
+    "title": "Contact Us",
+    "description": "Get in touch with the Syntax Browser and HarshGuruJi team for general inquiries, partnerships, or support.",
+    "category": "Company",
+    "keywords": "",
+    "excerpt": "Send a Message Your Name * Email Address * Topic * General Inquiry Press &amp; Media Partnerships Documentation Feedback Message * Validate &amp; Preview Submission Submission Notice: No backend email service is currently configured on this static GitHub Pages host. Please reach "
+  },
+  {
+    "url": "/careers/",
+    "title": "Careers & Collaboration",
+    "description": "Explore collaboration opportunities and open-source roles with Syntax Browser by HarshGuruJi.",
+    "category": "Company",
+    "keywords": "",
+    "excerpt": "Current Status: No paid full-time positions are currently open. We collaborate with volunteer contributors, testers, and technical writers. Areas Where You Can Make an Impact ⚙️ Chromium &amp; C++ Build Engineering Help maintain GN build configurations, syntax:// UI patches, and "
+  },
+  {
+    "url": "/press/",
+    "title": "Press Center",
+    "description": "Official project milestones, announcements, and media resources for Syntax Browser.",
+    "category": "Company",
+    "keywords": "",
+    "excerpt": "Project Fact Sheet Product: Syntax Browser (short name: Syntax) Developer / Publisher: HarshGuruJi Current Status: Upcoming ( v0.9.0-beta in development) Engine: Chromium-based Official Website: https://syntax.webguruji.online/ Press Inquiries For interviews, review builds (when "
+  },
+  {
+    "url": "/press/media-kit/",
+    "title": "Syntax Browser Media Kit",
+    "description": "Official Syntax Browser logos, wordmarks, and brand descriptions for press and editorial use.",
+    "category": "Company",
+    "keywords": "",
+    "excerpt": "Available Logo Files Primary Icon (PNG) High-resolution Syntax Browser app icon. Download logo.png → Vector Icon (SVG) Scalable vector mark for web & print. Download logo.svg → Wordmark (SVG) Official Syntax Browser wordmark. Download logo-wordmark.svg → Editorial Boilerplate \"Sy"
+  },
+  {
+    "url": "/accessibility/",
+    "title": "Accessibility Commitment",
+    "description": "Learn how Syntax Browser and syntax.webguruji.online support keyboard navigation, screen readers, and inclusive design.",
+    "category": "Company",
+    "keywords": "",
+    "excerpt": "Website Accessibility Features Semantic Landmarks: Proper &lt;header&gt; , &lt;nav&gt; , &lt;main&gt; , and &lt;footer&gt; regions with a skip-to-content link. Keyboard Navigation: Full Tab/Shift+Tab traversal, Escape to close modals/drawers, and visible :focus-visible outlines. "
+  },
+  {
+    "url": "/browser/",
+    "title": "Inside Syntax Browser",
+    "description": "Explore the architecture, Chromium foundation, syntax:// internal URLs, and privacy-first defaults of Syntax Browser.",
+    "category": "Product",
+    "keywords": "",
+    "excerpt": "Built on Chromium, Refined for Privacy Syntax Browser uses the open-source Chromium rendering (Blink) and JavaScript (V8) engines for full web standards compatibility, while stripping out Google-specific telemetry, RLZ tracking, and background metrics uploads. Custom syntax:// In"
+  },
+  {
+    "url": "/features/",
+    "title": "Syntax Browser Features",
+    "description": "Discover Syntax Browser features: zero-telemetry privacy, sandboxing, performance tuning, customization, and extension support.",
+    "category": "Product",
+    "keywords": "",
+    "excerpt": "🛡️ Privacy Shields Third-party cookie blocking, zero UMA telemetry, and clean DoH options. Privacy Details → 🔒 Hardened Security HTTPS-First upgrades, Site Isolation, and multi-process sandboxing. Security Details → ⚡ Performance Tuning Lean background footprint with Blink &amp"
+  },
+  {
+    "url": "/features/privacy/",
+    "title": "Zero-Telemetry Privacy",
+    "description": "How Syntax Browser protects your privacy by removing telemetry, blocking third-party cookies, and keeping data local.",
+    "category": "Product",
+    "keywords": "",
+    "excerpt": "What Syntax Removes No UMA Metrics Upload: Usage statistics and telemetry pings are disabled at the build level. No RLZ Tracking: Promotional and search-partner tracking tokens are stripped. No Background Crashpad Uploads: Crash reports are never uploaded silently without user co"
+  },
+  {
+    "url": "/features/security/",
+    "title": "Security Architecture",
+    "description": "Multi-process sandboxing, Site Isolation, HTTPS-First mode, and upstream Chromium security patches in Syntax Browser.",
+    "category": "Product",
+    "keywords": "",
+    "excerpt": "Core Protections Process Sandboxing: Each tab and renderer runs in an isolated OS sandbox to limit the impact of malicious web content. Site Isolation: Separates pages from different websites into distinct OS processes. HTTPS-First Mode: Automatically upgrades connections to HTTP"
+  },
+  {
+    "url": "/features/performance/",
+    "title": "Engineered for Speed",
+    "description": "Fast startup, lean memory usage, and GPU-accelerated rendering in Syntax Browser.",
+    "category": "Product",
+    "keywords": "",
+    "excerpt": "Why Syntax Feels Lighter No Background Bloat: Fewer background update daemons, ad-feeds, and telemetry reporters competing for memory. Blink &amp; V8 Engines: Proven Chromium rendering and JIT compilation for demanding web apps. Hardware Acceleration: Supports GPU compositing and"
+  },
+  {
+    "url": "/features/customization/",
+    "title": "Tailored to Your Workflow",
+    "description": "Customize Syntax Browser themes, New Tab page, toolbar density, and keyboard shortcuts.",
+    "category": "Product",
+    "keywords": "",
+    "excerpt": "Personalize Without Bloat Dark &amp; Light Themes: Follows system preference or your explicit choice. Clean New Tab ( syntax://newtab ): Quick search bar, pinned shortcuts, and zero unsolicited news feeds. Profiles: Separate work, personal, and development environments cleanly."
+  },
+  {
+    "url": "/features/sync/",
+    "title": "Sync — Planned Feature",
+    "description": "Status and design goals for optional, privacy-respecting browser sync in Syntax Browser.",
+    "category": "Product",
+    "keywords": "",
+    "excerpt": "Availability Notice: Cloud sync is not yet available in v0.9.0-beta . You can export and import bookmarks locally via HTML files. Design Principles for Future Sync 100% Optional: Syntax Browser will never require an account to function. End-to-End Encrypted: Bookmarks and setting"
+  },
+  {
+    "url": "/features/extensions/",
+    "title": "Extensions & Add-ons",
+    "description": "Use standard Chromium Manifest V3 extensions in Syntax Browser.",
+    "category": "Product",
+    "keywords": "",
+    "excerpt": "Chromium Extension Compatibility Syntax Browser supports standard Chromium extensions (Manifest V3) managed via syntax://extensions . You can also load unpacked extensions during local development using Developer Mode. Security &amp; Permissions Review extension permissions caref"
+  },
+  {
+    "url": "/compare/",
+    "title": "How Syntax Compares",
+    "description": "Transparent comparison of Syntax Browser design goals against mainstream Chromium browsers.",
+    "category": "Product",
+    "keywords": "",
+    "excerpt": "Capability Syntax Browser (Target) Typical Mainstream Browsers Rendering &amp; JS Engine Chromium (Blink + V8) Chromium / Gecko / WebKit Background Telemetry / UMA Disabled by default Enabled by default (opt-out) Mandatory Account Sign-In Never required Often prompted on first ru"
+  },
+  {
+    "url": "/system-requirements/",
+    "title": "System Requirements",
+    "description": "Minimum and recommended OS and hardware specifications for running Syntax Browser.",
+    "category": "Product",
+    "keywords": "",
+    "excerpt": "Platform Minimum OS Architecture Memory &amp;amp; Disk Windows Windows 10 (64-bit) or Windows 11 x86_64 / ARM64 4 GB RAM (8 GB rec.), 500 MB free macOS macOS 12 Monterey or later Apple Silicon (M1+) / Intel 4 GB RAM (8 GB rec.), 600 MB free Linux Ubuntu 20.04+, Debian 11+, Fedora"
+  },
+  {
+    "url": "/downloads/",
+    "title": "Download Syntax Browser",
+    "description": "Official Syntax Browser downloads portal for Windows, macOS, Linux, Android, and iOS. Check build status, channels, and SHA-256 verification.",
+    "category": "Downloads",
+    "keywords": "",
+    "excerpt": "Build Availability Notice: Per version.json , Syntax Browser status is upcoming (target: 0.9.0-beta ). No binary installers are hosted yet—never download unofficial builds from third-party mirrors. Desktop Platforms 🪟 Coming Soon • v0.9.0-beta Windows Windows 10 / 11 (x64 &amp; "
+  },
+  {
+    "url": "/downloads/windows/",
+    "title": "Syntax Browser for Windows",
+    "description": "Upcoming Windows 10 and Windows 11 (x64 & ARM64) builds for Syntax Browser.",
+    "category": "Downloads",
+    "keywords": "",
+    "excerpt": "Status: Coming Soon: No Windows installer is currently published. Check Changelog or GitHub Releases for the first beta release. Target Windows Packages Package Architecture Supported OS Status syntax-setup-x64.exe (Planned) x86_64 (64-bit) Windows 10 / 11 Coming Soon syntax-port"
+  },
+  {
+    "url": "/downloads/macos/",
+    "title": "Syntax Browser for macOS",
+    "description": "Upcoming macOS Universal DMG builds (Apple Silicon & Intel) for Syntax Browser.",
+    "category": "Downloads",
+    "keywords": "",
+    "excerpt": "Status: Coming Soon: macOS .dmg packages are not yet available for download. Target macOS Specifications Minimum OS: macOS 12 Monterey or newer Architectures: Universal Binary (arm64 + x86_64) Bundle Identifier: com.harshguruji.syntax App Name: Syntax Browser.app"
+  },
+  {
+    "url": "/downloads/linux/",
+    "title": "Syntax Browser for Linux",
+    "description": "Upcoming Linux .deb and AppImage builds for Ubuntu, Debian, Fedora, and Arch.",
+    "category": "Downloads",
+    "keywords": "",
+    "excerpt": "Status: Coming Soon: Linux packages are currently in preparation and not yet published. Target Linux Packages Format Target Distributions Executable Status .deb Ubuntu, Debian, Linux Mint, Pop!_OS syntax-browser Coming Soon .AppImage Fedora, Arch, openSUSE, generic Linux Syntax-B"
+  },
+  {
+    "url": "/downloads/android/",
+    "title": "Syntax Browser for Android",
+    "description": "Availability status for Syntax Browser on Android devices.",
+    "category": "Downloads",
+    "keywords": "",
+    "excerpt": "Not Available: There is currently no official Android APK or Play Store release for Syntax Browser. Beware of any third-party APK claiming to be Syntax Browser. Planned Scope Once desktop 1.0 ships, we plan to evaluate an Android build featuring tracker blocking, clean tab manage"
+  },
+  {
+    "url": "/downloads/ios/",
+    "title": "Syntax Browser for iOS",
+    "description": "Availability status for Syntax Browser on iPhone and iPad.",
+    "category": "Downloads",
+    "keywords": "",
+    "excerpt": "Not Available: There is currently no iOS App Store or TestFlight build of Syntax Browser. Why Desktop First? Our engineering focus is currently on delivering a rock-solid Chromium-based desktop browser for Windows, Linux, and macOS before expanding to mobile."
+  },
+  {
+    "url": "/downloads/beta/",
+    "title": "Syntax Browser Beta Builds",
+    "description": "Information about the upcoming v0.9.0-beta testing channel for Syntax Browser.",
+    "category": "Downloads",
+    "keywords": "",
+    "excerpt": "Channel Status: Beta builds are currently in preparation. Follow Changelog for the official release date. What to Expect in Beta Early testing of syntax:// internal pages and New Tab UI. Zero-telemetry Chromium configuration verification. Community bug reporting via Report a Bug "
+  },
+  {
+    "url": "/downloads/nightly/",
+    "title": "Syntax Browser Nightly Builds",
+    "description": "Information about automated Nightly developer builds for Syntax Browser.",
+    "category": "Downloads",
+    "keywords": "",
+    "excerpt": "Status: Not Active: Automated Nightly CI builds are not yet active. Please check back after v0.9.0-beta launches. Intended Audience Nightly builds are intended for developers and contributors testing unreleased patches and syntax://flags experiments. They may be unstable and are "
+  },
+  {
+    "url": "/downloads/older-versions/",
+    "title": "Older Versions Archive",
+    "description": "Archive of historical Syntax Browser releases and checksums.",
+    "category": "Downloads",
+    "keywords": "",
+    "excerpt": "No Prior Releases: Because Syntax Browser has not yet shipped its first public binary ( v0.9.0-beta is upcoming), there are no older versions archived yet. Security Reminder For active browsing, we always recommend running the latest supported release so you receive upstream Chro"
+  },
+  {
+    "url": "/downloads/checksums/",
+    "title": "Verify Your Download (SHA-256)",
+    "description": "How to verify Syntax Browser installers using official SHA-256 checksums.",
+    "category": "Downloads",
+    "keywords": "",
+    "excerpt": "Checksums Pending Release: Official SHA-256 checksums will be published alongside each binary in v0.9.0-beta . No placeholder hashes are listed here. How to Verify on Windows (PowerShell) Windows PowerShell Copy Get-FileHash .\\syntax-setup-x64.exe -Algorithm SHA256 How to Verify "
+  },
+  {
+    "url": "/installation/",
+    "title": "Installing Syntax Browser",
+    "description": "Overview of system preparation, download verification, and installation steps for Syntax Browser.",
+    "category": "Downloads",
+    "keywords": "",
+    "excerpt": "Before You Install Confirm your OS meets the System Requirements . Download only from syntax.webguruji.online/downloads/ or our official GitHub Releases (once live). Verify the SHA-256 checksum . Detailed Docs Read the full step-by-step Installation Documentation and First-Run Gu"
+  },
+  {
+    "url": "/docs/",
+    "title": "Documentation Center",
+    "description": "Official Syntax Browser documentation: getting started, installation, settings, privacy, security, keyboard shortcuts, and troubleshooting.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Getting Started New to Syntax Browser? Start with our Getting Started guide, review Installation , and learn what happens on First Run . Core Browser Guides Interface &amp; Omnibox — Understand tabs, toolbar, and syntax:// URLs. Tabs &amp; Windows — Manage tabs, pinning, and wind"
+  },
+  {
+    "url": "/docs/getting-started/",
+    "title": "Getting Started with Syntax Browser",
+    "description": "Learn the essentials of Syntax Browser, from initial setup to navigating syntax:// internal pages.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "What is Syntax Browser? Syntax Browser is a Chromium-powered browser built by HarshGuruJi with telemetry removed and clean internal pages under the syntax:// scheme. Recommended Next Steps Check System Requirements and Installation . Review First Run to see how initial preference"
+  },
+  {
+    "url": "/docs/installation/",
+    "title": "Installation Documentation",
+    "description": "Platform-specific installation instructions for Syntax Browser on Windows, macOS, and Linux.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Pre-Release Note: Public installers are currently upcoming ( v0.9.0-beta ). See Downloads for live availability. Windows Download the signed installer or portable ZIP from /downloads/windows/ , verify its SHA-256 hash, and launch syntax.exe . macOS Open the .dmg image and drag Sy"
+  },
+  {
+    "url": "/docs/first-run/",
+    "title": "First-Run Experience",
+    "description": "What happens when you launch Syntax Browser for the first time.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Welcome Page On initial launch, Syntax opens https://syntax.webguruji.online/welcome/ (with an offline fallback) so you can review privacy defaults and quick tips. Default Privacy Settings Third-party cookies blocked by default. HTTPS-First upgrade enabled. No telemetry or crash "
+  },
+  {
+    "url": "/docs/interface/",
+    "title": "User Interface & Omnibox",
+    "description": "Navigate the Syntax Browser toolbar, tab strip, omnibox, and syntax:// internal URLs.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "The Omnibox The address bar accepts web URLs, search queries, and internal syntax:// commands such as syntax://settings , syntax://flags , and syntax://about . New Tab Page ( syntax://newtab ) Opening a new tab displays a clean search bar, pinned shortcuts, and your chosen dark o"
+  },
+  {
+    "url": "/docs/tabs-and-windows/",
+    "title": "Tabs & Windows",
+    "description": "Manage browser tabs, pinned tabs, incognito windows, and session restoration.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Working with Tabs Use Ctrl+T ( Cmd+T on macOS) to open a tab, Ctrl+W to close, and Ctrl+Shift+T to reopen the last closed tab. Right-click any tab to pin or mute it. Private (Incognito) Windows Press Ctrl+Shift+N to open a private window that discards local history, cookies, and "
+  },
+  {
+    "url": "/docs/bookmarks/",
+    "title": "Bookmarks Management",
+    "description": "Save, organize, import, and export bookmarks locally in Syntax Browser.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Saving &amp; Organizing Press Ctrl+D ( Cmd+D ) to bookmark the current page, or open syntax://bookmarks to manage folders. Import &amp; Export You can import or export your entire bookmark tree as a standard HTML file directly from syntax://bookmarks without any cloud account."
+  },
+  {
+    "url": "/docs/download-manager/",
+    "title": "Download Manager",
+    "description": "Monitor, pause, resume, and verify downloaded files in Syntax Browser.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Managing Downloads Press Ctrl+J (or navigate to syntax://downloads ) to view active and completed downloads, pause or cancel transfers, and open the containing folder. Default Save Location Configure your default download folder or enable \"Ask where to save each file before downl"
+  },
+  {
+    "url": "/docs/settings/",
+    "title": "Browser Settings Reference",
+    "description": "Complete guide to configuring Syntax Browser via syntax://settings.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Appearance &amp; Theme Switch between Dark, Light, or System theme, toggle the bookmarks bar, and customize startup pages. Default Search Engine Choose your preferred search provider in syntax://settings/search . Syntax never injects hidden affiliate parameters into your searches"
+  },
+  {
+    "url": "/docs/profiles/",
+    "title": "Browser Profiles",
+    "description": "Separate work, personal, and development browsing with isolated local profiles.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Creating &amp; Switching Profiles Click the profile avatar in the toolbar to add a new local profile or switch between existing ones. Data Isolation Cookies, localStorage, extensions, and history are stored in separate profile directories on disk so accounts never leak across con"
+  },
+  {
+    "url": "/docs/sync/",
+    "title": "Sync & Local Backups",
+    "description": "How to back up your Syntax Browser data locally and status of planned optional sync.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Sync Status: Cloud sync is not yet implemented . Use HTML bookmark exports for manual transfers. Local Backups Export bookmarks via syntax://bookmarks and back up your user profile directory when migrating machines. Future Encrypted Sync When sync is introduced, it will remain st"
+  },
+  {
+    "url": "/docs/privacy/",
+    "title": "Privacy Configuration Guide",
+    "description": "Step-by-step guide to Syntax Browser privacy controls, cookie blocking, and DNS-over-HTTPS.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Third-Party Cookie Controls Third-party cookies are blocked by default. If a legacy site breaks, click the lock/shield icon in the omnibox to allow cookies for that site only. DNS-over-HTTPS (DoH) Enable Secure DNS in syntax://settings/security to encrypt DNS lookups against eave"
+  },
+  {
+    "url": "/docs/security/",
+    "title": "Security Best Practices",
+    "description": "Understand sandboxing, HTTPS-First mode, site permissions, and safe browsing habits in Syntax.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "HTTPS-First Mode Syntax attempts to upgrade HTTP connections to HTTPS automatically and warns you before loading unencrypted pages. Site Permissions Audit camera, microphone, location, and notification permissions under syntax://settings/content ."
+  },
+  {
+    "url": "/docs/extensions/",
+    "title": "Using Extensions",
+    "description": "Install, manage, and inspect Chromium Manifest V3 extensions in Syntax Browser.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Managing Extensions Open syntax://extensions to enable, disable, remove, or restrict site access for installed extensions. Developer Mode Toggle Developer Mode in the top-right of syntax://extensions to load unpacked extensions from a local folder."
+  },
+  {
+    "url": "/docs/keyboard-shortcuts/",
+    "title": "Keyboard Shortcuts",
+    "description": "Essential keyboard shortcuts for tabs, navigation, bookmarks, and DevTools in Syntax Browser.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Tabs &amp; Navigation Action Windows / Linux macOS New Tab Ctrl + T Cmd + T Close Tab Ctrl + W Cmd + W Reopen Closed Tab Ctrl + Shift + T Cmd + Shift + T New Private Window Ctrl + Shift + N Cmd + Shift + N Focus Address Bar Ctrl + L Cmd + L Downloads Ctrl + J Cmd + Shift + J Hist"
+  },
+  {
+    "url": "/docs/accessibility/",
+    "title": "Accessibility in Syntax Browser",
+    "description": "Built-in accessibility features including keyboard navigation, zoom, caret browsing, and screen-reader support.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Page Zoom &amp; Text Scaling Use Ctrl + + / Ctrl + - to adjust zoom per site, or set a global default zoom level in syntax://settings/appearance . Screen Readers &amp; Caret Browsing Syntax exposes standard accessibility trees to NVDA, JAWS, VoiceOver, and Orca. Press F7 to toggl"
+  },
+  {
+    "url": "/docs/troubleshooting/",
+    "title": "Troubleshooting Guide",
+    "description": "Diagnose and resolve common issues such as page loading errors, extension conflicts, or display glitches.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "A Website Fails to Load or Log In Third-party cookie blocking can occasionally affect legacy SSO flows. Test in a Private Window or allow third-party cookies temporarily for that specific site. Display Flickering or GPU Issues Disable hardware acceleration in syntax://settings/sy"
+  },
+  {
+    "url": "/docs/faq/",
+    "title": "Frequently Asked Questions",
+    "description": "Answers to common questions about Syntax Browser, release status, privacy, and extensions.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Common Questions Is Syntax Browser free to use? Yes. Syntax Browser and all public documentation on syntax.webguruji.online are free with no subscription or mandatory login. When will downloads be available? Syntax Browser is currently in active development ( v0.9.0-beta upcoming"
+  },
+  {
+    "url": "/docs/glossary/",
+    "title": "Browser Glossary",
+    "description": "Definitions of technical terms used in Syntax Browser documentation.",
+    "category": "Docs",
+    "keywords": "",
+    "excerpt": "Key Terms Term Definition Chromium Open-source browser project providing the Blink rendering engine and V8 JavaScript engine. syntax:// Scheme Custom internal URL prefix for Syntax Browser built-in pages (e.g., syntax://settings ). DoH (DNS-over-HTTPS) Protocol that encrypts DNS "
+  },
+  {
+    "url": "/developers/",
+    "title": "Syntax Developer Center",
+    "description": "Build web apps, Manifest V3 extensions, and open-source contributions for Syntax Browser.",
+    "category": "Developers",
+    "keywords": "",
+    "excerpt": "📘 API Documentation Supported Web Platform APIs, Manifest V3, and version.json manifest spec. API Docs → 🧩 Extension Development Build, test, and package Chromium-compatible extensions for Syntax. Extensions → 🛠️ Developer Tools Chromium DevTools, syntax://flags , and local de"
+  },
+  {
+    "url": "/developers/api/",
+    "title": "API Documentation",
+    "description": "Overview of standard Web APIs, extension APIs, and the public version.json update manifest in Syntax Browser.",
+    "category": "Developers",
+    "keywords": "",
+    "excerpt": "Scope Notice: Syntax Browser does not introduce a proprietary closed SDK. Web apps and extensions target standard W3C/WHATWG Web APIs and Chromium Manifest V3 APIs. Available Interfaces Web Platform APIs: Standard Blink &amp; V8 APIs (Fetch, Service Workers, WebAssembly, WebGPU/W"
+  },
+  {
+    "url": "/developers/api/reference/",
+    "title": "API & Manifest Reference",
+    "description": "Technical reference for the Syntax Browser version.json manifest and internal syntax:// endpoints.",
+    "category": "Developers",
+    "keywords": "",
+    "excerpt": "Public Update Manifest ( /version.json ) Syntax Browser checks https://syntax.webguruji.online/version.json for release metadata instead of proprietary update servers: GET /version.json Copy { &quot;name&quot;: &quot;Syntax Browser&quot;, &quot;short_name&quot;: &quot;Syntax&quot"
+  },
+  {
+    "url": "/developers/extensions/",
+    "title": "Developing Extensions for Syntax",
+    "description": "Create and test Manifest V3 browser extensions compatible with Syntax Browser.",
+    "category": "Developers",
+    "keywords": "",
+    "excerpt": "Minimal manifest.json Example manifest.json Copy { &quot;manifest_version&quot;: 3, &quot;name&quot;: &quot;Syntax Example Extension&quot;, &quot;version&quot;: &quot;1.0.0&quot;, &quot;description&quot;: &quot;Minimal Manifest V3 extension.&quot;, &quot;action&quot;: { &quot;def"
+  },
+  {
+    "url": "/developers/tools/",
+    "title": "Syntax Developer Tools",
+    "description": "Built-in Chromium DevTools, network inspector, performance profiler, and syntax://flags.",
+    "category": "Developers",
+    "keywords": "",
+    "excerpt": "Built-In Capabilities Elements &amp; CSS Grid/Flexbox Inspector ( F12 ) V8 JavaScript Debugger &amp; Memory Profiler Network Waterfall &amp; Cookie Inspector Experimental Flags: Configure Chromium &amp; Syntax flags at syntax://flags ."
+  },
+  {
+    "url": "/developers/contribute/",
+    "title": "Contributing Guide",
+    "description": "How to contribute code, documentation, bug reports, and translations to Syntax Browser.",
+    "category": "Developers",
+    "keywords": "",
+    "excerpt": "Ways to Contribute Report Bugs: Share reproducible steps via Bug Reporting or GitHub Issues. Improve Documentation: Suggest clearer guides or corrections for syntax.webguruji.online/docs/ . Code &amp; Patches: Fork harshguruji01/Syntax and submit pull requests. Translations: Help"
+  },
+  {
+    "url": "/open-source/",
+    "title": "Open Source Foundation",
+    "description": "Syntax Browser open-source licensing, Chromium BSD-3-Clause attribution, and transparency.",
+    "category": "Developers",
+    "keywords": "",
+    "excerpt": "Chromium &amp; Third-Party Attribution Syntax Browser is derived from the Chromium open-source project (BSD-3-Clause License) and incorporates third-party open-source components such as Blink, V8, BoringSSL, and Skia. Full license notices are available in our License Agreement an"
+  },
+  {
+    "url": "/source-code/",
+    "title": "Source Code & Build Architecture",
+    "description": "Explore the Syntax Browser GitHub repository, Chromium GN build flags, and overlay structure.",
+    "category": "Developers",
+    "keywords": "",
+    "excerpt": "Official Repository Source files, web portal code, and Chromium customization blueprints are hosted at https://github.com/harshguruji01/Syntax . Target Release args.gn Configuration args.gn (Target Blueprint) Copy is_official_build = true is_debug = false proprietary_codecs = tru"
+  },
+  {
+    "url": "/release-notes/",
+    "title": "Release Notes",
+    "description": "Official release notes for Syntax Browser versions and web portal milestones.",
+    "category": "Developers",
+    "keywords": "",
+    "excerpt": "v0.9.0-beta (Upcoming) Initial public beta build in preparation for Windows and Linux, featuring custom syntax:// scheme mapping, removed UMA/RLZ telemetry, and version.json update manifest integration. Web Portal Launch (Active) Complete 96-route public portal, documentation cen"
+  },
+  {
+    "url": "/changelog/",
+    "title": "Changelog & Milestones",
+    "description": "Chronological changelog of Syntax Browser development, web infrastructure, and upcoming beta releases.",
+    "category": "Developers",
+    "keywords": "",
+    "excerpt": "Version / Milestone Status Highlights Phase 1 — Official Web Portal Active 96 public routes, Documentation Center, Search, XML/HTML Sitemaps, and legal policies live on syntax.webguruji.online . v0.9.0-beta Upcoming First public desktop beta builds (Windows &amp; Linux), custom s"
+  },
+  {
+    "url": "/community/",
+    "title": "Community Hub",
+    "description": "Join the Syntax Browser community: discussions, guidelines, events, showcase, translations, and public roadmap.",
+    "category": "Community",
+    "keywords": "",
+    "excerpt": "📜 Community Guidelines Standards for respectful, constructive participation. Read Guidelines → 💬 Discussions Open topics, feature proposals, and engineering RFCs. Discussions → 🏛️ Forum Structured Q&amp;A and community help. Forum Info → 📅 Events Community calls, testing spri"
+  },
+  {
+    "url": "/community/guidelines/",
+    "title": "Community Guidelines & Code of Conduct",
+    "description": "Expected behavior and moderation standards across all Syntax Browser community spaces.",
+    "category": "Community",
+    "keywords": "",
+    "excerpt": "Our Standards Be respectful, patient, and constructive in technical feedback. Do not post spam, malicious links, or unverified binary downloads. Respect privacy—never share personal information of others without consent. Report security vulnerabilities privately via Security Disc"
+  },
+  {
+    "url": "/community/discussions/",
+    "title": "Community Discussions",
+    "description": "Participate in public Syntax Browser discussions, architecture RFCs, and release feedback.",
+    "category": "Community",
+    "keywords": "",
+    "excerpt": "Where Discussions Live: Public repository discussions and issue threads are hosted on GitHub (harshguruji01/Syntax) . Reading is completely public; posting requires a free GitHub account. Active Discussion Topics v0.9.0-beta desktop testing priorities (Windows &amp; Linux). synta"
+  },
+  {
+    "url": "/community/forum/",
+    "title": "Syntax Browser Forum",
+    "description": "Information about community Q&A, peer support, and forum channels for Syntax Browser.",
+    "category": "Community",
+    "keywords": "",
+    "excerpt": "Forum Status: A dedicated self-hosted web forum is not currently running on this static site. Community Q&amp;A is coordinated through GitHub Discussions and the HarshGuruJi Discord. Before Asking a Question Check our FAQ and Troubleshooting Guide —many common setup questions are"
+  },
+  {
+    "url": "/community/events/",
+    "title": "Community Events",
+    "description": "Upcoming and planned Syntax Browser community events, testing sprints, and release streams.",
+    "category": "Community",
+    "keywords": "",
+    "excerpt": "No Scheduled Events Yet: There are currently no scheduled live events. Our first public beta testing sprint will be announced alongside v0.9.0-beta . Planned Event Formats Beta Bug Bash: Coordinated community testing prior to Syntax 1.0. Release Walkthroughs: Live feature demos a"
+  },
+  {
+    "url": "/community/showcase/",
+    "title": "Community Showcase",
+    "description": "Themes, extensions, and workflows built by the Syntax Browser community.",
+    "category": "Community",
+    "keywords": "",
+    "excerpt": "Showcase Opening Soon: We never fabricate community projects. Real community-submitted extensions and setups will be featured here after v0.9.0-beta launches. Building a Manifest V3 extension for Syntax? Read our Extension Development Guide ."
+  },
+  {
+    "url": "/community/contributors/",
+    "title": "Project Contributors",
+    "description": "Recognition for contributors to Syntax Browser code, documentation, and testing.",
+    "category": "Community",
+    "keywords": "",
+    "excerpt": "Core Maintainer Harsh Patel (HarshGuruJi) — Founder, architecture, branding, and web portal. Community Contributors Verified contributors from GitHub pull requests, bug reports, and translations will be credited here as contributions are merged."
+  },
+  {
+    "url": "/community/translations/",
+    "title": "Help Translate Syntax Browser",
+    "description": "Join localization efforts to make Syntax Browser and its documentation accessible in more languages.",
+    "category": "Community",
+    "keywords": "",
+    "excerpt": "Current Language Status The official website and initial v0.9.0-beta builds are authored in English . Community localization packs will be coordinated through our GitHub repository . How to Volunteer Let us know which language you would like to translate via the Contact page or F"
+  },
+  {
+    "url": "/community/feedback/",
+    "title": "Share Your Feedback",
+    "description": "Send product feedback, UI suggestions, and documentation requests to the Syntax Browser team.",
+    "category": "Community",
+    "keywords": "",
+    "excerpt": "Product &amp; Website Feedback Feedback Area * Browser UI &amp; Features Privacy &amp; Security Documentation Website Experience Other Email (Optional) Your Feedback * Validate Feedback Submission Notice: No backend submission endpoint is configured yet on this static site. Pleas"
+  },
+  {
+    "url": "/roadmap/",
+    "title": "Syntax Browser Roadmap",
+    "description": "Public development roadmap for Syntax Browser: web portal, Chromium fork, v0.9.0-beta, and Syntax 1.0.",
+    "category": "Community",
+    "keywords": "",
+    "excerpt": "Phase Milestone Status Key Deliverables Phase 1 Official Web Portal Active 96 public routes, Docs Center, Search, Sitemaps, and Policies at syntax.webguruji.online . Phase 2 Chromium Fork &amp; Branding In Progress Custom syntax:// scheme, logo replacement, and telemetry removal "
+  },
+  {
+    "url": "/services/",
+    "title": "Syntax Browser Services",
+    "description": "Overview of online services supporting Syntax Browser, including web portal, update manifest, and documentation.",
+    "category": "Support",
+    "keywords": "",
+    "excerpt": "🌐 Operational Official Web Portal Public documentation, downloads portal, and legal resources at syntax.webguruji.online . 🔄 Operational Update Manifest (version.json) Lightweight JSON endpoint at /version.json for version checks. ☁️ Planned Cloud Sync Service Optional encrypte"
+  },
+  {
+    "url": "/services/status/",
+    "title": "Syntax Services Status",
+    "description": "Current operational status of Syntax Browser web portal, update manifest, and planned services.",
+    "category": "Support",
+    "keywords": "",
+    "excerpt": "Service Status Notes Website &amp; Docs ( syntax.webguruji.online ) Operational Static GitHub Pages delivery Version Manifest ( /version.json ) Operational Reports status: upcoming ( 0.9.0-beta ) Binary Downloads CDN Preparing Awaiting v0.9.0-beta build publication Optional Sync "
+  },
+  {
+    "url": "/support/",
+    "title": "Syntax Support Center",
+    "description": "Get help with Syntax Browser: help center, troubleshooting, bug reports, feature requests, and contact.",
+    "category": "Support",
+    "keywords": "",
+    "excerpt": "📖 Help Center Browse guides, installation help, and FAQs. Open Help Center → 🐛 Report a Bug Submit reproducible bug details or crash observations. Report a Bug → 💡 Request a Feature Suggest improvements for Syntax Browser. Request Feature → ✉️ Contact Support Direct support in"
+  },
+  {
+    "url": "/support/help-center/",
+    "title": "Syntax Help Center",
+    "description": "Self-service guides, FAQs, and troubleshooting resources for Syntax Browser.",
+    "category": "Support",
+    "keywords": "",
+    "excerpt": "Popular Help Topics Installing Syntax Browser — Windows, macOS, and Linux setup. Configuring Privacy &amp; Cookies — Managing site exceptions. Managing Extensions — Installing and debugging Manifest V3 add-ons. Troubleshooting — Fixing site compatibility or GPU issues. Frequently"
+  },
+  {
+    "url": "/support/report-a-bug/",
+    "title": "Report a Bug",
+    "description": "Submit a bug report for Syntax Browser or the syntax.webguruji.online website.",
+    "category": "Support",
+    "keywords": "",
+    "excerpt": "Bug Report Form Summary / Title * Platform * Website (syntax.webguruji.online) Windows macOS Linux Other Steps to Reproduce &amp; Expected Behavior * Validate Bug Report Submission Notice: No automated ticket backend is configured on this static host yet. Please submit your bug r"
+  },
+  {
+    "url": "/support/request-a-feature/",
+    "title": "Request a Feature",
+    "description": "Propose new features, UI improvements, or developer tools for Syntax Browser.",
+    "category": "Support",
+    "keywords": "",
+    "excerpt": "Feature Proposal Feature Title * Area * Privacy &amp; Security UI &amp; New Tab Developer Tools Documentation Other Use Case &amp; Details * Validate Proposal Submission Notice: No automated backend is configured on this static host yet. Please post feature proposals on GitHub (h"
+  },
+  {
+    "url": "/support/contact/",
+    "title": "Contact Support",
+    "description": "Reach the Syntax Browser support team for assistance.",
+    "category": "Support",
+    "keywords": "",
+    "excerpt": "Support Inquiry Your Name * Email Address * How can we help? * Validate Inquiry Submission Notice: No email backend is configured on this static site. Please contact HarshGuruJi via webguruji.online/contact/ ."
+  },
+  {
+    "url": "/security/",
+    "title": "Syntax Browser Security Center",
+    "description": "Learn about Syntax Browser sandboxing, Site Isolation, upstream Chromium patching, and responsible vulnerability disclosure.",
+    "category": "Support",
+    "keywords": "",
+    "excerpt": "Browser Security Model Multi-Process Sandboxing: Renderer processes run with restricted OS privileges. Site Isolation: Cross-site pages are isolated in separate OS processes. HTTPS-First: Upgrades insecure HTTP navigation to HTTPS where supported. Upstream Chromium Patching: Buil"
+  },
+  {
+    "url": "/security/report-vulnerability/",
+    "title": "Responsible Vulnerability Disclosure",
+    "description": "How to responsibly report security vulnerabilities in Syntax Browser or syntax.webguruji.online.",
+    "category": "Support",
+    "keywords": "",
+    "excerpt": "Disclosure Guidelines: Please avoid automated destructive scanning, DoS testing, or accessing data that does not belong to you. Give us reasonable time to investigate and patch before public disclosure. Vulnerability Report Preview Affected Component * Syntax Browser Binary / Chr"
+  },
+  {
+    "url": "/policies/",
+    "title": "Policies & Legal Directory",
+    "description": "Official legal documents, privacy policy, terms of service, cookie policy, and transparency reports for Syntax Browser.",
+    "category": "Policies",
+    "keywords": "",
+    "excerpt": "Pre-Launch Legal Review Notice: Syntax Browser is currently in active pre-release development by HarshGuruJi. Organization-specific legal entity details and jurisdiction fields should be reviewed and verified prior to commercial or 1.0 production launch. Privacy Policy Zero telem"
+  },
+  {
+    "url": "/policies/privacy/",
+    "title": "Privacy Policy",
+    "description": "Official Privacy Policy for Syntax Browser and syntax.webguruji.online: zero telemetry, local-first storage, and no data selling.",
+    "category": "Policies",
+    "keywords": "",
+    "excerpt": "Pre-Launch Legal Review Notice: Syntax Browser is currently in active pre-release development by HarshGuruJi. Organization-specific legal entity details and jurisdiction fields should be reviewed and verified prior to commercial or 1.0 production launch. 1. Syntax Browser Softwar"
+  },
+  {
+    "url": "/policies/terms/",
+    "title": "Terms of Service",
+    "description": "Terms of Service governing the use of Syntax Browser software and the syntax.webguruji.online website.",
+    "category": "Policies",
+    "keywords": "",
+    "excerpt": "Pre-Launch Legal Review Notice: Syntax Browser is currently in active pre-release development by HarshGuruJi. Organization-specific legal entity details and jurisdiction fields should be reviewed and verified prior to commercial or 1.0 production launch. 1. Acceptance of Terms By"
+  },
+  {
+    "url": "/policies/cookies/",
+    "title": "Cookie & Local Storage Policy",
+    "description": "How syntax.webguruji.online uses browser storage and why we do not use advertising or tracking cookies.",
+    "category": "Policies",
+    "keywords": "",
+    "excerpt": "1. No Advertising or Analytics Cookies syntax.webguruji.online does not set third-party advertising, behavioral tracking, or cross-site analytics cookies. 2. Essential Local Storage We use browser localStorage solely to remember your chosen theme ( syntax-theme : dark or light ) "
+  },
+  {
+    "url": "/policies/license/",
+    "title": "Software License & Open Source Notices",
+    "description": "Open-source licensing details for Syntax Browser and Chromium third-party components.",
+    "category": "Policies",
+    "keywords": "",
+    "excerpt": "Pre-Launch Legal Review Notice: Syntax Browser is currently in active pre-release development by HarshGuruJi. Organization-specific legal entity details and jurisdiction fields should be reviewed and verified prior to commercial or 1.0 production launch. Chromium BSD-3-Clause Lic"
+  },
+  {
+    "url": "/policies/acceptable-use/",
+    "title": "Acceptable Use Policy",
+    "description": "Rules for using syntax.webguruji.online, community channels, and Syntax Browser resources.",
+    "category": "Policies",
+    "keywords": "",
+    "excerpt": "Prohibited Activities Attempting denial-of-service attacks, scraping at abusive rates, or probing non-public infrastructure. Distributing malware or tampered installers pretending to be official Syntax Browser builds. Harassment, spam, or abusive behavior in community discussions"
+  },
+  {
+    "url": "/policies/disclaimer/",
+    "title": "General & Pre-Release Disclaimer",
+    "description": "Important disclaimers regarding upcoming pre-release builds and external links on syntax.webguruji.online.",
+    "category": "Policies",
+    "keywords": "",
+    "excerpt": "Pre-Release Software Syntax Browser is currently in active development ( v0.9.0-beta upcoming). Features, UI layouts, and platform timelines described on this site may evolve prior to 1.0 . External Links This website links to external resources such as GitHub and webguruji.onlin"
+  },
+  {
+    "url": "/policies/dmca/",
+    "title": "Copyright & DMCA Notice",
+    "description": "How to submit a copyright or DMCA notice regarding content on syntax.webguruji.online.",
+    "category": "Policies",
+    "keywords": "",
+    "excerpt": "Pre-Launch Legal Review Notice: Syntax Browser is currently in active pre-release development by HarshGuruJi. Organization-specific legal entity details and jurisdiction fields should be reviewed and verified prior to commercial or 1.0 production launch. Submitting a Notice If yo"
+  },
+  {
+    "url": "/policies/data-retention/",
+    "title": "Data Retention Policy",
+    "description": "How long data is retained by Syntax Browser and syntax.webguruji.online.",
+    "category": "Policies",
+    "keywords": "",
+    "excerpt": "Browser Data History, bookmarks, cookies, and cache are stored locally on your device until you clear them or uninstall the browser. Website Storage Theme preference ( syntax-theme ) persists in your browser's localStorage until you clear site data. No user accounts or server-sid"
+  },
+  {
+    "url": "/policies/transparency/",
+    "title": "Transparency Report",
+    "description": "Public transparency report for Syntax Browser and syntax.webguruji.online.",
+    "category": "Policies",
+    "keywords": "",
+    "excerpt": "Data Requests Received As of December 2026, Syntax Browser / HarshGuruJi has received 0 government or third-party user data requests. Because Syntax Browser collects zero telemetry and this website requires no accounts, we hold no user browsing records."
+  },
+  {
+    "url": "/partners/",
+    "title": "Partner with Syntax Browser",
+    "description": "Explore privacy-respecting technology, open-source, and distribution partnerships with Syntax Browser.",
+    "category": "Business",
+    "keywords": "",
+    "excerpt": "Partnership Principles User Privacy First: We do not enter partnerships that require injecting telemetry, adware, or hidden tracking into Syntax Browser. Transparency: Any default search or ecosystem integration is clearly documented. Interested in collaborating? Reach out via /c"
+  },
+  {
+    "url": "/advertise/",
+    "title": "Advertising & Ethical Promotion",
+    "description": "Information about advertising policy and privacy-respecting sponsorships on syntax.webguruji.online.",
+    "category": "Business",
+    "keywords": "",
+    "excerpt": "No Behavioral Ad Tracking: We do not run ad-tech trackers on syntax.webguruji.online or inside Syntax Browser. Ethical Sponsorship Inquiries Organizations aligned with open-source, developer tools, or privacy may inquire about transparent website sponsorships via /contact/ ."
+  },
+  {
+    "url": "/sponsorships/",
+    "title": "Sponsor Syntax Browser",
+    "description": "Support ongoing development, build infrastructure, and open-source maintenance of Syntax Browser.",
+    "category": "Business",
+    "keywords": "",
+    "excerpt": "What Sponsorships Support Build servers and CI runners for compiling Chromium-based desktop releases. Code-signing certificates for Windows and macOS installers. Hosting and maintenance of open documentation at syntax.webguruji.online . To discuss sponsoring Syntax Browser, pleas"
+  },
+  {
+    "url": "/affiliates/",
+    "title": "Affiliate Program Status",
+    "description": "Information regarding affiliate programs for Syntax Browser.",
+    "category": "Business",
+    "keywords": "",
+    "excerpt": "Program Status: There is currently no active affiliate program . Beware of third-party sites claiming paid referral links for Syntax Browser. Creators and educators are welcome to link directly to https://syntax.webguruji.online/ and use official assets from our Media Kit ."
+  },
+  {
+    "url": "/newsletter/",
+    "title": "Release & Project Newsletter",
+    "description": "Subscribe to occasional release announcements and milestone updates for Syntax Browser.",
+    "category": "Business",
+    "keywords": "",
+    "excerpt": "Subscribe to Release Updates Email Address * Preferred Updates * All Major Releases Beta &amp; Testing Builds Developer &amp; API News Validate Subscription Submission Notice: No mailing-list backend is configured on this static GitHub Pages site yet. You can follow releases via "
+  },
+  {
+    "url": "/sitemap/",
+    "title": "Website Sitemap",
+    "description": "Complete directory of all 96 public routes on syntax.webguruji.online organized by category.",
+    "category": "Business",
+    "keywords": "",
+    "excerpt": "Company (10) Syntax Browser — Fast, Private Chromium Browser by HarshGuruJi / About Syntax Browser /about/ The Syntax Browser Mission /about/mission/ Team &amp; Maintainers /about/team/ Syntax Browser Brand Guidelines /about/brand/ Contact Us /contact/ Careers &amp; Collaboration"
+  },
+  {
+    "url": "/search/",
+    "title": "Search Syntax Browser",
+    "description": "Search across all 96 public routes, documentation guides, downloads, developer docs, and policies.",
+    "category": "Business",
+    "keywords": "",
+    "excerpt": "Search Syntax Browser Search"
+  }
+]
