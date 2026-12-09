@@ -2,8 +2,6 @@ const { app, BrowserWindow, WebContentsView, ipcMain, session, shell, Menu } = r
 const path = require('node:path');
 const fs = require('node:fs');
 
-const TOP_CHROME_HEIGHT = 92;
-
 const SEARCH_ENGINES = {
   google: { name: 'Google', url: 'https://www.google.com/search?q=' },
   duckduckgo: { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=' },
@@ -12,21 +10,10 @@ const SEARCH_ENGINES = {
 };
 
 const TRACKER_DOMAINS = [
-  'doubleclick.net',
-  'googlesyndication.com',
-  'googleadservices.com',
-  'google-analytics.com',
-  'googletagmanager.com',
-  'connect.facebook.net',
-  'scorecardresearch.com',
-  'taboola.com',
-  'outbrain.com',
-  'adnxs.com',
-  'criteo.com',
-  'hotjar.com',
-  'mixpanel.com',
-  'segment.io',
-  'amplitude.com'
+  'doubleclick.net', 'googlesyndication.com', 'googleadservices.com',
+  'google-analytics.com', 'googletagmanager.com', 'connect.facebook.net',
+  'scorecardresearch.com', 'taboola.com', 'outbrain.com', 'adnxs.com',
+  'criteo.com', 'hotjar.com', 'mixpanel.com', 'segment.io', 'amplitude.com'
 ];
 
 const INTERNAL_PAGES = {
@@ -44,9 +31,7 @@ function getDataFile(name) {
 
 function readJson(file, fallback) {
   try {
-    if (fs.existsSync(file)) {
-      return JSON.parse(fs.readFileSync(file, 'utf8'));
-    }
+    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   } catch { /* ignore */ }
   return fallback;
 }
@@ -62,13 +47,29 @@ let settings = {
   searchEngine: 'google',
   theme: 'dark',
   shieldEnabled: true,
+  httpsUpgrade: true,
+  showBookmarksBar: true,
+  defaultPromptDismissed: false,
   homepage: 'syntax://newtab'
 };
 let bookmarks = [];
 let historyLog = [];
 let downloadsLog = [];
 
-const windowsState = new Map(); // winId -> { win, isPrivate, tabs: Map, activeTabId, nextTabId }
+const windowsState = new Map();
+
+function internalFileUrl(slug) {
+  const fileName = INTERNAL_PAGES[slug] || INTERNAL_PAGES.newtab;
+  const fullPath = path.join(__dirname, 'renderer', 'internals', fileName);
+  return `file://${fullPath.replace(/\\/g, '/')}`;
+}
+
+function fileUrlToSyntax(url) {
+  if (!url || !url.startsWith('file://')) return url;
+  const match = url.match(/\/internals\/([a-z]+)\.html/i);
+  if (match && INTERNAL_PAGES[match[1]]) return `syntax://${match[1]}`;
+  return url;
+}
 
 function resolveInputToTarget(rawInput) {
   const input = String(rawInput || '').trim();
@@ -76,17 +77,13 @@ function resolveInputToTarget(rawInput) {
 
   if (input.startsWith('syntax://')) {
     const slug = input.replace(/^syntax:\/\//, '').split(/[/?#]/)[0].toLowerCase() || 'newtab';
-    if (INTERNAL_PAGES[slug]) {
-      return { targetUrl: internalFileUrl(slug), displayUrl: `syntax://${slug}` };
-    }
-    return { targetUrl: internalFileUrl('newtab'), displayUrl: 'syntax://newtab' };
+    return { targetUrl: internalFileUrl(INTERNAL_PAGES[slug] ? slug : 'newtab'), displayUrl: `syntax://${INTERNAL_PAGES[slug] ? slug : 'newtab'}` };
   }
 
   if (/^https?:\/\//i.test(input) || /^file:\/\//i.test(input)) {
     return { targetUrl: input, displayUrl: input };
   }
 
-  // Domain-like input without spaces (e.g. github.com or localhost:8080)
   if (!/\s/.test(input) && (/^localhost(:\d+)?(\/|$)/i.test(input) || /^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(\/.*)?$/i.test(input))) {
     const scheme = /^localhost/i.test(input) ? 'http://' : 'https://';
     const full = `${scheme}${input}`;
@@ -98,19 +95,26 @@ function resolveInputToTarget(rawInput) {
   return { targetUrl: searchUrl, displayUrl: searchUrl };
 }
 
-function internalFileUrl(slug) {
-  const fileName = INTERNAL_PAGES[slug] || INTERNAL_PAGES.newtab;
-  const fullPath = path.join(__dirname, 'renderer', 'internals', fileName);
-  return `file://${fullPath.replace(/\\/g, '/')}`;
+function getChromeHeight(state) {
+  let h = 92; // Tab strip (38) + Toolbar (54)
+  if (settings.showBookmarksBar) h += 30;
+  if (state.showDefaultBanner) h += 36;
+  if (state.findOpen) h += 42;
+  return h;
 }
 
-function fileUrlToSyntax(url) {
-  if (!url || !url.startsWith('file://')) return url;
-  const match = url.match(/\/internals\/([a-z]+)\.html/i);
-  if (match && INTERNAL_PAGES[match[1]]) {
-    return `syntax://${match[1]}`;
+function layoutActiveTab(state) {
+  if (!state || state.win.isDestroyed()) return;
+  const [w, h] = state.win.getContentSize();
+  const top = getChromeHeight(state);
+  for (const [id, tab] of state.tabs.entries()) {
+    if (id === state.activeTabId) {
+      tab.view.setBounds({ x: 0, y: top, width: w, height: Math.max(100, h - top) });
+      tab.view.setVisible(true);
+    } else {
+      tab.view.setVisible(false);
+    }
   }
-  return url;
 }
 
 function createBrowserWindow(isPrivate = false, initialUrl = 'syntax://newtab') {
@@ -118,7 +122,7 @@ function createBrowserWindow(isPrivate = false, initialUrl = 'syntax://newtab') 
 
   const win = new BrowserWindow({
     width: 1280,
-    height: 820,
+    height: 840,
     minWidth: 820,
     minHeight: 560,
     title: isPrivate ? 'Syntax Browser (Private)' : 'Syntax Browser',
@@ -131,17 +135,20 @@ function createBrowserWindow(isPrivate = false, initialUrl = 'syntax://newtab') 
     }
   });
 
+  const isDef = app.isDefaultProtocolClient('http');
   const state = {
     win,
     isPrivate,
     tabs: new Map(),
     activeTabId: null,
-    nextTabId: 1
+    nextTabId: 1,
+    showDefaultBanner: !isPrivate && !isDef && !settings.defaultPromptDismissed,
+    findOpen: false,
+    findStatus: ''
   };
   windowsState.set(win.id, state);
 
   win.loadFile(path.join(__dirname, 'renderer', 'chrome.html'));
-
   win.on('resize', () => layoutActiveTab(state));
   win.on('maximize', () => setTimeout(() => layoutActiveTab(state), 50));
   win.on('unmaximize', () => setTimeout(() => layoutActiveTab(state), 50));
@@ -162,24 +169,11 @@ function createBrowserWindow(isPrivate = false, initialUrl = 'syntax://newtab') 
   return win;
 }
 
-function layoutActiveTab(state) {
-  if (!state || state.win.isDestroyed()) return;
-  const [w, h] = state.win.getContentSize();
-  for (const [id, tab] of state.tabs.entries()) {
-    if (id === state.activeTabId) {
-      tab.view.setBounds({ x: 0, y: TOP_CHROME_HEIGHT, width: w, height: Math.max(100, h - TOP_CHROME_HEIGHT) });
-      tab.view.setVisible(true);
-    } else {
-      tab.view.setVisible(false);
-    }
-  }
-}
-
-function createTab(state, rawUrl = 'syntax://newtab', activate = true) {
+function createTab(state, rawUrl = 'syntax://newtab', activate = true, pinned = false) {
   const id = state.nextTabId++;
   const { targetUrl, displayUrl } = resolveInputToTarget(rawUrl);
-
   const partition = state.isPrivate ? 'temp-syntax-private' : 'persist:syntax-default';
+
   const view = new WebContentsView({
     webPreferences: {
       partition,
@@ -200,6 +194,8 @@ function createTab(state, rawUrl = 'syntax://newtab', activate = true) {
     favicon: '',
     loading: true,
     blockedCount: 0,
+    pinned,
+    muted: false,
     canGoBack: false,
     canGoForward: false
   };
@@ -207,7 +203,6 @@ function createTab(state, rawUrl = 'syntax://newtab', activate = true) {
 
   const wc = view.webContents;
 
-  // Open target=_blank links as new tabs in the same window
   wc.setWindowOpenHandler(({ url }) => {
     createTab(state, url, true);
     return { action: 'deny' };
@@ -235,11 +230,10 @@ function createTab(state, rawUrl = 'syntax://newtab', activate = true) {
       if (!historyLog.length || historyLog[0].url !== cleanUrl) {
         historyLog.unshift({ url: cleanUrl, title: tab.title || cleanUrl, time: Date.now() });
         historyLog = historyLog.slice(0, 300);
-        writeJson(getDataFile('history.json'), historyLog);
       } else {
         historyLog[0].time = Date.now();
-        writeJson(getDataFile('history.json'), historyLog);
       }
+      writeJson(getDataFile('history.json'), historyLog);
     }
     broadcastState(state);
   });
@@ -265,10 +259,19 @@ function createTab(state, rawUrl = 'syntax://newtab', activate = true) {
     broadcastState(state);
   });
 
+  wc.on('found-in-page', (_e, result) => {
+    state.findStatus = result.matches ? `${result.activeMatchOrdinal}/${result.matches}` : '0/0';
+    broadcastState(state);
+  });
+
   wc.on('before-input-event', (_e, input) => {
     if (input.type === 'keyDown' && input.key === 'F12') {
       if (wc.isDevToolsOpened()) wc.closeDevTools();
       else wc.openDevTools({ mode: 'detach' });
+    } else if (input.type === 'keyDown' && (input.control || input.meta) && input.key.toLowerCase() === 'f') {
+      state.findOpen = true;
+      layoutActiveTab(state);
+      broadcastState(state);
     }
   });
 
@@ -284,30 +287,36 @@ function createTab(state, rawUrl = 'syntax://newtab', activate = true) {
 
 function broadcastState(state) {
   if (!state || state.win.isDestroyed()) return;
-  const tabsList = Array.from(state.tabs.values()).map((t) => ({
-    id: t.id,
-    title: t.title,
-    url: t.url,
-    favicon: t.favicon,
-    loading: t.loading,
-    blockedCount: t.blockedCount,
-    canGoBack: t.canGoBack,
-    canGoForward: t.canGoForward
-  }));
+  const tabsList = Array.from(state.tabs.values())
+    .sort((a, b) => Number(b.pinned) - Number(a.pinned))
+    .map((t) => ({
+      id: t.id,
+      title: t.title,
+      url: t.url,
+      favicon: t.favicon,
+      loading: t.loading,
+      blockedCount: t.blockedCount,
+      pinned: t.pinned,
+      muted: t.muted,
+      canGoBack: t.canGoBack,
+      canGoForward: t.canGoForward
+    }));
   state.win.webContents.send('syntax:state', {
     isPrivate: state.isPrivate,
     activeTabId: state.activeTabId,
     tabs: tabsList,
     settings,
-    bookmarks
+    bookmarks,
+    showDefaultBanner: state.showDefaultBanner,
+    findOpen: state.findOpen,
+    findStatus: state.findStatus,
+    isDefaultBrowser: app.isDefaultProtocolClient('http')
   });
 }
 
 function getStateForEvent(event) {
   const senderWin = BrowserWindow.fromWebContents(event.sender);
-  if (senderWin && windowsState.has(senderWin.id)) {
-    return windowsState.get(senderWin.id);
-  }
+  if (senderWin && windowsState.has(senderWin.id)) return windowsState.get(senderWin.id);
   for (const st of windowsState.values()) {
     for (const tab of st.tabs.values()) {
       if (tab.view.webContents.id === event.sender.id) return st;
@@ -317,33 +326,39 @@ function getStateForEvent(event) {
 }
 
 function setupPrivacyAndDownloads(sess) {
-  // Syntax Shield: block known tracker domains when enabled
   sess.webRequest.onBeforeRequest((details, callback) => {
-    if (!settings.shieldEnabled) return callback({ cancel: false });
-    const url = details.url.toLowerCase();
-    if (url.startsWith('file://') || url.startsWith('devtools://')) {
+    const url = details.url;
+    const lower = url.toLowerCase();
+    if (lower.startsWith('file://') || lower.startsWith('devtools://')) {
       return callback({ cancel: false });
     }
-    const isTracker = TRACKER_DOMAINS.some((dom) => url.includes(dom));
-    if (isTracker && details.resourceType !== 'mainFrame') {
-      for (const st of windowsState.values()) {
-        for (const tab of st.tabs.values()) {
-          if (tab.view.webContents.id === details.webContentsId) {
-            tab.blockedCount++;
-            broadcastState(st);
+
+    if (settings.shieldEnabled && settings.httpsUpgrade && details.resourceType === 'mainFrame' && lower.startsWith('http://')) {
+      if (!/^http:\/\/(localhost|127\.0\.0\.1|\[::1\])/i.test(url)) {
+        return callback({ redirectURL: url.replace(/^http:\/\//i, 'https://') });
+      }
+    }
+
+    if (settings.shieldEnabled && details.resourceType !== 'mainFrame') {
+      const isTracker = TRACKER_DOMAINS.some((dom) => lower.includes(dom));
+      if (isTracker) {
+        for (const st of windowsState.values()) {
+          for (const tab of st.tabs.values()) {
+            if (tab.view.webContents.id === details.webContentsId) {
+              tab.blockedCount++;
+              broadcastState(st);
+            }
           }
         }
+        return callback({ cancel: true });
       }
-      return callback({ cancel: true });
     }
     callback({ cancel: false });
   });
 
-  // Download Manager
   sess.on('will-download', (_event, item) => {
-    const dlId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const entry = {
-      id: dlId,
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       filename: item.getFilename(),
       url: item.getURL(),
       totalBytes: item.getTotalBytes(),
@@ -360,7 +375,6 @@ function setupPrivacyAndDownloads(sess) {
       entry.totalBytes = item.getTotalBytes();
       entry.savePath = item.getSavePath();
     });
-
     item.once('done', (_e, stateStr) => {
       entry.state = stateStr;
       entry.receivedBytes = item.getReceivedBytes();
@@ -374,8 +388,9 @@ app.whenReady().then(() => {
   settings = { ...settings, ...readJson(getDataFile('settings.json'), {}) };
   bookmarks = readJson(getDataFile('bookmarks.json'), [
     { title: 'Google', url: 'https://www.google.com/' },
-    { title: 'Syntax Browser Portal', url: 'https://syntax.webguruji.online/' },
-    { title: 'HarshGuruJi Hub', url: 'https://webguruji.online/' }
+    { title: 'Syntax Portal', url: 'https://syntax.webguruji.online/' },
+    { title: 'HarshGuruJi', url: 'https://webguruji.online/' },
+    { title: 'GitHub', url: 'https://github.com/harshguruji01/Syntax' }
   ]);
   historyLog = readJson(getDataFile('history.json'), []);
   downloadsLog = readJson(getDataFile('downloads.json'), []);
@@ -383,7 +398,6 @@ app.whenReady().then(() => {
   setupPrivacyAndDownloads(session.fromPartition('persist:syntax-default'));
   setupPrivacyAndDownloads(session.fromPartition('temp-syntax-private'));
 
-  // IPC Handlers
   ipcMain.handle('syntax:get-state', (e) => {
     const st = getStateForEvent(e);
     return {
@@ -393,6 +407,7 @@ app.whenReady().then(() => {
       history: historyLog,
       downloads: downloadsLog,
       searchEngines: SEARCH_ENGINES,
+      isDefaultBrowser: app.isDefaultProtocolClient('http'),
       versions: {
         syntax: app.getVersion(),
         electron: process.versions.electron,
@@ -423,24 +438,35 @@ app.whenReady().then(() => {
     st.win.contentView.removeChildView(tab.view);
     try { tab.view.webContents.close(); } catch { /* ignore */ }
     st.tabs.delete(tabId);
-
-    if (st.tabs.size === 0) {
-      createTab(st, 'syntax://newtab', true);
-    } else if (st.activeTabId === tabId) {
-      const remaining = Array.from(st.tabs.keys());
-      st.activeTabId = remaining[remaining.length - 1];
+    if (st.tabs.size === 0) createTab(st, 'syntax://newtab', true);
+    else if (st.activeTabId === tabId) {
+      const keys = Array.from(st.tabs.keys());
+      st.activeTabId = keys[keys.length - 1];
       layoutActiveTab(st);
+    }
+    broadcastState(st);
+  });
+
+  ipcMain.on('syntax:tab-action', (e, { tabId, action }) => {
+    const st = getStateForEvent(e);
+    const tab = st?.tabs.get(tabId || st.activeTabId);
+    if (!tab) return;
+    if (action === 'pin') tab.pinned = !tab.pinned;
+    else if (action === 'mute') {
+      tab.muted = !tab.muted;
+      tab.view.webContents.setAudioMuted(tab.muted);
+    } else if (action === 'duplicate') {
+      createTab(st, tab.url, true);
+      return;
     }
     broadcastState(st);
   });
 
   ipcMain.on('syntax:navigate', (e, rawInput) => {
     const st = getStateForEvent(e);
-    if (!st) return;
-    const tab = st.tabs.get(st.activeTabId);
+    const tab = st?.tabs.get(st.activeTabId);
     if (!tab) return;
-    const { targetUrl } = resolveInputToTarget(rawInput);
-    tab.view.webContents.loadURL(targetUrl);
+    tab.view.webContents.loadURL(resolveInputToTarget(rawInput).targetUrl);
   });
 
   ipcMain.on('syntax:nav-action', (e, action) => {
@@ -453,22 +479,70 @@ app.whenReady().then(() => {
     else if (action === 'reload') wc.reload();
     else if (action === 'stop') wc.stop();
     else if (action === 'home') wc.loadURL(resolveInputToTarget(settings.homepage).targetUrl);
+    else if (action === 'zoom-in') wc.setZoomFactor(Math.min(2.5, wc.getZoomFactor() + 0.1));
+    else if (action === 'zoom-out') wc.setZoomFactor(Math.max(0.5, wc.getZoomFactor() - 0.1));
+    else if (action === 'zoom-reset') wc.setZoomFactor(1);
     else if (action === 'devtools') {
       if (wc.isDevToolsOpened()) wc.closeDevTools();
       else wc.openDevTools({ mode: 'detach' });
     }
   });
 
-  ipcMain.on('syntax:new-window', (_e, isPrivate) => {
-    createBrowserWindow(Boolean(isPrivate));
+  ipcMain.on('syntax:find-toggle', (e, open) => {
+    const st = getStateForEvent(e);
+    if (!st) return;
+    st.findOpen = Boolean(open);
+    if (!st.findOpen) {
+      st.findStatus = '';
+      const tab = st.tabs.get(st.activeTabId);
+      if (tab) tab.view.webContents.stopFindInPage('clearSelection');
+    }
+    layoutActiveTab(st);
+    broadcastState(st);
   });
+
+  ipcMain.on('syntax:find-next', (e, { text, forward }) => {
+    const st = getStateForEvent(e);
+    const tab = st?.tabs.get(st.activeTabId);
+    if (!tab || !text) return;
+    tab.view.webContents.findInPage(text, { forward: forward !== false });
+  });
+
+  ipcMain.on('syntax:set-default-browser', (e) => {
+    app.setAsDefaultProtocolClient('http');
+    app.setAsDefaultProtocolClient('https');
+    if (process.platform === 'win32') {
+      shell.openExternal('ms-settings:defaultapps');
+    }
+    const st = getStateForEvent(e);
+    if (st) {
+      st.showDefaultBanner = false;
+      layoutActiveTab(st);
+      broadcastState(st);
+    }
+  });
+
+  ipcMain.on('syntax:dismiss-default-prompt', (e, remember) => {
+    const st = getStateForEvent(e);
+    if (remember) {
+      settings.defaultPromptDismissed = true;
+      writeJson(getDataFile('settings.json'), settings);
+    }
+    if (st) {
+      st.showDefaultBanner = false;
+      layoutActiveTab(st);
+      broadcastState(st);
+    }
+  });
+
+  ipcMain.on('syntax:new-window', (_e, isPrivate) => createBrowserWindow(Boolean(isPrivate)));
 
   ipcMain.handle('syntax:toggle-bookmark', (e) => {
     const st = getStateForEvent(e);
     const tab = st?.tabs.get(st.activeTabId);
     if (!tab || tab.url.startsWith('syntax://')) return bookmarks;
-    const existsIdx = bookmarks.findIndex((b) => b.url === tab.url);
-    if (existsIdx >= 0) bookmarks.splice(existsIdx, 1);
+    const idx = bookmarks.findIndex((b) => b.url === tab.url);
+    if (idx >= 0) bookmarks.splice(idx, 1);
     else bookmarks.unshift({ title: tab.title || tab.url, url: tab.url });
     writeJson(getDataFile('bookmarks.json'), bookmarks);
     broadcastState(st);
@@ -485,7 +559,10 @@ app.whenReady().then(() => {
   ipcMain.handle('syntax:update-settings', (_e, patch) => {
     settings = { ...settings, ...patch };
     writeJson(getDataFile('settings.json'), settings);
-    for (const st of windowsState.values()) broadcastState(st);
+    for (const st of windowsState.values()) {
+      layoutActiveTab(st);
+      broadcastState(st);
+    }
     return settings;
   });
 

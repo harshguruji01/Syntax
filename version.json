@@ -2,9 +2,9 @@
   "name": "Syntax Browser",
   "short_name": "Syntax",
   "publisher": "HarshGuruJi",
-  "status": "upcoming",
+  "status": "beta",
   "latest_version": "0.9.0-beta",
   "homepage": "https://syntax.webguruji.online/",
-  "download_url": "https://syntax.webguruji.online/download/",
+  "download_url": "https://syntax.webguruji.online/downloads/",
   "changelog_url": "https://syntax.webguruji.online/changelog/"
 }

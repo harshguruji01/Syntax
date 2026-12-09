@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Settings — Syntax Browser</title>
   <link rel="stylesheet" href="shared.css" />
+  <style>
+    .settings-grid { display: grid; grid-template-columns: 210px 1fr; gap: 22px; align-items: start; }
+    .settings-nav { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 20px; }
+    .settings-nav a { padding: 9px 12px; border-radius: 9px; color: var(--text-muted); font-size: 13.5px; font-weight: 600; }
+    .settings-nav a:hover { background: var(--bg-card); color: var(--accent); text-decoration: none; }
+    @media (max-width: 720px) { .settings-grid { grid-template-columns: 1fr; } .settings-nav { position: static; flex-direction: row; flex-wrap: wrap; } }
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -17,50 +24,102 @@
       <a class="nav-pill" href="syntax://about">About</a>
     </nav>
 
-    <h1>Browser Settings</h1>
-    <p class="muted">Configure search engine, theme, and privacy protections. Changes save automatically.</p>
+    <div class="settings-grid">
+      <aside class="settings-nav" aria-label="Settings Categories">
+        <a href="#get-started">🚀 Get Started</a>
+        <a href="#appearance">🎨 Appearance</a>
+        <a href="#shields">🛡️ Syntax Shields</a>
+        <a href="#search">🔍 Search Engine</a>
+        <a href="#privacy">🧹 Data &amp; Privacy</a>
+      </aside>
 
-    <div class="card">
-      <div class="row">
-        <div>
-          <strong>Default Search Engine</strong>
-          <div class="muted">Used for Omnibox and New Tab searches (Google by default).</div>
+      <div>
+        <div class="card" id="get-started">
+          <h2 style="margin-top:0;">Get Started &amp; Default Browser</h2>
+          <div class="row">
+            <div>
+              <strong>Default Browser</strong>
+              <div class="muted" id="defaultStatusText">Checking default browser status...</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="makeDefaultBtn">Set as Default</button>
+          </div>
+          <div class="row">
+            <div>
+              <strong>Startup / Home Page</strong>
+              <div class="muted">Page opened on new tabs and Home button.</div>
+            </div>
+            <select id="homepageSelect">
+              <option value="syntax://newtab">Syntax New Tab</option>
+              <option value="https://www.google.com/">Google</option>
+            </select>
+          </div>
         </div>
-        <select id="searchEngineSelect">
-          <option value="google">Google</option>
-          <option value="duckduckgo">DuckDuckGo</option>
-          <option value="bing">Bing</option>
-          <option value="brave">Brave Search</option>
-        </select>
-      </div>
 
-      <div class="row">
-        <div>
-          <strong>Appearance Theme</strong>
-          <div class="muted">Switch between Dark Glass and Clean Light UI.</div>
+        <div class="card" id="appearance">
+          <h2 style="margin-top:0;">Appearance</h2>
+          <div class="row">
+            <div>
+              <strong>Theme Mode</strong>
+              <div class="muted">Dark Glass or Clean Light UI.</div>
+            </div>
+            <select id="themeSelect">
+              <option value="dark">Dark Mode</option>
+              <option value="light">Light Mode</option>
+            </select>
+          </div>
+          <div class="row">
+            <div>
+              <strong>Show Bookmarks Bar</strong>
+              <div class="muted">Display quick-access bookmarks below the address bar.</div>
+            </div>
+            <input type="checkbox" id="bookmarksBarToggle" style="width:20px;height:20px;cursor:pointer;" />
+          </div>
         </div>
-        <select id="themeSelect">
-          <option value="dark">Dark Mode</option>
-          <option value="light">Light Mode</option>
-        </select>
-      </div>
 
-      <div class="row">
-        <div>
-          <strong>Syntax Shield (Tracker Blocker)</strong>
-          <div class="muted">Blocks common third-party analytics and ad trackers.</div>
+        <div class="card" id="shields">
+          <h2 style="margin-top:0;">Syntax Shields</h2>
+          <div class="row">
+            <div>
+              <strong>Trackers &amp; Ads Blocking</strong>
+              <div class="muted">Block third-party analytics, ad scripts, and tracking pixels.</div>
+            </div>
+            <input type="checkbox" id="shieldToggle" style="width:20px;height:20px;cursor:pointer;" />
+          </div>
+          <div class="row">
+            <div>
+              <strong>Upgrade Connections to HTTPS</strong>
+              <div class="muted">Automatically upgrade insecure HTTP navigation when possible.</div>
+            </div>
+            <input type="checkbox" id="httpsToggle" style="width:20px;height:20px;cursor:pointer;" />
+          </div>
         </div>
-        <input type="checkbox" id="shieldToggle" style="width:20px;height:20px;cursor:pointer;" />
-      </div>
-    </div>
 
-    <div class="card">
-      <div class="row">
-        <div>
-          <strong>Clear Browsing History</strong>
-          <div class="muted">Remove locally stored visited URLs from this device.</div>
+        <div class="card" id="search">
+          <h2 style="margin-top:0;">Search Engine</h2>
+          <div class="row">
+            <div>
+              <strong>Default Omnibox Search</strong>
+              <div class="muted">Google is selected by default.</div>
+            </div>
+            <select id="searchEngineSelect">
+              <option value="google">Google</option>
+              <option value="duckduckgo">DuckDuckGo</option>
+              <option value="bing">Bing</option>
+              <option value="brave">Brave Search</option>
+            </select>
+          </div>
         </div>
-        <button type="button" class="btn" id="clearHistoryBtn">Clear History</button>
+
+        <div class="card" id="privacy">
+          <h2 style="margin-top:0;">Data &amp; Privacy</h2>
+          <div class="row">
+            <div>
+              <strong>Clear Browsing History</strong>
+              <div class="muted">Remove all locally stored visited URLs from this device.</div>
+            </div>
+            <button type="button" class="btn" id="clearHistoryBtn">Clear History</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -75,20 +134,35 @@
       const s = state.settings;
       document.documentElement.setAttribute('data-theme', s.theme || 'dark');
 
-      const engineSel = document.getElementById('searchEngineSelect');
+      document.getElementById('defaultStatusText').textContent = state.isDefaultBrowser
+        ? 'Syntax Browser is your default browser.'
+        : 'Syntax Browser is not currently set as your default browser.';
+
+      document.getElementById('makeDefaultBtn').addEventListener('click', () => window.syntaxAPI.setDefaultBrowser());
+
+      const hpSel = document.getElementById('homepageSelect');
       const themeSel = document.getElementById('themeSelect');
+      const bmChk = document.getElementById('bookmarksBarToggle');
       const shieldChk = document.getElementById('shieldToggle');
+      const httpsChk = document.getElementById('httpsToggle');
+      const engineSel = document.getElementById('searchEngineSelect');
 
-      engineSel.value = s.searchEngine || 'google';
+      hpSel.value = s.homepage || 'syntax://newtab';
       themeSel.value = s.theme || 'dark';
+      bmChk.checked = Boolean(s.showBookmarksBar);
       shieldChk.checked = Boolean(s.shieldEnabled);
+      httpsChk.checked = Boolean(s.httpsUpgrade);
+      engineSel.value = s.searchEngine || 'google';
 
-      engineSel.addEventListener('change', () => window.syntaxAPI.updateSettings({ searchEngine: engineSel.value }));
+      hpSel.addEventListener('change', () => window.syntaxAPI.updateSettings({ homepage: hpSel.value }));
       themeSel.addEventListener('change', async () => {
         await window.syntaxAPI.updateSettings({ theme: themeSel.value });
         document.documentElement.setAttribute('data-theme', themeSel.value);
       });
+      bmChk.addEventListener('change', () => window.syntaxAPI.updateSettings({ showBookmarksBar: bmChk.checked }));
       shieldChk.addEventListener('change', () => window.syntaxAPI.updateSettings({ shieldEnabled: shieldChk.checked }));
+      httpsChk.addEventListener('change', () => window.syntaxAPI.updateSettings({ httpsUpgrade: httpsChk.checked }));
+      engineSel.addEventListener('change', () => window.syntaxAPI.updateSettings({ searchEngine: engineSel.value }));
 
       document.getElementById('clearHistoryBtn').addEventListener('click', async (e) => {
         await window.syntaxAPI.clearHistory();

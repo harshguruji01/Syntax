@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Checksums &amp; Download Verification | Syntax Browser</title>
-  <meta name="description" content="How to verify Syntax Browser installers using official SHA-256 checksums." />
+  <meta name="description" content="Verify Syntax Browser v0.9.0-beta downloads against official SHA256SUMS." />
   <link rel="icon" type="image/png" href="/assets/img/logo.png" />
   <link rel="canonical" href="https://syntax.webguruji.online/downloads/checksums/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:site_name" content="Syntax Browser" />
   <meta property="og:title" content="Checksums &amp; Download Verification | Syntax Browser" />
-  <meta property="og:description" content="How to verify Syntax Browser installers using official SHA-256 checksums." />
+  <meta property="og:description" content="Verify Syntax Browser v0.9.0-beta downloads against official SHA256SUMS." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://syntax.webguruji.online/downloads/checksums/" />
   <meta property="og:image" content="https://syntax.webguruji.online/assets/img/logo.png" />
@@ -19,11 +19,11 @@
   <meta property="og:image:alt" content="Syntax Browser official logo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Checksums &amp; Download Verification | Syntax Browser" />
-  <meta name="twitter:description" content="How to verify Syntax Browser installers using official SHA-256 checksums." />
+  <meta name="twitter:description" content="Verify Syntax Browser v0.9.0-beta downloads against official SHA256SUMS." />
   <meta name="twitter:image" content="https://syntax.webguruji.online/assets/img/logo.png" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
   <link rel="stylesheet" href="/assets/css/footer-premium.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Checksums & Download Verification | Syntax Browser","url":"https://syntax.webguruji.online/downloads/checksums/","description":"How to verify Syntax Browser installers using official SHA-256 checksums.","publisher":{"@type":"Organization","name":"HarshGuruJi","url":"https://webguruji.online/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Checksums & Download Verification | Syntax Browser","url":"https://syntax.webguruji.online/downloads/checksums/","description":"Verify Syntax Browser v0.9.0-beta downloads against official SHA256SUMS.","publisher":{"@type":"Organization","name":"HarshGuruJi","url":"https://webguruji.online/"}}</script>
 </head>
 <body>
   
@@ -204,9 +204,14 @@
       <section class="page-hero">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/downloads/">Downloads</a> <span aria-hidden="true">/</span> <span aria-current="page">Checksums</span></nav>
-          <span class="badge " style="margin-bottom:14px;">Verification</span>
+          <span class="badge " style="margin-bottom:14px;">SHA-256 Verification</span>
           <h1>Verify Your Download (SHA-256)</h1>
-          <p>Always verify cryptographic SHA-256 hashes before executing any downloaded browser installer.</p>
+          <p>Verify cryptographic SHA-256 hashes before running any downloaded package.</p>
+          
+            <div class="hero-cta" style="justify-content:flex-start;margin-top:20px;margin-bottom:0;">
+              <a href="https://github.com/harshguruji01/Syntax/releases/download/v0.9.0-beta/SHA256SUMS.txt" class="btn btn-primary">Download SHA256SUMS.txt →</a>
+              
+            </div>
           
         </div>
       </section>
@@ -215,7 +220,8 @@
           
           
       <div class="prose">
-        <div class="callout"><strong>Checksums Pending Release:</strong> Official SHA-256 checksums will be published alongside each binary in <code>v0.9.0-beta</code>. No placeholder hashes are listed here.</div>
+        <h2>Release Checksums File</h2>
+        <p>Each release publishes a complete <a href="https://github.com/harshguruji01/Syntax/releases/download/v0.9.0-beta/SHA256SUMS.txt">SHA256SUMS.txt</a> manifest alongside the binaries.</p>
         <h2>How to Verify on Windows (PowerShell)</h2>
         
     <div class="code-block">
@@ -223,7 +229,7 @@
         <span>Windows PowerShell</span>
         <button type="button" class="code-copy-btn" aria-label="Copy code">Copy</button>
       </div>
-      <pre><code class="language-powershell">Get-FileHash .\syntax-setup-x64.exe -Algorithm SHA256</code></pre>
+      <pre><code class="language-powershell">Get-FileHash .\syntax-browser-0.9.0-beta-win-x64.zip -Algorithm SHA256</code></pre>
     </div>
   
         <h2>How to Verify on macOS &amp; Linux</h2>
@@ -233,8 +239,8 @@
         <span>macOS / Linux Terminal</span>
         <button type="button" class="code-copy-btn" aria-label="Copy code">Copy</button>
       </div>
-      <pre><code class="language-bash">shasum -a 256 Syntax-Browser.dmg   # macOS
-sha256sum syntax-browser.deb     # Linux</code></pre>
+      <pre><code class="language-bash">shasum -a 256 syntax-browser-0.9.0-beta-mac-arm64.zip
+sha256sum syntax-browser-0.9.0-beta-linux-x64.tar.gz</code></pre>
     </div>
   
       </div>
@@ -250,12 +256,12 @@ sha256sum syntax-browser.deb     # Linux</code></pre>
   
     <a href="/downloads/windows/" class="card" style="padding:18px;">
       <strong style="display:block;margin-bottom:4px;color:var(--text);">Windows Downloads →</strong>
-      <span style="font-size:0.86rem;color:var(--text-muted);">Windows build status.</span>
+      <span style="font-size:0.86rem;color:var(--text-muted);">Windows download.</span>
     </a>
   
     <a href="/downloads/linux/" class="card" style="padding:18px;">
       <strong style="display:block;margin-bottom:4px;color:var(--text);">Linux Downloads →</strong>
-      <span style="font-size:0.86rem;color:var(--text-muted);">Linux build status.</span>
+      <span style="font-size:0.86rem;color:var(--text-muted);">Linux download.</span>
     </a>
   </div>
     </section>

@@ -1,21 +1,20 @@
 import { callout } from '../templates/page-blocks.mjs';
 
-// Preserve existing legacy routes referenced by version.json and MASTER_PROMPT.md
 export const legacyRoutes = [
   {
     url: '/download/',
-    title: 'Download Syntax Browser (Legacy Route)',
-    h1: 'Download Syntax Browser',
-    description: 'Upcoming download builds for Syntax Browser (Windows, macOS, Linux) by HarshGuruJi.',
+    title: 'Download Syntax Browser',
+    h1: 'Download Syntax Browser v0.9.0-beta',
+    description: 'Download Syntax Browser v0.9.0-beta for Windows, macOS, Linux, and Android.',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Download' }],
-    badge: 'Upcoming • v0.9.0-beta',
-    badgeClass: 'badge-upcoming',
-    intro: 'Syntax Browser is currently in active development. Visit our full Downloads Portal for all desktop and mobile platforms.',
-    cta: { label: 'Open Full Downloads Portal', href: '/downloads/' },
+    badge: 'v0.9.0-beta • Live',
+    badgeClass: 'badge-active',
+    intro: 'Direct downloads for Windows, macOS, Linux, and Android are live in the Downloads Portal.',
+    cta: { label: 'Open Downloads Portal', href: '/downloads/' },
     bodyHtml: `
       <div class="prose">
-        ${callout('Canonical Portal', 'This route is preserved for compatibility with <code>version.json</code>. See the full <a href="/downloads/">Downloads Portal</a> for Windows, macOS, Linux, Android, iOS, Beta, Nightly, and SHA-256 checksums.')}
+        ${callout('Direct Downloads Live', 'Visit <a href="/downloads/">/downloads/</a> to download Syntax Browser <code>v0.9.0-beta</code> for Windows, macOS, Linux, and Android.')}
       </div>
     `
   },
@@ -31,8 +30,8 @@ export const legacyRoutes = [
     cta: { label: 'View Full Policies Directory', href: '/policies/privacy/' },
     bodyHtml: `
       <div class="prose">
-        ${callout('Updated Location', 'This route is preserved for browser deep-link compatibility. Our complete policy is also maintained at <a href="/policies/privacy/">/policies/privacy/</a>.')}
-        <p>Syntax Browser removes Google UMA metrics, RLZ tracking, and silent background pings. Bookmarks, history, and passwords remain locally on your device.</p>
+        ${callout('Updated Location', 'Our complete policy is maintained at <a href="/policies/privacy/">/policies/privacy/</a>.')}
+        <p>Syntax Browser removes background telemetry and keeps bookmarks, history, and preferences locally on your device.</p>
       </div>
     `
   },
@@ -40,7 +39,7 @@ export const legacyRoutes = [
     url: '/terms/',
     title: 'Terms of Service (Legacy Route)',
     h1: 'Terms of Service',
-    description: 'Terms of Service and open-source Chromium attribution for Syntax Browser.',
+    description: 'Terms of Service and open-source attribution for Syntax Browser.',
     category: 'Policies',
     breadcrumbs: [{ label: 'Terms' }],
     badge: 'Legal',
@@ -48,7 +47,7 @@ export const legacyRoutes = [
     cta: { label: 'View Full Terms', href: '/policies/terms/' },
     bodyHtml: `
       <div class="prose">
-        ${callout('Updated Location', 'This route is preserved for compatibility. Read the full terms at <a href="/policies/terms/">/policies/terms/</a> and open-source notices at <a href="/policies/license/">/policies/license/</a>.')}
+        ${callout('Updated Location', 'Read the full terms at <a href="/policies/terms/">/policies/terms/</a> and open-source notices at <a href="/policies/license/">/policies/license/</a>.')}
       </div>
     `
   },
@@ -60,7 +59,7 @@ export const legacyRoutes = [
     category: 'Docs',
     breadcrumbs: [{ label: 'Welcome' }],
     badge: 'First Run',
-    intro: 'Thank you for choosing Syntax Browser—fast, private, and built without background telemetry.',
+    intro: 'Thank you for choosing Syntax Browser—fast, private, with Google Search and built-in Syntax Shield.',
     cta: { label: 'Read Getting Started Docs', href: '/docs/getting-started/' },
     bodyHtml: `
       <div class="prose">

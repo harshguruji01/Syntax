@@ -162,42 +162,42 @@
   {
     "url": "/downloads/",
     "title": "Download Syntax Browser",
-    "description": "Official Syntax Browser downloads portal for Windows, macOS, Linux, Android, and iOS. Check build status, channels, and SHA-256 verification.",
+    "description": "Download Syntax Browser v0.9.0-beta for Windows, macOS, Linux, and Android with one click.",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "Build Availability Notice: Per version.json , Syntax Browser status is upcoming (target: 0.9.0-beta ). No binary installers are hosted yet—never download unofficial builds from third-party mirrors. Desktop Platforms 🪟 Coming Soon • v0.9.0-beta Windows Windows 10 / 11 (x64 &amp; "
+    "excerpt": "Desktop Platforms 🪟 v0.9.0-beta • ZIP Windows (64-bit) Windows 10 / 11 (x64). Extract and run Syntax Browser.exe immediately. Download for Windows → 🍎 v0.9.0-beta • ZIP macOS (Apple Silicon) macOS 12+ (Apple Silicon arm64 &amp; Intel x64 builds available). Download for macOS → "
   },
   {
     "url": "/downloads/windows/",
     "title": "Syntax Browser for Windows",
-    "description": "Upcoming Windows 10 and Windows 11 (x64 & ARM64) builds for Syntax Browser.",
+    "description": "Direct download for Syntax Browser v0.9.0-beta on Windows 10 and Windows 11 (64-bit).",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "Status: Coming Soon: No Windows installer is currently published. Check Changelog or GitHub Releases for the first beta release. Target Windows Packages Package Architecture Supported OS Status syntax-setup-x64.exe (Planned) x86_64 (64-bit) Windows 10 / 11 Coming Soon syntax-port"
+    "excerpt": "Windows Packages Package Architecture Supported OS Download syntax-browser-0.9.0-beta-win-x64.zip x86_64 (64-bit) Windows 10 / 11 Download ZIP Quick Setup Click Download Windows ZIP above. Right-click the downloaded .zip and choose Extract All . Run Syntax Browser.exe and choose "
   },
   {
     "url": "/downloads/macos/",
     "title": "Syntax Browser for macOS",
-    "description": "Upcoming macOS Universal DMG builds (Apple Silicon & Intel) for Syntax Browser.",
+    "description": "Direct download for Syntax Browser v0.9.0-beta on macOS (Apple Silicon & Intel).",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "Status: Coming Soon: macOS .dmg packages are not yet available for download. Target macOS Specifications Minimum OS: macOS 12 Monterey or newer Architectures: Universal Binary (arm64 + x86_64) Bundle Identifier: com.harshguruji.syntax App Name: Syntax Browser.app"
+    "excerpt": "macOS Packages Package Architecture Minimum OS Download syntax-browser-0.9.0-beta-mac-arm64.zip Apple Silicon (arm64) macOS 12+ Download arm64 syntax-browser-0.9.0-beta-mac-x64.zip Intel (x86_64) macOS 12+ Download x64"
   },
   {
     "url": "/downloads/linux/",
     "title": "Syntax Browser for Linux",
-    "description": "Upcoming Linux .deb and AppImage builds for Ubuntu, Debian, Fedora, and Arch.",
+    "description": "Direct download for Syntax Browser v0.9.0-beta on Linux (tar.gz).",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "Status: Coming Soon: Linux packages are currently in preparation and not yet published. Target Linux Packages Format Target Distributions Executable Status .deb Ubuntu, Debian, Linux Mint, Pop!_OS syntax-browser Coming Soon .AppImage Fedora, Arch, openSUSE, generic Linux Syntax-B"
+    "excerpt": "Linux Package Package Target Distributions Download syntax-browser-0.9.0-beta-linux-x64.tar.gz Ubuntu, Debian, Fedora, Arch (x64) Download tar.gz Extract &amp; Run Linux Terminal Copy tar -xzf syntax-browser-0.9.0-beta-linux-x64.tar.gz cd linux-unpacked ./syntax-browser"
   },
   {
     "url": "/downloads/android/",
     "title": "Syntax Browser for Android",
-    "description": "Availability status for Syntax Browser on Android devices.",
+    "description": "Direct APK download for Syntax Browser v0.9.0-beta on Android.",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "Not Available: There is currently no official Android APK or Play Store release for Syntax Browser. Beware of any third-party APK claiming to be Syntax Browser. Planned Scope Once desktop 1.0 ships, we plan to evaluate an Android build featuring tracker blocking, clean tab manage"
+    "excerpt": "Android Package Details Field Value Package ID com.harshguruji.syntax Version 0.9.0-beta Minimum Android Android 7.0 (API 24)+ Download Download APK How to Install Tap Download Android APK above. Open the downloaded .apk file and allow installation from your browser if prompted. "
   },
   {
     "url": "/downloads/ios/",
@@ -205,15 +205,15 @@
     "description": "Availability status for Syntax Browser on iPhone and iPad.",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "Not Available: There is currently no iOS App Store or TestFlight build of Syntax Browser. Why Desktop First? Our engineering focus is currently on delivering a rock-solid Chromium-based desktop browser for Windows, Linux, and macOS before expanding to mobile."
+    "excerpt": "iOS Status: There is currently no iOS App Store build of Syntax Browser. Desktop (Windows, macOS, Linux) and Android APK are live in v0.9.0-beta ."
   },
   {
     "url": "/downloads/beta/",
     "title": "Syntax Browser Beta Builds",
-    "description": "Information about the upcoming v0.9.0-beta testing channel for Syntax Browser.",
+    "description": "Direct downloads for the v0.9.0-beta testing channel across Windows, macOS, Linux, and Android.",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "Channel Status: Beta builds are currently in preparation. Follow Changelog for the official release date. What to Expect in Beta Early testing of syntax:// internal pages and New Tab UI. Zero-telemetry Chromium configuration verification. Community bug reporting via Report a Bug "
+    "excerpt": "Platform Format Direct Download Windows (x64) .zip Download macOS (arm64) .zip Download Linux (x64) .tar.gz Download Android .apk Download"
   },
   {
     "url": "/downloads/nightly/",
@@ -221,31 +221,31 @@
     "description": "Information about automated Nightly developer builds for Syntax Browser.",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "Status: Not Active: Automated Nightly CI builds are not yet active. Please check back after v0.9.0-beta launches. Intended Audience Nightly builds are intended for developers and contributors testing unreleased patches and syntax://flags experiments. They may be unstable and are "
+    "excerpt": "For most users, we recommend the v0.9.0-beta channel . Automated CI builds are available via our GitHub Actions workflows ."
   },
   {
     "url": "/downloads/older-versions/",
     "title": "Older Versions Archive",
-    "description": "Archive of historical Syntax Browser releases and checksums.",
+    "description": "Archive of historical Syntax Browser releases.",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "No Prior Releases: Because Syntax Browser has not yet shipped its first public binary ( v0.9.0-beta is upcoming), there are no older versions archived yet. Security Reminder For active browsing, we always recommend running the latest supported release so you receive upstream Chro"
+    "excerpt": "v0.9.0-beta is our current public beta release. Visit GitHub Releases for all tagged versions."
   },
   {
     "url": "/downloads/checksums/",
     "title": "Verify Your Download (SHA-256)",
-    "description": "How to verify Syntax Browser installers using official SHA-256 checksums.",
+    "description": "Verify Syntax Browser v0.9.0-beta downloads against official SHA256SUMS.",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "Checksums Pending Release: Official SHA-256 checksums will be published alongside each binary in v0.9.0-beta . No placeholder hashes are listed here. How to Verify on Windows (PowerShell) Windows PowerShell Copy Get-FileHash .\\syntax-setup-x64.exe -Algorithm SHA256 How to Verify "
+    "excerpt": "Release Checksums File Each release publishes a complete SHA256SUMS.txt manifest alongside the binaries. How to Verify on Windows (PowerShell) Windows PowerShell Copy Get-FileHash .\\syntax-browser-0.9.0-beta-win-x64.zip -Algorithm SHA256 How to Verify on macOS &amp; Linux macOS /"
   },
   {
     "url": "/installation/",
     "title": "Installing Syntax Browser",
-    "description": "Overview of system preparation, download verification, and installation steps for Syntax Browser.",
+    "description": "Step-by-step setup instructions for Syntax Browser on Windows, macOS, Linux, and Android.",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "Before You Install Confirm your OS meets the System Requirements . Download only from syntax.webguruji.online/downloads/ or our official GitHub Releases (once live). Verify the SHA-256 checksum . Detailed Docs Read the full step-by-step Installation Documentation and First-Run Gu"
+    "excerpt": "Installation Steps Download the package for your OS from the Downloads Portal . Optionally verify the file using SHA256SUMS.txt . Extract/install and choose Set up when prompted to make Syntax your default browser. Read platform-specific instructions in Installation Documentation"
   },
   {
     "url": "/docs/",

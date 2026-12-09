@@ -5,44 +5,37 @@
     android:orientation="vertical"
     android:background="#07090F">
 
+    <!-- Top Address & Controls Bar -->
     <LinearLayout
+        android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
+        android:layout_height="54dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingLeft="8dp"
-        android:paddingRight="8dp"
+        android:paddingLeft="6dp"
+        android:paddingRight="6dp"
         android:background="#0D121F">
 
         <ImageButton
-            android:id="@+id/btnBack"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:id="@+id/btnHome"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back"
-            android:src="@android:drawable/ic_media_previous"
-            android:tint="#F1F5F9" />
-
-        <ImageButton
-            android:id="@+id/btnForward"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Forward"
-            android:src="@android:drawable/ic_media_next"
-            android:tint="#F1F5F9" />
+            android:contentDescription="Home"
+            android:src="@android:drawable/ic_menu_compass"
+            android:tint="#38BDF8" />
 
         <EditText
             android:id="@+id/urlInput"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="38dp"
             android:layout_weight="1"
-            android:layout_marginLeft="6dp"
-            android:layout_marginRight="6dp"
+            android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp"
             android:paddingLeft="12dp"
             android:paddingRight="12dp"
             android:background="#151D30"
-            android:hint="Search Google or enter URL..."
+            android:hint="Search Google or type URL..."
             android:textColor="#F1F5F9"
             android:textColorHint="#94A3B8"
             android:textSize="14sp"
@@ -50,23 +43,89 @@
             android:imeOptions="actionGo"
             android:inputType="textUri" />
 
-        <ImageButton
-            android:id="@+id/btnReload"
+        <Button
+            android:id="@+id/btnShield"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:minWidth="40dp"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:background="#112A28"
+            android:text="🛡️ 0"
+            android:textColor="#34D399"
+            android:textSize="11sp"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/btnTabs"
             android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Reload"
-            android:src="@android:drawable/ic_menu_rotate"
-            android:tint="#38BDF8" />
+            android:layout_height="32dp"
+            android:layout_marginLeft="4dp"
+            android:background="#151D30"
+            android:text="1"
+            android:textColor="#F1F5F9"
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
         <ImageButton
-            android:id="@+id/btnHome"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:id="@+id/btnMenu"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Home"
-            android:src="@android:drawable/ic_menu_compass"
-            android:tint="#38BDF8" />
+            android:contentDescription="Menu"
+            android:src="@android:drawable/ic_menu_more"
+            android:tint="#F1F5F9" />
+    </LinearLayout>
+
+    <!-- Find in Page Bar -->
+    <LinearLayout
+        android:id="@+id/findBar"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:background="#111827"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/findInput"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:hint="Find in page..."
+            android:textColor="#F1F5F9"
+            android:textColorHint="#94A3B8"
+            android:textSize="13sp"
+            android:singleLine="true"
+            android:background="#07090F"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp" />
+
+        <Button
+            android:id="@+id/btnFindPrev"
+            android:layout_width="38dp"
+            android:layout_height="34dp"
+            android:text="▲"
+            android:textColor="#F1F5F9"
+            android:background="@android:color/transparent" />
+
+        <Button
+            android:id="@+id/btnFindNext"
+            android:layout_width="38dp"
+            android:layout_height="34dp"
+            android:text="▼"
+            android:textColor="#F1F5F9"
+            android:background="@android:color/transparent" />
+
+        <Button
+            android:id="@+id/btnFindClose"
+            android:layout_width="38dp"
+            android:layout_height="34dp"
+            android:text="✕"
+            android:textColor="#94A3B8"
+            android:background="@android:color/transparent" />
     </LinearLayout>
 
     <ProgressBar
@@ -78,9 +137,58 @@
         android:progressTint="#38BDF8"
         android:visibility="gone" />
 
-    <WebView
-        android:id="@+id/webView"
+    <FrameLayout
+        android:id="@+id/webContainer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
+
+    <!-- Bottom Quick Navigation Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="#0D121F">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackground"
+            android:contentDescription="Back"
+            android:src="@android:drawable/ic_media_previous"
+            android:tint="#F1F5F9" />
+
+        <ImageButton
+            android:id="@+id/btnForward"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackground"
+            android:contentDescription="Forward"
+            android:src="@android:drawable/ic_media_next"
+            android:tint="#F1F5F9" />
+
+        <ImageButton
+            android:id="@+id/btnBookmark"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackground"
+            android:contentDescription="Bookmark"
+            android:src="@android:drawable/btn_star_big_off"
+            android:tint="#FBBF24" />
+
+        <ImageButton
+            android:id="@+id/btnReload"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackground"
+            android:contentDescription="Reload"
+            android:src="@android:drawable/ic_menu_rotate"
+            android:tint="#38BDF8" />
+    </LinearLayout>
 </LinearLayout>

@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Download Syntax Browser for Linux | Syntax Browser</title>
-  <meta name="description" content="Upcoming Linux .deb and AppImage builds for Ubuntu, Debian, Fedora, and Arch." />
+  <meta name="description" content="Direct download for Syntax Browser v0.9.0-beta on Linux (tar.gz)." />
   <link rel="icon" type="image/png" href="/assets/img/logo.png" />
   <link rel="canonical" href="https://syntax.webguruji.online/downloads/linux/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:site_name" content="Syntax Browser" />
   <meta property="og:title" content="Download Syntax Browser for Linux | Syntax Browser" />
-  <meta property="og:description" content="Upcoming Linux .deb and AppImage builds for Ubuntu, Debian, Fedora, and Arch." />
+  <meta property="og:description" content="Direct download for Syntax Browser v0.9.0-beta on Linux (tar.gz)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://syntax.webguruji.online/downloads/linux/" />
   <meta property="og:image" content="https://syntax.webguruji.online/assets/img/logo.png" />
@@ -19,11 +19,11 @@
   <meta property="og:image:alt" content="Syntax Browser official logo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Download Syntax Browser for Linux | Syntax Browser" />
-  <meta name="twitter:description" content="Upcoming Linux .deb and AppImage builds for Ubuntu, Debian, Fedora, and Arch." />
+  <meta name="twitter:description" content="Direct download for Syntax Browser v0.9.0-beta on Linux (tar.gz)." />
   <meta name="twitter:image" content="https://syntax.webguruji.online/assets/img/logo.png" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
   <link rel="stylesheet" href="/assets/css/footer-premium.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Download Syntax Browser for Linux | Syntax Browser","url":"https://syntax.webguruji.online/downloads/linux/","description":"Upcoming Linux .deb and AppImage builds for Ubuntu, Debian, Fedora, and Arch.","publisher":{"@type":"Organization","name":"HarshGuruJi","url":"https://webguruji.online/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Download Syntax Browser for Linux | Syntax Browser","url":"https://syntax.webguruji.online/downloads/linux/","description":"Direct download for Syntax Browser v0.9.0-beta on Linux (tar.gz).","publisher":{"@type":"Organization","name":"HarshGuruJi","url":"https://webguruji.online/"}}</script>
 </head>
 <body>
   
@@ -204,9 +204,14 @@
       <section class="page-hero">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/downloads/">Downloads</a> <span aria-hidden="true">/</span> <span aria-current="page">Linux</span></nav>
-          <span class="badge badge-coming" style="margin-bottom:14px;">Coming Soon • Target v0.9.0-beta</span>
+          <span class="badge badge-active" style="margin-bottom:14px;">v0.9.0-beta • Live Download</span>
           <h1>Syntax Browser for Linux</h1>
-          <p>Linux builds will be distributed as Debian/Ubuntu packages (&lt;code&gt;.deb&lt;/code&gt;) and portable &lt;code&gt;.AppImage&lt;/code&gt; binaries.</p>
+          <p>Download the portable Linux x64 archive for Ubuntu, Debian, Fedora, and Arch.</p>
+          
+            <div class="hero-cta" style="justify-content:flex-start;margin-top:20px;margin-bottom:0;">
+              <a href="https://github.com/harshguruji01/Syntax/releases/download/v0.9.0-beta/syntax-browser-0.9.0-beta-linux-x64.tar.gz" class="btn btn-primary">Download Linux tar.gz (v0.9.0-beta) →</a>
+              
+            </div>
           
         </div>
       </section>
@@ -215,17 +220,18 @@
           
           
       <div class="prose">
-        <div class="callout"><strong>Status: Coming Soon:</strong> Linux packages are currently in preparation and not yet published.</div>
-        <h2>Target Linux Packages</h2>
-        <div class="table-wrap"><table><thead><tr><th>Format</th><th>Target Distributions</th><th>Executable</th><th>Status</th></tr></thead><tbody><tr><td><code>.deb</code></td><td>Ubuntu, Debian, Linux Mint, Pop!_OS</td><td><code>syntax-browser</code></td><td>Coming Soon</td></tr><tr><td><code>.AppImage</code></td><td>Fedora, Arch, openSUSE, generic Linux</td><td><code>Syntax-Browser.AppImage</code></td><td>Coming Soon</td></tr></tbody></table></div>
-        <h2>Verification Command Example</h2>
+        <h2>Linux Package</h2>
+        <div class="table-wrap"><table><thead><tr><th>Package</th><th>Target Distributions</th><th>Download</th></tr></thead><tbody><tr><td><code>syntax-browser-0.9.0-beta-linux-x64.tar.gz</code></td><td>Ubuntu, Debian, Fedora, Arch (x64)</td><td><a href="https://github.com/harshguruji01/Syntax/releases/download/v0.9.0-beta/syntax-browser-0.9.0-beta-linux-x64.tar.gz" class="btn btn-primary btn-sm">Download tar.gz</a></td></tr></tbody></table></div>
+        <h2>Extract &amp; Run</h2>
         
     <div class="code-block">
       <div class="code-block-head">
-        <span>Verify on Linux</span>
+        <span>Linux Terminal</span>
         <button type="button" class="code-copy-btn" aria-label="Copy code">Copy</button>
       </div>
-      <pre><code class="language-bash">sha256sum syntax-browser-*.deb</code></pre>
+      <pre><code class="language-bash">tar -xzf syntax-browser-0.9.0-beta-linux-x64.tar.gz
+cd linux-unpacked
+./syntax-browser</code></pre>
     </div>
   
       </div>
@@ -241,7 +247,7 @@
   
     <a href="/source-code/" class="card" style="padding:18px;">
       <strong style="display:block;margin-bottom:4px;color:var(--text);">Source Code →</strong>
-      <span style="font-size:0.86rem;color:var(--text-muted);">Build from source information.</span>
+      <span style="font-size:0.86rem;color:var(--text-muted);">Build from source.</span>
     </a>
   
     <a href="/system-requirements/" class="card" style="padding:18px;">

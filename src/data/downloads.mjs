@@ -1,72 +1,71 @@
 import { callout, cardGrid, codeBlock, dataTable } from '../templates/page-blocks.mjs';
 
+const REL = 'https://github.com/harshguruji01/Syntax/releases/download/v0.9.0-beta';
+
 export const downloadRoutes = [
   {
     url: '/downloads/',
     title: 'Downloads Portal — Syntax Browser',
     h1: 'Download Syntax Browser',
-    description: 'Official Syntax Browser downloads portal for Windows, macOS, Linux, Android, and iOS. Check build status, channels, and SHA-256 verification.',
+    description: 'Download Syntax Browser v0.9.0-beta for Windows, macOS, Linux, and Android with one click.',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Downloads' }],
-    badge: 'Status: Upcoming (v0.9.0-beta in preparation)',
-    badgeClass: 'badge-upcoming',
-    intro: 'Syntax Browser is currently in active development. Compiled installers will be published here and in our GitHub Releases once v0.9.0-beta builds are signed and verified.',
+    badge: 'v0.9.0-beta • Public Beta Live',
+    badgeClass: 'badge-active',
+    intro: 'Click your platform below to start downloading Syntax Browser v0.9.0-beta immediately. All builds default to Google Search and include Syntax Shield.',
     bodyHtml: `
-      ${callout('Build Availability Notice', 'Per <a href="/version.json">version.json</a>, Syntax Browser status is <strong>upcoming</strong> (target: <code>0.9.0-beta</code>). No binary installers are hosted yet—never download unofficial builds from third-party mirrors.')}
-      <h2 style="margin-top:32px;">Desktop Platforms</h2>
+      <h2 style="margin-top:8px;">Desktop Platforms</h2>
       ${cardGrid([
-        { icon: '🪟', title: 'Windows', badge: 'Coming Soon • v0.9.0-beta', badgeClass: 'badge-coming', body: 'Windows 10 / 11 (x64 &amp; ARM64). Target formats: <code>syntax.exe</code> installer and portable ZIP.', cta: { label: 'Windows Details', href: '/downloads/windows/' } },
-        { icon: '🍎', title: 'macOS', badge: 'Coming Soon • Planned', badgeClass: 'badge-planned', body: 'macOS 12+ (Apple Silicon &amp; Intel). Target format: Universal <code>Syntax Browser.app</code> DMG.', cta: { label: 'macOS Details', href: '/downloads/macos/' } },
-        { icon: '🐧', title: 'Linux', badge: 'Coming Soon • v0.9.0-beta', badgeClass: 'badge-coming', body: 'Ubuntu, Debian, Fedora &amp; Arch. Target formats: <code>.deb</code> package and <code>.AppImage</code>.', cta: { label: 'Linux Details', href: '/downloads/linux/' } }
+        { icon: '🪟', title: 'Windows (64-bit)', badge: 'v0.9.0-beta • ZIP', badgeClass: 'badge-active', body: 'Windows 10 / 11 (x64). Extract and run <code>Syntax Browser.exe</code> immediately.', cta: { label: 'Download for Windows', href: `${REL}/syntax-browser-0.9.0-beta-win-x64.zip` } },
+        { icon: '🍎', title: 'macOS (Apple Silicon)', badge: 'v0.9.0-beta • ZIP', badgeClass: 'badge-active', body: 'macOS 12+ (Apple Silicon arm64 &amp; Intel x64 builds available).', cta: { label: 'Download for macOS', href: `${REL}/syntax-browser-0.9.0-beta-mac-arm64.zip` } },
+        { icon: '🐧', title: 'Linux (x64)', badge: 'v0.9.0-beta • tar.gz', badgeClass: 'badge-active', body: 'Ubuntu, Debian, Fedora &amp; Arch portable <code>.tar.gz</code> archive.', cta: { label: 'Download for Linux', href: `${REL}/syntax-browser-0.9.0-beta-linux-x64.tar.gz` } }
       ], 3)}
       <h2 style="margin-top:40px;">Mobile Platforms</h2>
       ${cardGrid([
-        { icon: '🤖', title: 'Android', badge: 'Not Yet Available', badgeClass: 'badge-planned', body: 'Mobile Android build is planned after desktop 1.0 stabilization.', cta: { label: 'Android Status', href: '/downloads/android/' } },
-        { icon: '📱', title: 'iOS', badge: 'Not Yet Available', badgeClass: 'badge-planned', body: 'iOS build is planned for future evaluation.', cta: { label: 'iOS Status', href: '/downloads/ios/' } }
+        { icon: '🤖', title: 'Android (APK)', badge: 'v0.9.0-beta • APK', badgeClass: 'badge-active', body: 'Lightweight native Android browser with multi-tab switcher, Syntax Shield &amp; Google Search.', cta: { label: 'Download Android APK', href: `${REL}/syntax-browser-0.9.0-beta-android.apk` } },
+        { icon: '📱', title: 'iOS', badge: 'Planned', badgeClass: 'badge-planned', body: 'iOS &amp; iPadOS support is on our post-1.0 roadmap.', cta: { label: 'iOS Details', href: '/downloads/ios/' } }
       ], 2)}
-      <h2 style="margin-top:40px;">Release Channels &amp; Verification</h2>
+      <h2 style="margin-top:40px;">Platform Guides &amp; Verification</h2>
       ${cardGrid([
-        { title: 'Beta Builds', body: 'Preview upcoming <code>v0.9.0-beta</code> milestones before stable 1.0.', cta: { label: 'Beta Channel', href: '/downloads/beta/' } },
-        { title: 'Nightly Builds', body: 'Automated bleeding-edge builds (planned).', cta: { label: 'Nightly Channel', href: '/downloads/nightly/' } },
-        { title: 'Checksums &amp; Verification', body: 'Verify SHA-256 hashes before running any installer.', cta: { label: 'Verify Downloads', href: '/downloads/checksums/' } }
+        { title: 'Windows Guide', body: 'Setup steps &amp; direct Windows download.', cta: { label: 'Windows Page', href: '/downloads/windows/' } },
+        { title: 'Android Guide', body: 'APK install steps &amp; permissions.', cta: { label: 'Android Page', href: '/downloads/android/' } },
+        { title: 'Checksums &amp; Verify', body: 'SHA-256 verification commands &amp; release sums.', cta: { label: 'Verify Downloads', href: '/downloads/checksums/' } }
       ], 3)}
     `,
     related: [
       { title: 'Installation Guide', href: '/installation/', desc: 'Step-by-step setup instructions.' },
       { title: 'System Requirements', href: '/system-requirements/', desc: 'Check OS and hardware compatibility.' },
-      { title: 'Release Notes', href: '/release-notes/', desc: 'Track release announcements.' }
+      { title: 'Release Notes', href: '/release-notes/', desc: 'What is new in v0.9.0-beta.' }
     ]
   },
   {
     url: '/downloads/windows/',
     title: 'Download Syntax Browser for Windows',
     h1: 'Syntax Browser for Windows',
-    description: 'Upcoming Windows 10 and Windows 11 (x64 & ARM64) builds for Syntax Browser.',
+    description: 'Direct download for Syntax Browser v0.9.0-beta on Windows 10 and Windows 11 (64-bit).',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Downloads', href: '/downloads/' }, { label: 'Windows' }],
-    badge: 'Coming Soon • Target v0.9.0-beta',
-    badgeClass: 'badge-coming',
-    intro: 'Native 64-bit Windows builds (installer & portable archive) are currently in preparation.',
+    badge: 'v0.9.0-beta • Live Download',
+    badgeClass: 'badge-active',
+    intro: 'Download the portable Windows 64-bit package, extract, and launch Syntax Browser immediately.',
+    cta: { label: 'Download Windows ZIP (v0.9.0-beta)', href: `${REL}/syntax-browser-0.9.0-beta-win-x64.zip` },
     bodyHtml: `
       <div class="prose">
-        ${callout('Status: Coming Soon', 'No Windows installer is currently published. Check <a href="/changelog/">Changelog</a> or <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub Releases</a> for the first beta release.')}
-        <h2>Target Windows Packages</h2>
-        ${dataTable(['Package', 'Architecture', 'Supported OS', 'Status'], [
-          ['<code>syntax-setup-x64.exe</code> (Planned)', 'x86_64 (64-bit)', 'Windows 10 / 11', 'Coming Soon'],
-          ['<code>syntax-portable-x64.zip</code> (Planned)', 'x86_64 (64-bit)', 'Windows 10 / 11', 'Coming Soon'],
-          ['<code>syntax-setup-arm64.exe</code> (Planned)', 'ARM64', 'Windows 11 ARM64', 'Planned']
+        <h2>Windows Packages</h2>
+        ${dataTable(['Package', 'Architecture', 'Supported OS', 'Download'], [
+          ['<code>syntax-browser-0.9.0-beta-win-x64.zip</code>', 'x86_64 (64-bit)', 'Windows 10 / 11', `<a href="${REL}/syntax-browser-0.9.0-beta-win-x64.zip" class="btn btn-primary btn-sm">Download ZIP</a>`]
         ])}
-        <h2>Installation Steps (Once Released)</h2>
+        <h2>Quick Setup</h2>
         <ol>
-          <li>Download the official installer from <code>syntax.webguruji.online/downloads/windows/</code>.</li>
-          <li>Verify the SHA-256 hash against the <a href="/downloads/checksums/">Checksums page</a>.</li>
-          <li>Run <code>syntax.exe</code> and follow the first-run welcome screen.</li>
+          <li>Click <strong>Download Windows ZIP</strong> above.</li>
+          <li>Right-click the downloaded <code>.zip</code> and choose <strong>Extract All</strong>.</li>
+          <li>Run <code>Syntax Browser.exe</code> and choose <strong>Set up</strong> when prompted to make Syntax your default browser.</li>
         </ol>
       </div>
     `,
     related: [
-      { title: 'All Downloads', href: '/downloads/', desc: 'Return to main downloads portal.' },
-      { title: 'Checksums', href: '/downloads/checksums/', desc: 'How to verify SHA-256 on Windows.' },
+      { title: 'All Downloads', href: '/downloads/', desc: 'Other platforms and channels.' },
+      { title: 'Checksums', href: '/downloads/checksums/', desc: 'Verify SHA-256 on Windows.' },
       { title: 'System Requirements', href: '/system-requirements/', desc: 'Windows hardware requirements.' }
     ]
   },
@@ -74,100 +73,107 @@ export const downloadRoutes = [
     url: '/downloads/macos/',
     title: 'Download Syntax Browser for macOS',
     h1: 'Syntax Browser for macOS',
-    description: 'Upcoming macOS Universal DMG builds (Apple Silicon & Intel) for Syntax Browser.',
+    description: 'Direct download for Syntax Browser v0.9.0-beta on macOS (Apple Silicon & Intel).',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Downloads', href: '/downloads/' }, { label: 'macOS' }],
-    badge: 'Coming Soon • Planned',
-    badgeClass: 'badge-planned',
-    intro: 'Universal macOS builds supporting Apple Silicon (M-series) and Intel Macs are planned.',
+    badge: 'v0.9.0-beta • Live Download',
+    badgeClass: 'badge-active',
+    intro: 'Download Syntax Browser for Apple Silicon (M-series) or Intel Macs.',
+    cta: { label: 'Download macOS Apple Silicon (ZIP)', href: `${REL}/syntax-browser-0.9.0-beta-mac-arm64.zip` },
+    secondaryCta: { label: 'Download macOS Intel (x64)', href: `${REL}/syntax-browser-0.9.0-beta-mac-x64.zip` },
     bodyHtml: `
       <div class="prose">
-        ${callout('Status: Coming Soon', 'macOS <code>.dmg</code> packages are not yet available for download.')}
-        <h2>Target macOS Specifications</h2>
-        <ul>
-          <li><strong>Minimum OS:</strong> macOS 12 Monterey or newer</li>
-          <li><strong>Architectures:</strong> Universal Binary (arm64 + x86_64)</li>
-          <li><strong>Bundle Identifier:</strong> <code>com.harshguruji.syntax</code></li>
-          <li><strong>App Name:</strong> <code>Syntax Browser.app</code></li>
-        </ul>
+        <h2>macOS Packages</h2>
+        ${dataTable(['Package', 'Architecture', 'Minimum OS', 'Download'], [
+          ['<code>syntax-browser-0.9.0-beta-mac-arm64.zip</code>', 'Apple Silicon (arm64)', 'macOS 12+', `<a href="${REL}/syntax-browser-0.9.0-beta-mac-arm64.zip" class="btn btn-primary btn-sm">Download arm64</a>`],
+          ['<code>syntax-browser-0.9.0-beta-mac-x64.zip</code>', 'Intel (x86_64)', 'macOS 12+', `<a href="${REL}/syntax-browser-0.9.0-beta-mac-x64.zip" class="btn btn-secondary btn-sm">Download x64</a>`]
+        ])}
       </div>
     `,
     related: [
       { title: 'All Downloads', href: '/downloads/', desc: 'Other platforms and channels.' },
       { title: 'Installation Guide', href: '/installation/', desc: 'General setup instructions.' },
-      { title: 'Roadmap', href: '/roadmap/', desc: 'Platform release timeline.' }
+      { title: 'Checksums', href: '/downloads/checksums/', desc: 'Verify your download.' }
     ]
   },
   {
     url: '/downloads/linux/',
     title: 'Download Syntax Browser for Linux',
     h1: 'Syntax Browser for Linux',
-    description: 'Upcoming Linux .deb and AppImage builds for Ubuntu, Debian, Fedora, and Arch.',
+    description: 'Direct download for Syntax Browser v0.9.0-beta on Linux (tar.gz).',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Downloads', href: '/downloads/' }, { label: 'Linux' }],
-    badge: 'Coming Soon • Target v0.9.0-beta',
-    badgeClass: 'badge-coming',
-    intro: 'Linux builds will be distributed as Debian/Ubuntu packages (<code>.deb</code>) and portable <code>.AppImage</code> binaries.',
+    badge: 'v0.9.0-beta • Live Download',
+    badgeClass: 'badge-active',
+    intro: 'Download the portable Linux x64 archive for Ubuntu, Debian, Fedora, and Arch.',
+    cta: { label: 'Download Linux tar.gz (v0.9.0-beta)', href: `${REL}/syntax-browser-0.9.0-beta-linux-x64.tar.gz` },
     bodyHtml: `
       <div class="prose">
-        ${callout('Status: Coming Soon', 'Linux packages are currently in preparation and not yet published.')}
-        <h2>Target Linux Packages</h2>
-        ${dataTable(['Format', 'Target Distributions', 'Executable', 'Status'], [
-          ['<code>.deb</code>', 'Ubuntu, Debian, Linux Mint, Pop!_OS', '<code>syntax-browser</code>', 'Coming Soon'],
-          ['<code>.AppImage</code>', 'Fedora, Arch, openSUSE, generic Linux', '<code>Syntax-Browser.AppImage</code>', 'Coming Soon']
+        <h2>Linux Package</h2>
+        ${dataTable(['Package', 'Target Distributions', 'Download'], [
+          ['<code>syntax-browser-0.9.0-beta-linux-x64.tar.gz</code>', 'Ubuntu, Debian, Fedora, Arch (x64)', `<a href="${REL}/syntax-browser-0.9.0-beta-linux-x64.tar.gz" class="btn btn-primary btn-sm">Download tar.gz</a>`]
         ])}
-        <h2>Verification Command Example</h2>
-        ${codeBlock('sha256sum syntax-browser-*.deb', 'bash', 'Verify on Linux')}
+        <h2>Extract &amp; Run</h2>
+        ${codeBlock('tar -xzf syntax-browser-0.9.0-beta-linux-x64.tar.gz\ncd linux-unpacked\n./syntax-browser', 'bash', 'Linux Terminal')}
       </div>
     `,
     related: [
       { title: 'Checksums', href: '/downloads/checksums/', desc: 'SHA-256 verification guide.' },
-      { title: 'Source Code', href: '/source-code/', desc: 'Build from source information.' },
+      { title: 'Source Code', href: '/source-code/', desc: 'Build from source.' },
       { title: 'System Requirements', href: '/system-requirements/', desc: 'glibc and library requirements.' }
     ]
   },
   {
     url: '/downloads/android/',
-    title: 'Syntax Browser for Android (Coming Soon)',
+    title: 'Download Syntax Browser for Android (APK)',
     h1: 'Syntax Browser for Android',
-    description: 'Availability status for Syntax Browser on Android devices.',
+    description: 'Direct APK download for Syntax Browser v0.9.0-beta on Android.',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Downloads', href: '/downloads/' }, { label: 'Android' }],
-    badge: 'Not Available Yet',
-    badgeClass: 'badge-planned',
-    intro: 'Android support is planned for a future phase after desktop stabilization.',
+    badge: 'v0.9.0-beta • Live APK',
+    badgeClass: 'badge-active',
+    intro: 'Lightweight native Android browser with multi-tab switcher, private tabs, Syntax Shield tracker blocking, and Google Search.',
+    cta: { label: 'Download Android APK (v0.9.0-beta)', href: `${REL}/syntax-browser-0.9.0-beta-android.apk` },
     bodyHtml: `
       <div class="prose">
-        ${callout('Not Available', 'There is currently <strong>no official Android APK or Play Store release</strong> for Syntax Browser. Beware of any third-party APK claiming to be Syntax Browser.')}
-        <h2>Planned Scope</h2>
-        <p>Once desktop 1.0 ships, we plan to evaluate an Android build featuring tracker blocking, clean tab management, and zero telemetry.</p>
+        <h2>Android Package Details</h2>
+        ${dataTable(['Field', 'Value'], [
+          ['Package ID', '<code>com.harshguruji.syntax</code>'],
+          ['Version', '<code>0.9.0-beta</code>'],
+          ['Minimum Android', 'Android 7.0 (API 24)+'],
+          ['Download', `<a href="${REL}/syntax-browser-0.9.0-beta-android.apk" class="btn btn-primary btn-sm">Download APK</a>`]
+        ])}
+        <h2>How to Install</h2>
+        <ol>
+          <li>Tap <strong>Download Android APK</strong> above.</li>
+          <li>Open the downloaded <code>.apk</code> file and allow installation from your browser if prompted.</li>
+          <li>Launch Syntax Browser and tap <strong>Set up</strong> to make Syntax your default mobile browser.</li>
+        </ol>
       </div>
     `,
     related: [
-      { title: 'Downloads Portal', href: '/downloads/', desc: 'See all platform statuses.' },
-      { title: 'Roadmap', href: '/roadmap/', desc: 'Track mobile platform plans.' },
-      { title: 'Newsletter', href: '/newsletter/', desc: 'Get notified of release updates.' }
+      { title: 'Downloads Portal', href: '/downloads/', desc: 'See all platform downloads.' },
+      { title: 'Checksums', href: '/downloads/checksums/', desc: 'Verify APK integrity.' },
+      { title: 'FAQ', href: '/docs/faq/', desc: 'Common questions.' }
     ]
   },
   {
     url: '/downloads/ios/',
-    title: 'Syntax Browser for iOS (Coming Soon)',
+    title: 'Syntax Browser for iOS (Planned)',
     h1: 'Syntax Browser for iOS',
     description: 'Availability status for Syntax Browser on iPhone and iPad.',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Downloads', href: '/downloads/' }, { label: 'iOS' }],
-    badge: 'Not Available Yet',
+    badge: 'Planned',
     badgeClass: 'badge-planned',
-    intro: 'iOS and iPadOS support is not currently available and is tracked as a long-term roadmap item.',
+    intro: 'iOS and iPadOS support is planned on our post-1.0 roadmap.',
     bodyHtml: `
       <div class="prose">
-        ${callout('Not Available', 'There is currently <strong>no iOS App Store or TestFlight build</strong> of Syntax Browser.')}
-        <h2>Why Desktop First?</h2>
-        <p>Our engineering focus is currently on delivering a rock-solid Chromium-based desktop browser for Windows, Linux, and macOS before expanding to mobile.</p>
+        ${callout('iOS Status', 'There is currently no iOS App Store build of Syntax Browser. Desktop (Windows, macOS, Linux) and Android APK are live in <code>v0.9.0-beta</code>.')}
       </div>
     `,
     related: [
-      { title: 'Downloads Portal', href: '/downloads/', desc: 'View desktop platform plans.' },
+      { title: 'Downloads Portal', href: '/downloads/', desc: 'Download live desktop & Android builds.' },
       { title: 'Roadmap', href: '/roadmap/', desc: 'Development phases.' },
       { title: 'FAQ', href: '/docs/faq/', desc: 'Platform availability questions.' }
     ]
@@ -176,27 +182,26 @@ export const downloadRoutes = [
     url: '/downloads/beta/',
     title: 'Beta Channel — Syntax Browser',
     h1: 'Syntax Browser Beta Builds',
-    description: 'Information about the upcoming v0.9.0-beta testing channel for Syntax Browser.',
+    description: 'Direct downloads for the v0.9.0-beta testing channel across Windows, macOS, Linux, and Android.',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Downloads', href: '/downloads/' }, { label: 'Beta' }],
-    badge: 'Upcoming • v0.9.0-beta',
-    badgeClass: 'badge-coming',
-    intro: 'The Beta channel will offer early access to Syntax Browser 0.9.0-beta for Windows and Linux testers.',
+    badge: 'v0.9.0-beta • Live',
+    badgeClass: 'badge-active',
+    intro: 'Get the latest public beta builds of Syntax Browser across desktop and Android.',
     bodyHtml: `
       <div class="prose">
-        ${callout('Channel Status', 'Beta builds are currently in preparation. Follow <a href="/changelog/">Changelog</a> for the official release date.')}
-        <h2>What to Expect in Beta</h2>
-        <ul>
-          <li>Early testing of <code>syntax://</code> internal pages and New Tab UI.</li>
-          <li>Zero-telemetry Chromium configuration verification.</li>
-          <li>Community bug reporting via <a href="/support/report-a-bug/">Report a Bug</a>.</li>
-        </ul>
+        ${dataTable(['Platform', 'Format', 'Direct Download'], [
+          ['Windows (x64)', '<code>.zip</code>', `<a href="${REL}/syntax-browser-0.9.0-beta-win-x64.zip" class="btn btn-primary btn-sm">Download</a>`],
+          ['macOS (arm64)', '<code>.zip</code>', `<a href="${REL}/syntax-browser-0.9.0-beta-mac-arm64.zip" class="btn btn-primary btn-sm">Download</a>`],
+          ['Linux (x64)', '<code>.tar.gz</code>', `<a href="${REL}/syntax-browser-0.9.0-beta-linux-x64.tar.gz" class="btn btn-primary btn-sm">Download</a>`],
+          ['Android', '<code>.apk</code>', `<a href="${REL}/syntax-browser-0.9.0-beta-android.apk" class="btn btn-primary btn-sm">Download</a>`]
+        ])}
       </div>
     `,
     related: [
       { title: 'Nightly Channel', href: '/downloads/nightly/', desc: 'Automated developer builds.' },
       { title: 'Changelog', href: '/changelog/', desc: 'Latest milestone updates.' },
-      { title: 'Report a Bug', href: '/support/report-a-bug/', desc: 'Help test and report issues.' }
+      { title: 'Report a Bug', href: '/support/report-a-bug/', desc: 'Report beta feedback.' }
     ]
   },
   {
@@ -206,18 +211,16 @@ export const downloadRoutes = [
     description: 'Information about automated Nightly developer builds for Syntax Browser.',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Downloads', href: '/downloads/' }, { label: 'Nightly' }],
-    badge: 'Planned',
+    badge: 'Automated CI',
     badgeClass: 'badge-planned',
-    intro: 'Nightly builds will be automated snapshots compiled directly from the latest development branch.',
+    intro: 'Bleeding-edge builds compiled from the latest development commits.',
     bodyHtml: `
       <div class="prose">
-        ${callout('Status: Not Active', 'Automated Nightly CI builds are not yet active. Please check back after <code>v0.9.0-beta</code> launches.')}
-        <h2>Intended Audience</h2>
-        <p>Nightly builds are intended for developers and contributors testing unreleased patches and <code>syntax://flags</code> experiments. They may be unstable and are not recommended for primary browsing.</p>
+        <p>For most users, we recommend the <a href="/downloads/beta/">v0.9.0-beta channel</a>. Automated CI builds are available via our <a href="https://github.com/harshguruji01/Syntax/actions" target="_blank" rel="noopener">GitHub Actions workflows</a>.</p>
       </div>
     `,
     related: [
-      { title: 'Beta Channel', href: '/downloads/beta/', desc: 'More stable pre-release builds.' },
+      { title: 'Beta Channel', href: '/downloads/beta/', desc: 'Download v0.9.0-beta.' },
       { title: 'Developers', href: '/developers/', desc: 'Build and contribution guides.' },
       { title: 'Source Code', href: '/source-code/', desc: 'Repository information.' }
     ]
@@ -226,20 +229,18 @@ export const downloadRoutes = [
     url: '/downloads/older-versions/',
     title: 'Older Versions Archive',
     h1: 'Older Versions Archive',
-    description: 'Archive of historical Syntax Browser releases and checksums.',
+    description: 'Archive of historical Syntax Browser releases.',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Downloads', href: '/downloads/' }, { label: 'Older Versions' }],
     badge: 'Archive',
-    intro: 'Once public releases begin, previous versions and their SHA-256 checksums will be archived here for reference.',
+    intro: 'Previous Syntax Browser releases are archived on GitHub Releases.',
     bodyHtml: `
       <div class="prose">
-        ${callout('No Prior Releases', 'Because Syntax Browser has not yet shipped its first public binary (<code>v0.9.0-beta</code> is upcoming), there are no older versions archived yet.')}
-        <h2>Security Reminder</h2>
-        <p>For active browsing, we always recommend running the latest supported release so you receive upstream Chromium security patches.</p>
+        <p><code>v0.9.0-beta</code> is our current public beta release. Visit <a href="https://github.com/harshguruji01/Syntax/releases" target="_blank" rel="noopener">GitHub Releases</a> for all tagged versions.</p>
       </div>
     `,
     related: [
-      { title: 'Downloads Portal', href: '/downloads/', desc: 'Current release status.' },
+      { title: 'Downloads Portal', href: '/downloads/', desc: 'Download v0.9.0-beta.' },
       { title: 'Release Notes', href: '/release-notes/', desc: 'Release history.' },
       { title: 'Security Center', href: '/security/', desc: 'Security update policy.' }
     ]
@@ -248,51 +249,52 @@ export const downloadRoutes = [
     url: '/downloads/checksums/',
     title: 'Checksums & Download Verification',
     h1: 'Verify Your Download (SHA-256)',
-    description: 'How to verify Syntax Browser installers using official SHA-256 checksums.',
+    description: 'Verify Syntax Browser v0.9.0-beta downloads against official SHA256SUMS.',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Downloads', href: '/downloads/' }, { label: 'Checksums' }],
-    badge: 'Verification',
-    intro: 'Always verify cryptographic SHA-256 hashes before executing any downloaded browser installer.',
+    badge: 'SHA-256 Verification',
+    intro: 'Verify cryptographic SHA-256 hashes before running any downloaded package.',
+    cta: { label: 'Download SHA256SUMS.txt', href: `${REL}/SHA256SUMS.txt` },
     bodyHtml: `
       <div class="prose">
-        ${callout('Checksums Pending Release', 'Official SHA-256 checksums will be published alongside each binary in <code>v0.9.0-beta</code>. No placeholder hashes are listed here.')}
+        <h2>Release Checksums File</h2>
+        <p>Each release publishes a complete <a href="${REL}/SHA256SUMS.txt">SHA256SUMS.txt</a> manifest alongside the binaries.</p>
         <h2>How to Verify on Windows (PowerShell)</h2>
-        ${codeBlock('Get-FileHash .\\syntax-setup-x64.exe -Algorithm SHA256', 'powershell', 'Windows PowerShell')}
+        ${codeBlock('Get-FileHash .\\syntax-browser-0.9.0-beta-win-x64.zip -Algorithm SHA256', 'powershell', 'Windows PowerShell')}
         <h2>How to Verify on macOS &amp; Linux</h2>
-        ${codeBlock('shasum -a 256 Syntax-Browser.dmg   # macOS\nsha256sum syntax-browser.deb     # Linux', 'bash', 'macOS / Linux Terminal')}
+        ${codeBlock('shasum -a 256 syntax-browser-0.9.0-beta-mac-arm64.zip\nsha256sum syntax-browser-0.9.0-beta-linux-x64.tar.gz', 'bash', 'macOS / Linux Terminal')}
       </div>
     `,
     related: [
       { title: 'Security Center', href: '/security/', desc: 'Our security architecture.' },
-      { title: 'Windows Downloads', href: '/downloads/windows/', desc: 'Windows build status.' },
-      { title: 'Linux Downloads', href: '/downloads/linux/', desc: 'Linux build status.' }
+      { title: 'Windows Downloads', href: '/downloads/windows/', desc: 'Windows download.' },
+      { title: 'Linux Downloads', href: '/downloads/linux/', desc: 'Linux download.' }
     ]
   },
   {
     url: '/installation/',
     title: 'Installation Overview',
     h1: 'Installing Syntax Browser',
-    description: 'Overview of system preparation, download verification, and installation steps for Syntax Browser.',
+    description: 'Step-by-step setup instructions for Syntax Browser on Windows, macOS, Linux, and Android.',
     category: 'Downloads',
     breadcrumbs: [{ label: 'Installation' }],
     badge: 'Setup Guide',
-    intro: 'Everything you need to know before and during Syntax Browser installation on desktop platforms.',
+    intro: 'Install Syntax Browser in under a minute on desktop or Android.',
     bodyHtml: `
       <div class="prose">
-        <h2>Before You Install</h2>
+        <h2>Installation Steps</h2>
         <ol>
-          <li>Confirm your OS meets the <a href="/system-requirements/">System Requirements</a>.</li>
-          <li>Download only from <a href="/downloads/">syntax.webguruji.online/downloads/</a> or our official GitHub Releases (once live).</li>
-          <li>Verify the <a href="/downloads/checksums/">SHA-256 checksum</a>.</li>
+          <li>Download the package for your OS from the <a href="/downloads/">Downloads Portal</a>.</li>
+          <li>Optionally verify the file using <a href="/downloads/checksums/">SHA256SUMS.txt</a>.</li>
+          <li>Extract/install and choose <strong>Set up</strong> when prompted to make Syntax your default browser.</li>
         </ol>
-        <h2>Detailed Docs</h2>
-        <p>Read the full step-by-step <a href="/docs/installation/">Installation Documentation</a> and <a href="/docs/first-run/">First-Run Guide</a>.</p>
+        <p>Read platform-specific instructions in <a href="/docs/installation/">Installation Documentation</a>.</p>
       </div>
     `,
     related: [
       { title: 'Docs: Installation', href: '/docs/installation/', desc: 'Platform-specific install steps.' },
       { title: 'Docs: First Run', href: '/docs/first-run/', desc: 'Configuring Syntax on first launch.' },
-      { title: 'Downloads Portal', href: '/downloads/', desc: 'Check platform availability.' }
+      { title: 'Downloads Portal', href: '/downloads/', desc: 'Download v0.9.0-beta.' }
     ]
   }
 ];

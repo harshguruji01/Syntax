@@ -17,6 +17,9 @@
       <div class="tabs-scroll" id="tabsContainer" role="tablist" aria-label="Browser tabs"></div>
       <button type="button" class="tab-add-btn" id="newTabBtn" title="New Tab (Ctrl+T)" aria-label="New Tab">+</button>
       <div class="strip-right-actions">
+        <button type="button" class="strip-icon-btn" id="pinTabBtn" title="Pin / Unpin Active Tab">📌</button>
+        <button type="button" class="strip-icon-btn" id="muteTabBtn" title="Mute / Unmute Tab">🔊</button>
+        <button type="button" class="strip-icon-btn" id="dupTabBtn" title="Duplicate Tab">⧉</button>
         <button type="button" class="strip-icon-btn" id="privateWinBtn" title="New Private Window (Ctrl+Shift+N)">🕶️</button>
       </div>
     </div>
@@ -40,15 +43,37 @@
       </div>
 
       <div class="toolbar-right">
-        <button type="button" class="shield-btn" id="shieldBtn" title="Toggle Syntax Shield tracker blocker">
+        <button type="button" class="shield-btn" id="shieldBtn" title="Syntax Shield (Click to toggle tracker & HTTPS protection)">
           <span>🛡️</span>
           <span id="shieldCount">0</span>
         </button>
+        <button type="button" class="tool-btn" id="findBtn" title="Find in Page (Ctrl+F)">🔎</button>
         <button type="button" class="tool-btn" id="bookmarksPageBtn" title="Bookmarks (syntax://bookmarks)">★</button>
         <button type="button" class="tool-btn" id="downloadsPageBtn" title="Downloads (Ctrl+J)">⬇</button>
         <button type="button" class="tool-btn" id="historyPageBtn" title="History (Ctrl+H)">🕒</button>
         <button type="button" class="tool-btn" id="settingsPageBtn" title="Settings (syntax://settings)">⚙️</button>
       </div>
+    </div>
+
+    <!-- Bookmarks Bar (30px, optional) -->
+    <div class="bookmarks-bar" id="bookmarksBar" hidden></div>
+
+    <!-- Set as Default Browser Banner (36px, optional) -->
+    <div class="default-banner" id="defaultBanner" hidden>
+      <span>Make <strong>Syntax Browser</strong> your default browser for fast, private browsing?</span>
+      <div class="default-banner-actions">
+        <button type="button" class="banner-btn primary" id="setDefaultBtn">Set up</button>
+        <button type="button" class="banner-btn" id="setLaterBtn">Set later</button>
+      </div>
+    </div>
+
+    <!-- Find in Page Bar (42px, optional) -->
+    <div class="find-bar" id="findBar" hidden>
+      <input type="text" id="findInput" placeholder="Find in page..." aria-label="Find in page" />
+      <span class="find-status" id="findStatus"></span>
+      <button type="button" class="tool-btn" id="findPrevBtn" title="Previous match">▲</button>
+      <button type="button" class="tool-btn" id="findNextBtn" title="Next match">▼</button>
+      <button type="button" class="tool-btn" id="findCloseBtn" title="Close Find bar">✕</button>
     </div>
   </div>
   <script src="chrome.js"></script>
