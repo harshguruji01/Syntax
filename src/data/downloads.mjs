@@ -22,7 +22,7 @@ export const downloadRoutes = [
       ], 3)}
       <h2 style="margin-top:40px;">Mobile Platforms</h2>
       ${cardGrid([
-        { icon: '🤖', title: 'Android (APK)', badge: 'v0.9.0-beta • APK', badgeClass: 'badge-active', body: 'Lightweight native Android browser with multi-tab switcher, Syntax Shield &amp; Google Search.', cta: { label: 'Download Android APK', href: `${REL}/syntax-browser-0.9.0-beta-android.apk` } },
+        { icon: '🤖', title: 'Android (APK)', badge: 'v0.9.0-beta • APK', badgeClass: 'badge-active', body: 'Lightweight native Android browser with multi-tab switcher, Syntax Shield &amp; Google Search.', cta: { label: 'Download Android APK', href: '/downloads/files/syntax-browser-0.9.0-beta-android.apk' } },
         { icon: '📱', title: 'iOS', badge: 'Planned', badgeClass: 'badge-planned', body: 'iOS &amp; iPadOS support is on our post-1.0 roadmap.', cta: { label: 'iOS Details', href: '/downloads/ios/' } }
       ], 2)}
       <h2 style="margin-top:40px;">Platform Guides &amp; Verification</h2>
@@ -133,14 +133,14 @@ export const downloadRoutes = [
     badge: 'v0.9.0-beta • Live APK',
     badgeClass: 'badge-active',
     intro: 'Lightweight native Android browser with multi-tab switcher, private tabs, Syntax Shield tracker blocking, and Google Search.',
-    cta: { label: 'Download Android APK (v0.9.0-beta)', href: `${REL}/syntax-browser-0.9.0-beta-android.apk` },
+    cta: { label: 'Download Android APK (v0.9.0-beta)', href: '/downloads/files/syntax-browser-0.9.0-beta-android.apk' },
     bodyHtml: `
       <div class="prose">
         <h2>Android Package Details</h2>
         ${dataTable(['Field', 'Value'], [
           ['Version', '<code>0.9.0-beta</code>'],
           ['Minimum Android', 'Android 7.0 (API 24)+'],
-          ['Download', `<a href="${REL}/syntax-browser-0.9.0-beta-android.apk" class="btn btn-primary btn-sm">Download APK</a>`]
+          ['Download', '<a href="/downloads/files/syntax-browser-0.9.0-beta-android.apk" download class="btn btn-primary btn-sm">Download APK</a>']
         ])}
         <h2>How to Install</h2>
         <ol>
@@ -193,7 +193,7 @@ export const downloadRoutes = [
           ['Windows (x64)', '<code>.zip</code>', `<a href="${REL}/syntax-browser-0.9.0-beta-win-x64.zip" class="btn btn-primary btn-sm">Download</a>`],
           ['macOS (arm64)', '<code>.zip</code>', `<a href="${REL}/syntax-browser-0.9.0-beta-mac-arm64.zip" class="btn btn-primary btn-sm">Download</a>`],
           ['Linux (x64)', '<code>.tar.gz</code>', `<a href="${REL}/syntax-browser-0.9.0-beta-linux-x64.tar.gz" class="btn btn-primary btn-sm">Download</a>`],
-          ['Android', '<code>.apk</code>', `<a href="${REL}/syntax-browser-0.9.0-beta-android.apk" class="btn btn-primary btn-sm">Download</a>`]
+          ['Android', '<code>.apk</code>', '<a href="/downloads/files/syntax-browser-0.9.0-beta-android.apk" download class="btn btn-primary btn-sm">Download</a>']
         ])}
       </div>
     `,
