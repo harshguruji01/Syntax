@@ -15,8 +15,6 @@ jobs:
             cmd: npm run build:win
           - os: ubuntu-latest
             cmd: npm run build:linux
-          - os: macos-latest
-            cmd: npm run build:mac
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -34,15 +32,13 @@ jobs:
           path: |
             browser-app/dist/*.zip
             browser-app/dist/*.tar.gz
-            browser-app/dist/*.exe
 
   build-android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Prepare Android APK
-        run: |
-          cp downloads/files/syntax-browser-0.9.0-beta-android.apk syntax-browser-0.9.0-beta-android.apk
+        run: cp downloads/files/syntax-browser-0.9.0-beta-android.apk syntax-browser-0.9.0-beta-android.apk
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
@@ -66,3 +62,23 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: artifacts/*
+
+  build-mac:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [publish-release]
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: browser-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build:mac
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: browser-app/dist/*.zip
