@@ -35,7 +35,7 @@ export const supportRoutes = [
     bodyHtml: `
       <div class="prose">
         ${dataTable(['Service', 'Status', 'Notes'], [
-          ['Website &amp; Docs (<code>syntax.webguruji.online</code>)', '<span class="badge badge-active">Operational</span>', 'Static GitHub Pages delivery'],
+          ['Website &amp; Docs (<code>syntax.webguruji.online</code>)', '<span class="badge badge-active">Operational</span>', 'Public documentation &amp; web portal online'],
           ['Version Manifest (<code>/version.json</code>)', '<span class="badge badge-active">Operational</span>', 'Reports <code>status: upcoming</code> (<code>0.9.0-beta</code>)'],
           ['Binary Downloads CDN', '<span class="badge badge-coming">Preparing</span>', 'Awaiting <code>v0.9.0-beta</code> build publication'],
           ['Optional Sync Backend', '<span class="badge badge-planned">Not Deployed</span>', 'Planned for post-1.0 milestone']
@@ -114,7 +114,7 @@ export const supportRoutes = [
         id: 'bugReportForm',
         title: 'Bug Report Form',
         submitLabel: 'Validate Bug Report',
-        noticeText: 'No automated ticket backend is configured on this static host yet. Please submit your bug report directly on <a href="https://github.com/harshguruji01/Syntax/issues" target="_blank" rel="noopener">GitHub Issues (harshguruji01/Syntax)</a>.',
+        noticeText: 'The automated ticket service is currently pending configuration. Please submit your bug report directly on <a href="https://github.com/harshguruji01/Syntax/issues" target="_blank" rel="noopener">GitHub Issues (harshguruji01/Syntax)</a>.',
         fields: [
           { id: 'bugTitle', label: 'Summary / Title', type: 'text', required: true, placeholder: 'Short description of the bug' },
           { id: 'bugPlatform', label: 'Platform', type: 'select', required: true, options: ['Website (syntax.webguruji.online)', 'Windows', 'macOS', 'Linux', 'Other'] },
@@ -142,7 +142,7 @@ export const supportRoutes = [
         id: 'featureRequestForm',
         title: 'Feature Proposal',
         submitLabel: 'Validate Proposal',
-        noticeText: 'No automated backend is configured on this static host yet. Please post feature proposals on <a href="https://github.com/harshguruji01/Syntax/issues" target="_blank" rel="noopener">GitHub (harshguruji01/Syntax)</a>.',
+        noticeText: 'The automated proposal service is currently pending configuration. Please post feature proposals on <a href="https://github.com/harshguruji01/Syntax/issues" target="_blank" rel="noopener">GitHub (harshguruji01/Syntax)</a>.',
         fields: [
           { id: 'featTitle', label: 'Feature Title', type: 'text', required: true, placeholder: 'Concise name for your idea' },
           { id: 'featArea', label: 'Area', type: 'select', required: true, options: ['Privacy & Security', 'UI & New Tab', 'Developer Tools', 'Documentation', 'Other'] },
@@ -170,7 +170,7 @@ export const supportRoutes = [
         id: 'supportContactForm',
         title: 'Support Inquiry',
         submitLabel: 'Validate Inquiry',
-        noticeText: 'No email backend is configured on this static site. Please contact HarshGuruJi via <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a>.',
+        noticeText: 'The direct support email service is currently pending configuration. Please contact HarshGuruJi via <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a>.',
         fields: [
           { id: 'supName', label: 'Your Name', type: 'text', required: true, placeholder: 'Your name' },
           { id: 'supEmail', label: 'Email Address', type: 'email', required: true, placeholder: 'you@example.com' },
@@ -229,7 +229,7 @@ export const supportRoutes = [
         id: 'vulnForm',
         title: 'Vulnerability Report Preview',
         submitLabel: 'Validate Report',
-        noticeText: 'No encrypted intake backend is configured on this static host. Please report security issues privately via <a href="https://github.com/harshguruji01/Syntax/security/advisories" target="_blank" rel="noopener">GitHub Security Advisories</a> or <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a>.',
+        noticeText: 'The encrypted intake service is currently pending configuration. Please report security issues privately via <a href="https://github.com/harshguruji01/Syntax/security/advisories" target="_blank" rel="noopener">GitHub Security Advisories</a> or <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a>.',
         fields: [
           { id: 'vulnTarget', label: 'Affected Component', type: 'select', required: true, options: ['Syntax Browser Binary / Chromium', 'Website (syntax.webguruji.online)', 'Other'] },
           { id: 'vulnEmail', label: 'Reporter Email', type: 'email', required: true, placeholder: 'researcher@example.com' },

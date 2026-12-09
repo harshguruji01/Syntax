@@ -110,7 +110,7 @@ export const businessRoutes = [
         id: 'newsletterForm',
         title: 'Subscribe to Release Updates',
         submitLabel: 'Validate Subscription',
-        noticeText: 'No mailing-list backend is configured on this static GitHub Pages site yet. You can follow releases via <a href="/changelog/">/changelog/</a>, <a href="/version.json">/version.json</a>, or <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub</a>.',
+        noticeText: 'The newsletter subscription service is currently pending configuration. You can follow releases via <a href="/changelog/">/changelog/</a>, <a href="/version.json">/version.json</a>, or <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub</a>.',
         fields: [
           { id: 'nlEmail', label: 'Email Address', type: 'email', required: true, placeholder: 'you@example.com' },
           { id: 'nlFocus', label: 'Preferred Updates', type: 'select', required: true, options: ['All Major Releases', 'Beta & Testing Builds', 'Developer & API News'] }

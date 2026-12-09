@@ -20,7 +20,7 @@ export const policyRoutes = [
       ${cardGrid([
         { title: 'Privacy Policy', body: 'Zero telemetry, local browser storage, and website practices.', cta: { label: 'Read Privacy', href: '/policies/privacy/' } },
         { title: 'Terms of Service', body: 'Conditions for using Syntax Browser and this website.', cta: { label: 'Read Terms', href: '/policies/terms/' } },
-        { title: 'Cookie Policy', body: 'How this static site uses localStorage (and zero tracking cookies).', cta: { label: 'Read Cookies', href: '/policies/cookies/' } },
+        { title: 'Cookie Policy', body: 'How this website uses localStorage (and zero tracking cookies).', cta: { label: 'Read Cookies', href: '/policies/cookies/' } },
         { title: 'License Agreement', body: 'Chromium BSD-3-Clause and open-source attributions.', cta: { label: 'Read License', href: '/policies/license/' } },
         { title: 'Acceptable Use Policy', body: 'Responsible use of public web resources and community channels.', cta: { label: 'Read AUP', href: '/policies/acceptable-use/' } },
         { title: 'Disclaimer', body: 'Warranty disclaimers and pre-release software notices.', cta: { label: 'Read Disclaimer', href: '/policies/disclaimer/' } },
@@ -55,7 +55,7 @@ export const policyRoutes = [
         </ul>
         <h2>2. This Website (<code>syntax.webguruji.online</code>)</h2>
         <ul>
-          <li>This static website is hosted on GitHub Pages. Standard web server logs (such as IP address and user agent) may be processed by GitHub Pages infrastructure for security and delivery.</li>
+          <li>Standard web server logs (such as IP address and user agent) may be processed temporarily by web delivery infrastructure for security and reliability.</li>
           <li>We store your dark/light theme preference locally in your browser's <code>localStorage</code> (key: <code>syntax-theme</code>).</li>
           <li>We do not sell personal data or run third-party advertising trackers.</li>
         </ul>
@@ -235,7 +235,7 @@ export const policyRoutes = [
         <h2>Browser Data</h2>
         <p>History, bookmarks, cookies, and cache are stored locally on your device until you clear them or uninstall the browser.</p>
         <h2>Website Storage</h2>
-        <p>Theme preference (<code>syntax-theme</code>) persists in your browser's <code>localStorage</code> until you clear site data. No user accounts or server-side profiles are maintained on this static site.</p>
+        <p>Theme preference (<code>syntax-theme</code>) persists in your browser's <code>localStorage</code> until you clear site data. No user accounts or server-side personal profiles are maintained on this website.</p>
       </div>
     `,
     related: [

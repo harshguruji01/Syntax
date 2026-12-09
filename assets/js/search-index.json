@@ -45,7 +45,7 @@
     "description": "Get in touch with the Syntax Browser and HarshGuruJi team for general inquiries, partnerships, or support.",
     "category": "Company",
     "keywords": "",
-    "excerpt": "Send a Message Your Name * Email Address * Topic * General Inquiry Press &amp; Media Partnerships Documentation Feedback Message * Validate &amp; Preview Submission Submission Notice: No backend email service is currently configured on this static GitHub Pages host. Please reach "
+    "excerpt": "Send a Message Your Name * Email Address * Topic * General Inquiry Press &amp; Media Partnerships Documentation Feedback Message * Validate &amp; Preview Submission Submission Notice: The direct email submission service is currently pending configuration. Please reach us directly"
   },
   {
     "url": "/careers/",
@@ -509,7 +509,7 @@
     "description": "Information about community Q&A, peer support, and forum channels for Syntax Browser.",
     "category": "Community",
     "keywords": "",
-    "excerpt": "Forum Status: A dedicated self-hosted web forum is not currently running on this static site. Community Q&amp;A is coordinated through GitHub Discussions and the HarshGuruJi Discord. Before Asking a Question Check our FAQ and Troubleshooting Guide —many common setup questions are"
+    "excerpt": "Forum Status: A dedicated web forum is not currently active on this portal. Community Q&amp;A is coordinated through GitHub Discussions and the HarshGuruJi Discord. Before Asking a Question Check our FAQ and Troubleshooting Guide —many common setup questions are already answered "
   },
   {
     "url": "/community/events/",
@@ -549,7 +549,7 @@
     "description": "Send product feedback, UI suggestions, and documentation requests to the Syntax Browser team.",
     "category": "Community",
     "keywords": "",
-    "excerpt": "Product &amp; Website Feedback Feedback Area * Browser UI &amp; Features Privacy &amp; Security Documentation Website Experience Other Email (Optional) Your Feedback * Validate Feedback Submission Notice: No backend submission endpoint is configured yet on this static site. Pleas"
+    "excerpt": "Product &amp; Website Feedback Feedback Area * Browser UI &amp; Features Privacy &amp; Security Documentation Website Experience Other Email (Optional) Your Feedback * Validate Feedback Submission Notice: The feedback submission service is currently pending configuration. Please "
   },
   {
     "url": "/roadmap/",
@@ -573,7 +573,7 @@
     "description": "Current operational status of Syntax Browser web portal, update manifest, and planned services.",
     "category": "Support",
     "keywords": "",
-    "excerpt": "Service Status Notes Website &amp; Docs ( syntax.webguruji.online ) Operational Static GitHub Pages delivery Version Manifest ( /version.json ) Operational Reports status: upcoming ( 0.9.0-beta ) Binary Downloads CDN Preparing Awaiting v0.9.0-beta build publication Optional Sync "
+    "excerpt": "Service Status Notes Website &amp; Docs ( syntax.webguruji.online ) Operational Public documentation &amp; web portal online Version Manifest ( /version.json ) Operational Reports status: upcoming ( 0.9.0-beta ) Binary Downloads CDN Preparing Awaiting v0.9.0-beta build publicatio"
   },
   {
     "url": "/support/",
@@ -597,7 +597,7 @@
     "description": "Submit a bug report for Syntax Browser or the syntax.webguruji.online website.",
     "category": "Support",
     "keywords": "",
-    "excerpt": "Bug Report Form Summary / Title * Platform * Website (syntax.webguruji.online) Windows macOS Linux Other Steps to Reproduce &amp; Expected Behavior * Validate Bug Report Submission Notice: No automated ticket backend is configured on this static host yet. Please submit your bug r"
+    "excerpt": "Bug Report Form Summary / Title * Platform * Website (syntax.webguruji.online) Windows macOS Linux Other Steps to Reproduce &amp; Expected Behavior * Validate Bug Report Submission Notice: The automated ticket service is currently pending configuration. Please submit your bug rep"
   },
   {
     "url": "/support/request-a-feature/",
@@ -605,7 +605,7 @@
     "description": "Propose new features, UI improvements, or developer tools for Syntax Browser.",
     "category": "Support",
     "keywords": "",
-    "excerpt": "Feature Proposal Feature Title * Area * Privacy &amp; Security UI &amp; New Tab Developer Tools Documentation Other Use Case &amp; Details * Validate Proposal Submission Notice: No automated backend is configured on this static host yet. Please post feature proposals on GitHub (h"
+    "excerpt": "Feature Proposal Feature Title * Area * Privacy &amp; Security UI &amp; New Tab Developer Tools Documentation Other Use Case &amp; Details * Validate Proposal Submission Notice: The automated proposal service is currently pending configuration. Please post feature proposals on Gi"
   },
   {
     "url": "/support/contact/",
@@ -613,7 +613,7 @@
     "description": "Reach the Syntax Browser support team for assistance.",
     "category": "Support",
     "keywords": "",
-    "excerpt": "Support Inquiry Your Name * Email Address * How can we help? * Validate Inquiry Submission Notice: No email backend is configured on this static site. Please contact HarshGuruJi via webguruji.online/contact/ ."
+    "excerpt": "Support Inquiry Your Name * Email Address * How can we help? * Validate Inquiry Submission Notice: The direct support email service is currently pending configuration. Please contact HarshGuruJi via webguruji.online/contact/ ."
   },
   {
     "url": "/security/",
@@ -749,7 +749,7 @@
     "description": "Subscribe to occasional release announcements and milestone updates for Syntax Browser.",
     "category": "Business",
     "keywords": "",
-    "excerpt": "Subscribe to Release Updates Email Address * Preferred Updates * All Major Releases Beta &amp; Testing Builds Developer &amp; API News Validate Subscription Submission Notice: No mailing-list backend is configured on this static GitHub Pages site yet. You can follow releases via "
+    "excerpt": "Subscribe to Release Updates Email Address * Preferred Updates * All Major Releases Beta &amp; Testing Builds Developer &amp; API News Validate Subscription Submission Notice: The newsletter subscription service is currently pending configuration. You can follow releases via /cha"
   },
   {
     "url": "/sitemap/",

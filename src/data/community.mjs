@@ -89,7 +89,7 @@ export const communityRoutes = [
     intro: 'Get help from maintainers and fellow users, or browse answered questions.',
     bodyHtml: `
       <div class="prose">
-        ${callout('Forum Status', 'A dedicated self-hosted web forum is not currently running on this static site. Community Q&amp;A is coordinated through <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub Discussions</a> and the HarshGuruJi Discord.')}
+        ${callout('Forum Status', 'A dedicated web forum is not currently active on this portal. Community Q&amp;A is coordinated through <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub Discussions</a> and the HarshGuruJi Discord.')}
         <h2>Before Asking a Question</h2>
         <p>Check our <a href="/docs/faq/">FAQ</a> and <a href="/docs/troubleshooting/">Troubleshooting Guide</a>—many common setup questions are already answered there.</p>
       </div>
@@ -208,7 +208,7 @@ export const communityRoutes = [
         id: 'feedbackForm',
         title: 'Product & Website Feedback',
         submitLabel: 'Validate Feedback',
-        noticeText: 'No backend submission endpoint is configured yet on this static site. Please share your feedback on <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub</a> or via <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a>.',
+        noticeText: 'The feedback submission service is currently pending configuration. Please share your feedback on <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub</a> or via <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a>.',
         fields: [
           { id: 'fbCategory', label: 'Feedback Area', type: 'select', required: true, options: ['Browser UI & Features', 'Privacy & Security', 'Documentation', 'Website Experience', 'Other'] },
           { id: 'fbEmail', label: 'Email (Optional)', type: 'email', required: false, placeholder: 'Optional for follow-up' },

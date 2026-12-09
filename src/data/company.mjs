@@ -248,7 +248,7 @@ export const companyRoutes = [
             id: 'contactForm',
             title: 'Send a Message',
             submitLabel: 'Validate & Preview Submission',
-            noticeText: 'No backend email service is currently configured on this static GitHub Pages host. Please reach us directly via <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a> or open a discussion on <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub</a>.',
+            noticeText: 'The direct email submission service is currently pending configuration. Please reach us directly via <a href="https://webguruji.online/contact/" target="_blank" rel="noopener">webguruji.online/contact/</a> or open a discussion on <a href="https://github.com/harshguruji01/Syntax" target="_blank" rel="noopener">GitHub</a>.',
             fields: [
               { id: 'contactName', label: 'Your Name', type: 'text', required: true, placeholder: 'Harsh Patel' },
               { id: 'contactEmail', label: 'Email Address', type: 'email', required: true, placeholder: 'you@example.com' },
