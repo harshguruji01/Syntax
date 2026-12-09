@@ -181,7 +181,7 @@
     "description": "Direct download for Syntax Browser v0.9.0-beta on macOS (Apple Silicon & Intel).",
     "category": "Downloads",
     "keywords": "",
-    "excerpt": "macOS Packages Package Architecture Minimum OS Download syntax-browser-0.9.0-beta-mac-arm64.zip Apple Silicon (arm64) macOS 12+ Download arm64 syntax-browser-0.9.0-beta-mac-x64.zip Intel (x86_64) macOS 12+ Download x64"
+    "excerpt": "macOS Package Package Architecture Minimum OS Download syntax-browser-0.9.0-beta-mac-arm64.zip Apple Silicon (arm64) macOS 12+ Download macOS ZIP"
   },
   {
     "url": "/downloads/linux/",

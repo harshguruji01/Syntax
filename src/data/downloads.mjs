@@ -79,14 +79,12 @@ export const downloadRoutes = [
     badge: 'v0.9.0-beta • Live Download',
     badgeClass: 'badge-active',
     intro: 'Download Syntax Browser for Apple Silicon (M-series) or Intel Macs.',
-    cta: { label: 'Download macOS Apple Silicon (ZIP)', href: `${REL}/syntax-browser-0.9.0-beta-mac-arm64.zip` },
-    secondaryCta: { label: 'Download macOS Intel (x64)', href: `${REL}/syntax-browser-0.9.0-beta-mac-x64.zip` },
+    cta: { label: 'Download macOS (Apple Silicon ZIP)', href: `${REL}/syntax-browser-0.9.0-beta-mac-arm64.zip` },
     bodyHtml: `
       <div class="prose">
-        <h2>macOS Packages</h2>
+        <h2>macOS Package</h2>
         ${dataTable(['Package', 'Architecture', 'Minimum OS', 'Download'], [
-          ['<code>syntax-browser-0.9.0-beta-mac-arm64.zip</code>', 'Apple Silicon (arm64)', 'macOS 12+', `<a href="${REL}/syntax-browser-0.9.0-beta-mac-arm64.zip" class="btn btn-primary btn-sm">Download arm64</a>`],
-          ['<code>syntax-browser-0.9.0-beta-mac-x64.zip</code>', 'Intel (x86_64)', 'macOS 12+', `<a href="${REL}/syntax-browser-0.9.0-beta-mac-x64.zip" class="btn btn-secondary btn-sm">Download x64</a>`]
+          ['<code>syntax-browser-0.9.0-beta-mac-arm64.zip</code>', 'Apple Silicon (arm64)', 'macOS 12+', `<a href="${REL}/syntax-browser-0.9.0-beta-mac-arm64.zip" class="btn btn-primary btn-sm">Download macOS ZIP</a>`]
         ])}
       </div>
     `,
